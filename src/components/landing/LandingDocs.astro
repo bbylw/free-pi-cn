@@ -17,15 +17,15 @@ const docs = [
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5A03C]">文档</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">写给开发者，也写给智能体</h2>
-        <p class="mt-4 text-base leading-8 text-white/55">
+        <p class="text-xs font-semibold tracking-[0.14em] text-[#F5A03C]">文档</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.015em] text-white sm:text-4xl">写给开发者，也写给智能体</h2>
+        <p class="mt-4 text-base leading-7 text-white/60">
           完整的 Freepi CLI 文档：从安装登录到 API 接入、隐私说明和故障排查，全部从官方 README 与 freepi.ai/docs 整理。
         </p>
       </div>
       <a
         href="/docs"
-        class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white/85 no-underline transition-colors hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] py-2.5 pe-3.5 ps-4 text-sm font-medium text-white/85 no-underline transition-colors duration-150 ease-out hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:translate-y-px motion-reduce:active:translate-y-0"
       >
         进入文档首页
         <Icon name="ph:arrow-right" class="h-4 w-4" />
@@ -36,36 +36,36 @@ const docs = [
       {docs.map((doc) => (
         <a
           href={doc.href}
-          class="group relative flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B82F6]/40 hover:bg-white/[0.05]"
+          class="lp-surface group relative flex flex-col rounded-2xl p-5 no-underline hover:-translate-y-0.5 hover:bg-white/[0.045] hover:shadow-[0_0_0_1px_rgba(59,130,246,0.45),inset_0_1px_0_oklch(1_0_0/0.05)] active:translate-y-0 motion-reduce:hover:translate-y-0"
         >
-          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#9CC4FF] transition-colors group-hover:bg-[#3B82F6]/20 group-hover:text-white">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#9CC4FF] transition-colors duration-200 group-hover:bg-[#3B82F6]/20 group-hover:text-white">
             <Icon name={doc.icon} class="h-[18px] w-[18px]" />
           </span>
-          <h3 class="mt-4 text-[15px] font-semibold text-white">{doc.title}</h3>
+          <h3 class="mt-4 text-[15px] font-semibold leading-6 text-white">{doc.title}</h3>
           <p class="mt-1.5 flex-1 text-sm leading-6 text-white/60">{doc.body}</p>
-          <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-white/60 transition-colors group-hover:text-[#9CC4FF]">
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-white/60 transition-colors duration-150 group-hover:text-[#9CC4FF]">
             阅读
-            <Icon name="ph:arrow-right" class="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+            <Icon name="ph:arrow-right" class="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5" />
           </span>
         </a>
       ))}
     </div>
 
-    <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="lp-surface mt-6 flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-start gap-3">
         <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#7C6FD6]/20 text-[#C6C0FF]">
           <Icon name="ph:sparkle" class="h-4 w-4" />
         </span>
         <div>
-          <p class="text-sm font-medium text-white">为 AI 智能体准备的文档</p>
-          <p class="mt-1 text-xs leading-6 text-white/60">
-            每个页面都有 Markdown 版本（页面地址后加 <code class="font-mono text-white/70">index.md</code>），还提供 <code class="font-mono text-white/70">/llms.txt</code> 与 <code class="font-mono text-white/70">/llms-full.txt</code>，编码智能体可以直接读取。
+          <p class="text-sm font-medium leading-6 text-white">为 AI 智能体准备的文档</p>
+          <p class="mt-0.5 text-[13px] leading-6 text-white/60">
+            每个页面都有 Markdown 版本（页面地址后加 <code class="font-mono text-white/75">index.md</code>），还提供 <code class="font-mono text-white/75">/llms.txt</code> 与 <code class="font-mono text-white/75">/llms-full.txt</code>，编码智能体可以直接读取。
           </p>
         </div>
       </div>
       <div class="flex shrink-0 flex-wrap gap-2">
-        <a href="/llms.txt" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-white/70 no-underline transition-colors hover:border-white/25 hover:text-white">/llms.txt</a>
-        <a href="/docs/getting-started/index.md" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-white/70 no-underline transition-colors hover:border-white/25 hover:text-white">index.md</a>
+        <a href="/llms.txt" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs leading-5 text-white/70 no-underline transition-colors duration-150 hover:border-white/25 hover:text-white">/llms.txt</a>
+        <a href="/docs/getting-started/index.md" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs leading-5 text-white/70 no-underline transition-colors duration-150 hover:border-white/25 hover:text-white">index.md</a>
       </div>
     </div>
   </div>

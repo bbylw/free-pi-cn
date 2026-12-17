@@ -7,24 +7,24 @@ import CommandBox from "./CommandBox.astro";
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5A03C]">三步开始</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+        <p class="text-xs font-semibold tracking-[0.14em] text-[#F5A03C]">三步开始</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.015em] text-white sm:text-4xl">
           三十秒上手，第一条命令就能干活
         </h2>
-        <p class="mt-4 text-base leading-8 text-white/55">
+        <p class="mt-4 text-base leading-7 text-white/60">
           不需要注册密码，不需要 API Key，也不需要选套餐。进入你的项目目录，运行命令，用 GitHub 登录后直接描述需求。
         </p>
         <div class="mt-8 space-y-3">
           <CommandBox command="cd your-project" />
           <CommandBox command="npx -y free-pi-cli@latest" />
         </div>
-        <div class="mt-6 flex flex-wrap gap-3 text-sm">
-          <a href="/docs/getting-started" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors hover:text-white">
+        <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <a href="/docs/getting-started" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
             查看完整快速开始
             <Icon name="ph:arrow-right" class="h-3.5 w-3.5" />
           </a>
-          <span class="text-white/20">·</span>
-          <a href="/docs/moving-from-claude-code" class="inline-flex items-center gap-1.5 py-1 text-white/60 no-underline transition-colors hover:text-white">
+          <span aria-hidden="true" class="text-white/30">·</span>
+          <a href="/docs/moving-from-claude-code" class="inline-flex items-center gap-1.5 py-1 text-white/65 no-underline transition-colors duration-150 hover:text-white">
             从 Claude Code 迁移
             <Icon name="ph:arrow-right" class="h-3.5 w-3.5" />
           </a>
@@ -32,25 +32,25 @@ import CommandBox from "./CommandBox.astro";
       </div>
 
       <ol class="relative space-y-4">
-        <li class="relative rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 pl-16">
-          <span class="absolute left-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#3B82F6]/20 font-mono text-sm font-semibold text-[#9CC4FF]">1</span>
-          <h3 class="text-base font-semibold text-white">安装并运行</h3>
-          <p class="mt-1.5 text-sm leading-7 text-white/55">
+        <li class="lp-surface relative rounded-2xl p-5 pl-16">
+          <span class="absolute left-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#3B82F6]/20 font-mono text-sm font-semibold tabular-nums text-[#9CC4FF] ring-1 ring-inset ring-white/10">1</span>
+          <h3 class="text-base font-semibold leading-8 text-white">安装并运行</h3>
+          <p class="mt-1 text-sm leading-6 text-white/60">
             只要 Node.js 22.15 或更新版本。<code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/75">npx -y free-pi-cli@latest</code> 会自动下载并运行最新版，也可以全局安装后直接用 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/75">free-pi-cli</code>。
           </p>
         </li>
-        <li class="relative rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 pl-16">
-          <span class="absolute left-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#7C6FD6]/25 font-mono text-sm font-semibold text-[#C6C0FF]">2</span>
-          <h3 class="text-base font-semibold text-white">同意并登录</h3>
-          <p class="mt-1.5 text-sm leading-7 text-white/55">
+        <li class="lp-surface relative rounded-2xl p-5 pl-16">
+          <span class="absolute left-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#7C6FD6]/25 font-mono text-sm font-semibold tabular-nums text-[#C6C0FF] ring-1 ring-inset ring-white/10">2</span>
+          <h3 class="text-base font-semibold leading-8 text-white">同意并登录</h3>
+          <p class="mt-1 text-sm leading-6 text-white/60">
             首次运行会展示同意说明，然后在浏览器里用 GitHub 登录（也支持 Google 或邮箱）。SSH 或容器环境会自动改用 GitHub 设备码登录。凭证保存在 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/75">~/.free-pi/agent</code>，和已有的 pi 互不影响。
           </p>
         </li>
-        <li class="relative rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 pl-16">
-          <span class="absolute left-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F5A03C]/20 font-mono text-sm font-semibold text-[#FFC98A]">3</span>
-          <h3 class="text-base font-semibold text-white">用自然语言交代任务</h3>
-          <p class="mt-1.5 text-sm leading-7 text-white/55">
-            "找出登录测试失败的原因并修好它"——智能体会读取项目、提出修改并执行。下次用 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/75">--continue</code> 接着上次会话，用 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/75">/model</code> 随时换模型。
+        <li class="lp-surface relative rounded-2xl p-5 pl-16">
+          <span class="absolute left-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-[#F5A03C]/20 font-mono text-sm font-semibold tabular-nums text-[#FFC98A] ring-1 ring-inset ring-white/10">3</span>
+          <h3 class="text-base font-semibold leading-8 text-white">用自然语言交代任务</h3>
+          <p class="mt-1 text-sm leading-6 text-white/60">
+            “找出登录测试失败的原因并修好它”——智能体会读取项目、提出修改并执行。下次用 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/75">--continue</code> 接着上次会话，用 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/75">/model</code> 随时换模型。
           </p>
         </li>
       </ol>

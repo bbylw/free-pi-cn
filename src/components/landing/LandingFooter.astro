@@ -29,7 +29,7 @@ const columns = [
     <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr]">
       <div class="max-w-xs">
         <a href="/" class="flex items-center gap-2.5 text-white no-underline">
-          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C6FD6]">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C6FD6] shadow-[0_0_0_1px_rgba(255,255,255,0.12)]">
             <Logo class="h-4 w-7 text-white" />
           </span>
           <span class="text-base font-semibold tracking-tight">Freepi</span>
@@ -43,7 +43,7 @@ const columns = [
             target="_blank"
             rel="noopener"
             aria-label="GitHub"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors duration-150 ease-out hover:border-white/25 hover:text-white"
           >
             <Icon name="ph:github-logo" class="h-4 w-4" />
           </a>
@@ -52,7 +52,7 @@ const columns = [
             target="_blank"
             rel="noopener"
             aria-label="freepi.ai 官网"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors duration-150 ease-out hover:border-white/25 hover:text-white"
           >
             <Icon name="ph:globe" class="h-4 w-4" />
           </a>
@@ -61,15 +61,15 @@ const columns = [
 
       {columns.map((col) => (
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-white/60">{col.title}</h3>
-          <ul class="mt-4 space-y-2.5">
+          <h3 class="text-xs font-semibold tracking-[0.14em] text-white/60">{col.title}</h3>
+          <ul class="mt-4 space-y-2">
             {col.links.map((link) => (
               <li>
                 <a
                   href={link.href}
                   target={"external" in link && link.external ? "_blank" : undefined}
                   rel={"external" in link && link.external ? "noopener" : undefined}
-                  class="inline-block py-1 text-sm text-white/60 no-underline transition-colors hover:text-white"
+                  class="inline-block py-1 text-sm text-white/60 no-underline transition-colors duration-150 ease-out hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -80,9 +80,9 @@ const columns = [
       ))}
     </div>
 
-    <div class="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs leading-5 text-white/60 sm:flex-row sm:items-center sm:justify-between">
       <p>Freepi CLI 以 MIT 许可开源。本站内容根据官方 README 与 freepi.ai/docs 整理，具体条款与数据以官方页面为准。</p>
-      <p class="font-mono">npx -y free-pi-cli@latest</p>
+      <p class="shrink-0 font-mono">npx -y free-pi-cli@latest</p>
     </div>
   </div>
 </footer>

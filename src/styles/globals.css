@@ -873,79 +873,127 @@ html:has(.landing-dark) {
 }
 /* Small phones: single-column layout */
 #features {
-	--lp-h: 2460px;
+	--lp-h: 2491px;
 }
 #quickstart {
-	--lp-h: 1225px;
+	--lp-h: 1191px;
 }
 #models {
-	--lp-h: 1260px;
+	--lp-h: 1235px;
 }
 #docs {
-	--lp-h: 2250px;
+	--lp-h: 2283px;
 }
 #pricing {
 	--lp-h: 1975px;
 }
 #faq {
-	--lp-h: 850px;
+	--lp-h: 869px;
 }
 #start {
-	--lp-h: 640px;
+	--lp-h: 635px;
 }
+/* Small tablets: two-column features/docs */
 @media (min-width: 640px) and (max-width: 1023px) {
 	#features {
-		--lp-h: 1900px;
+		--lp-h: 1843px;
 	}
 	#quickstart {
-		--lp-h: 950px;
+		--lp-h: 1027px;
 	}
 	#models {
-		--lp-h: 1000px;
+		--lp-h: 917px;
 	}
 	#docs {
-		--lp-h: 1550px;
+		--lp-h: 1339px;
 	}
 	#pricing {
-		--lp-h: 1450px;
+		--lp-h: 1871px;
 	}
 	#faq {
-		--lp-h: 740px;
+		--lp-h: 909px;
 	}
 	#start {
-		--lp-h: 690px;
+		--lp-h: 745px;
 	}
 }
+/* Desktop: full bento layout */
 @media (min-width: 1024px) {
 	#features {
-		--lp-h: 1450px;
+		--lp-h: 1433px;
 	}
 	#quickstart {
-		--lp-h: 670px;
+		--lp-h: 659px;
 	}
 	#models {
-		--lp-h: 785px;
+		--lp-h: 769px;
 	}
 	#docs {
-		--lp-h: 950px;
+		--lp-h: 946px;
 	}
 	#pricing {
-		--lp-h: 975px;
+		--lp-h: 971px;
 	}
 	#faq {
-		--lp-h: 625px;
+		--lp-h: 633px;
 	}
 	#start {
-		--lp-h: 750px;
+		--lp-h: 745px;
 	}
 }
 
-/* Typography: balanced headings, pretty paragraphs (progressive enhancement). */
-.landing-dark :is(h1, h2, h3) {
+/* Surfaces: dark mode keeps one white ring as a box-shadow (depth shadows
+   vanish on dark) with a transparent border so Forced Colors mode still
+   draws an edge. Hover lift is progressive (Tailwind `hover:` is gated on
+   hover-capable pointers). */
+.lp-surface {
+	border: 1px solid transparent;
+	background-color: oklch(1 0 0 / 0.025);
+	box-shadow:
+		0 0 0 1px oklch(1 0 0 / 0.08),
+		inset 0 1px 0 oklch(1 0 0 / 0.03);
+	transition-property: box-shadow, background-color, transform;
+	transition-duration: 200ms;
+	transition-timing-function: ease-out;
+}
+
+/* Typography: balanced headings (h1–h2 only; balancing is a binary search),
+   pretty paragraphs (progressive enhancement). */
+.landing-dark :is(h1, h2) {
 	text-wrap: balance;
 }
 .landing-dark p {
 	text-wrap: pretty;
+}
+
+/* Native actives: no default gray tap flash on controls that draw their own
+   pressed/hover states. */
+.landing-dark :where(a, button, summary) {
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* FAQ disclosure: animate the details content height where ::details-content
+   is supported (progressive enhancement; other browsers open instantly). */
+@supports selector(::details-content) {
+	.lp-faq {
+		interpolate-size: allow-keywords;
+	}
+	.lp-faq details::details-content {
+		block-size: 0;
+		overflow: clip;
+		transition-property: block-size, content-visibility;
+		transition-duration: 240ms;
+		transition-timing-function: ease-out;
+		transition-behavior: allow-discrete;
+	}
+	.lp-faq details[open]::details-content {
+		block-size: auto;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.lp-faq details::details-content {
+			transition: none;
+		}
+	}
 }
 .docs-content :is(h1, h2, h3, h4) {
 	text-wrap: balance;

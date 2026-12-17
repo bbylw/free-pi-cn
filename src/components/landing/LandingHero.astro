@@ -25,50 +25,50 @@ const facts = [
         href="https://github.com/dennisonbertram/free-pi-cli"
         target="_blank"
         rel="noopener"
-        class="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1.5 pr-3 text-xs text-white/70 no-underline backdrop-blur-sm transition-colors hover:border-white/25 hover:text-white"
+        class="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1.5 pr-3 text-[13px] text-white/70 no-underline backdrop-blur-sm transition-colors duration-150 ease-out hover:border-white/25 hover:text-white"
       >
-        <span class="rounded-full bg-[#3B82F6]/20 px-2 py-0.5 text-[11px] font-semibold text-[#9CC4FF]">免费</span>
+        <span class="rounded-full bg-[#3B82F6]/20 px-2 py-0.5 text-xs font-semibold leading-none text-[#9CC4FF]">免费</span>
         <span>终端广告支持 · 开源 MIT · 无需 API Key</span>
-        <Icon name="ph:arrow-up-right" class="h-3.5 w-3.5 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+        <Icon name="ph:arrow-up-right" class="h-3.5 w-3.5 text-white/60 transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
       </a>
 
-      <h1 class="mt-7 text-balance text-[2.5rem] font-semibold leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
+      <h1 class="mt-7 text-balance text-[2.5rem] font-semibold leading-[1.16] tracking-[-0.02em] text-white sm:text-6xl sm:leading-[1.12] lg:text-[4.25rem]">
         终端里的
-        <span class="lp-gradient-text block pb-1">免费 AI 编程智能体</span>
+        <span class="lp-gradient-text block pb-1.5">免费 AI 编程智能体</span>
       </h1>
 
-      <p class="mx-auto mt-6 max-w-2xl text-pretty text-base leading-8 text-white/60 sm:text-lg sm:leading-9">
+      <p class="mx-auto mt-6 max-w-2xl text-pretty text-base leading-7 text-white/65 sm:text-[1.0625rem] sm:leading-8">
         Freepi 运行开源的 pi 编程智能体，用 GitHub 登录即可开始。它读你的代码、改文件、跑命令、修测试——模型费用由终端里体面的广告和每日免费额度承担，你不用填银行卡，也不用管 API Key。
       </p>
 
       <div class="mx-auto mt-9 max-w-xl">
         <CommandBox command="npx -y free-pi-cli@latest" size="lg" />
-        <p class="mt-3 text-xs text-white/60">
-          需要 Node.js 22.15+ · 也可以 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/70">npm install -g free-pi-cli</code> 后直接运行 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/70">free-pi-cli</code>
+        <p class="mt-3 text-[13px] leading-6 text-white/60">
+          需要 Node.js 22.15+ · 也可以 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/75">npm install -g free-pi-cli</code> 后直接运行 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/75">free-pi-cli</code>
         </p>
       </div>
 
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a
           href="/docs/getting-started"
-          class="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[0_10px_40px_-10px_rgba(59,130,246,0.9)] transition-all hover:bg-[#1D4ED8] hover:shadow-[0_14px_46px_-10px_rgba(59,130,246,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+          class="inline-flex items-center gap-2 rounded-xl border border-transparent bg-[#2563EB] py-3 pe-4 ps-5 text-sm font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_30px_-10px_rgba(37,99,235,0.9)] transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-[#1D4ED8] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_12px_36px_-10px_rgba(37,99,235,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 active:translate-y-px motion-reduce:active:translate-y-0"
         >
           快速开始
           <Icon name="ph:arrow-right" class="h-4 w-4" />
         </a>
         <a
           href="/docs/api"
-          class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white/85 no-underline backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+          class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] py-3 pe-4 ps-3.5 text-sm font-medium text-white/85 no-underline backdrop-blur-sm transition-colors duration-150 ease-out hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:translate-y-px motion-reduce:active:translate-y-0"
         >
           <Icon name="ph:plugs-connected" class="h-4 w-4" />
           接入推理 API
         </a>
       </div>
 
-      <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
+      <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[13px] text-white/65">
         {facts.map((fact) => (
-          <li class="flex items-center gap-1.5">
-            <Icon name="ph:check-circle" class="h-3.5 w-3.5 text-emerald-400/80" />
+          <li class="flex items-center gap-1.5 whitespace-nowrap">
+            <Icon name="ph:check-circle" class="h-3.5 w-3.5 text-emerald-400" />
             {fact}
           </li>
         ))}
@@ -76,15 +76,18 @@ const facts = [
     </div>
 
     <!-- 终端演示 -->
-    <div class="relative mx-auto mt-16 max-w-3xl sm:mt-20">
+    <figure class="relative mx-auto mt-16 max-w-3xl sm:mt-20">
+      <figcaption class="sr-only">
+        终端界面示例：运行 npx -y free-pi-cli@latest，用 GitHub 登录后让智能体修复登录测试。智能体读取测试文件、搜索代码、定位问题、编辑 token 模块并运行测试，12 项测试全部通过。
+      </figcaption>
       <div aria-hidden="true" class="absolute -inset-x-8 -top-6 bottom-0 rounded-[36px] bg-gradient-to-b from-[#3B82F6]/25 via-[#7C6FD6]/10 to-transparent blur-2xl"></div>
 
       <div class="lp-card-glow relative overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E15]/95 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur">
         <!-- 窗口标题栏 -->
         <div class="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.02] px-4 py-3">
-          <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
-          <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
-          <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
+          <span aria-hidden="true" class="h-3 w-3 rounded-full bg-[#FF5F57] ring-1 ring-black/20"></span>
+          <span aria-hidden="true" class="h-3 w-3 rounded-full bg-[#FEBC2E] ring-1 ring-black/20"></span>
+          <span aria-hidden="true" class="h-3 w-3 rounded-full bg-[#28C840] ring-1 ring-black/20"></span>
           <span class="ml-3 flex items-center gap-2 font-mono text-xs text-white/60">
             <Icon name="ph:terminal-window" class="h-3.5 w-3.5" />
             ~/my-project — free-pi-cli
@@ -92,30 +95,30 @@ const facts = [
         </div>
 
         <!-- 终端内容 -->
-        <div class="space-y-3 px-4 py-5 font-mono text-[12.5px] leading-6 text-white/75 sm:px-6 sm:text-[13.5px]">
+        <div class="space-y-4 px-4 py-5 font-mono text-xs leading-6 text-white/75 sm:px-6 sm:py-6 sm:text-[13px]">
           <div class="flex flex-wrap items-center gap-x-2">
             <span class="text-[#7C9DFF]">$</span>
             <span class="text-white">npx -y free-pi-cli@latest</span>
           </div>
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/60">
-            <span class="flex items-center gap-1 text-emerald-400/90"><Icon name="ph:check" class="h-3.5 w-3.5" />已登录 · GitHub</span>
-            <span>模型 <span class="text-white/70">Particle-1</span> · <span class="text-[#9CC4FF]">/model</span> 切换</span>
+            <span class="flex items-center gap-1 text-emerald-400"><Icon name="ph:check" class="h-3.5 w-3.5" />已登录 · GitHub</span>
+            <span>模型 <span class="text-white/75">Particle-1</span> · <span class="text-[#9CC4FF]">/model</span> 切换</span>
           </div>
 
           <div class="border-t border-white/[0.06] pt-4">
             <div class="flex gap-2 text-white">
-              <span class="text-[#F5A03C]">&gt;</span>
+              <span aria-hidden="true" class="text-[#F5A03C]">&gt;</span>
               <span>登录测试一直失败，帮我看看并修好它</span>
             </div>
           </div>
 
-          <div class="space-y-1.5 border-l-2 border-[#3B82F6]/40 pl-4 text-white/65">
-            <div class="flex items-center gap-2"><Icon name="ph:circle-notch" class="h-3.5 w-3.5 text-[#7C9DFF]" /><span><span class="text-white/90">读取</span> src/auth/login.test.ts</span></div>
-            <div class="flex items-center gap-2"><Icon name="ph:magnifying-glass" class="h-3.5 w-3.5 text-[#7C9DFF]" /><span><span class="text-white/90">grep</span> "login" src/ — 3 处匹配</span></div>
-            <div class="flex items-start gap-2"><Icon name="ph:lightbulb" class="mt-1 h-3.5 w-3.5 shrink-0 text-[#F5A03C]" /><span>token 过期时间把毫秒当成了秒，修正 <span class="rounded bg-white/[0.06] px-1">src/auth/token.ts</span></span></div>
-            <div class="flex items-center gap-2"><Icon name="ph:pencil-simple" class="h-3.5 w-3.5 text-[#7C9DFF]" /><span><span class="text-white/90">编辑</span> src/auth/token.ts</span></div>
-            <div class="flex items-center gap-2"><Icon name="ph:terminal" class="h-3.5 w-3.5 text-[#7C9DFF]" /><span><span class="text-white/90">执行</span> npm test</span></div>
-            <div class="flex items-center gap-2 text-emerald-400"><Icon name="ph:check-circle" class="h-3.5 w-3.5" /><span>12 passed (2.4s)</span></div>
+          <div class="space-y-2 border-l-2 border-[#3B82F6]/40 pl-4 text-white/65">
+            <div class="flex items-start gap-2"><Icon name="ph:circle-notch" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#7C9DFF]" /><span><span class="text-white/90">读取</span> src/auth/login.test.ts</span></div>
+            <div class="flex items-start gap-2"><Icon name="ph:magnifying-glass" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#7C9DFF]" /><span><span class="text-white/90">grep</span> "login" src/ — 3 处匹配</span></div>
+            <div class="flex items-start gap-2"><Icon name="ph:lightbulb" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#F5A03C]" /><span>token 过期时间把毫秒当成了秒，修正 <code class="rounded bg-white/[0.06] px-1 font-mono">src/auth/token.ts</code></span></div>
+            <div class="flex items-start gap-2"><Icon name="ph:pencil-simple" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#7C9DFF]" /><span><span class="text-white/90">编辑</span> src/auth/token.ts</span></div>
+            <div class="flex items-start gap-2"><Icon name="ph:terminal" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#7C9DFF]" /><span><span class="text-white/90">执行</span> npm test</span></div>
+            <div class="flex items-start gap-2 text-emerald-400"><Icon name="ph:check-circle" class="mt-[5px] h-3.5 w-3.5 shrink-0" /><span>12 passed (2.4s)</span></div>
           </div>
 
           <p class="text-white/85">
@@ -124,17 +127,17 @@ const facts = [
           </p>
 
           <div class="flex items-center gap-2 border-t border-white/[0.06] pt-3 text-white/60">
-            <span class="text-[#F5A03C]">&gt;</span>
-            <span class="h-4 w-[7px] bg-white/70"></span>
+            <span aria-hidden="true" class="text-[#F5A03C]">&gt;</span>
+            <span aria-hidden="true" class="h-4 w-2 rounded-[1px] bg-white/70"></span>
           </div>
 
           <!-- 终端广告卡片 -->
-          <div class="mt-4 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-white/60">
-            <span class="mr-2 rounded border border-white/15 px-1 py-0.5 text-[10px] uppercase tracking-wide text-white/60">赞助</span>
+          <div class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-xs leading-5 text-white/60">
+            <span class="mr-2 inline-block rounded border border-white/15 px-1.5 py-px text-[11px] leading-4 tracking-[0.08em] text-white/60">赞助</span>
             广告以一张体面的卡片出现在这里，为你的免费推理付费。
           </div>
         </div>
       </div>
-    </div>
+    </figure>
   </div>
 </section>
