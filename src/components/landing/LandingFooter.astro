@@ -4,29 +4,9 @@ import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 
 const columns = [
   {
-    title: "产品",
-    links: [
-      { label: "快速开始", href: "/docs/getting-started" },
-      { label: "使用智能体", href: "/docs/using-the-agent" },
-      { label: "模型与额度", href: "/docs/models-and-limits" },
-      { label: "Freepi 推理 API", href: "/docs/api" },
-      { label: "Agent Drive", href: "/docs/agent-drive" },
-    ],
-  },
-  {
-    title: "文档",
-    links: [
-      { label: "文档首页", href: "/docs" },
-      { label: "命令与参数", href: "/docs/commands-and-flags" },
-      { label: "从 Claude Code 迁移", href: "/docs/moving-from-claude-code" },
-      { label: "更新与故障排查", href: "/docs/updating-and-troubleshooting" },
-      { label: "面向 AI：llms.txt", href: "/llms.txt" },
-    ],
-  },
-  {
     title: "资源",
     links: [
-      { label: "GitHub 仓库", href: "https://github.com/dennisonbertram/free-pi-cli", external: true },
+      { label: "GitHub", href: "https://github.com/dennisonbertram/free-pi-cli", external: true },
       { label: "npm 包", href: "https://www.npmjs.com/package/free-pi-cli", external: true },
       { label: "freepi.ai 官网", href: "https://freepi.ai", external: true },
       { label: "更新日志", href: "https://github.com/dennisonbertram/free-pi-cli/blob/main/CHANGELOG.md", external: true },
@@ -46,7 +26,7 @@ const columns = [
 
 <footer class="border-t border-white/[0.06] bg-[#08080C]">
   <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-    <div class="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+    <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr]">
       <div class="max-w-xs">
         <a href="/" class="flex items-center gap-2.5 text-white no-underline">
           <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C6FD6]">
