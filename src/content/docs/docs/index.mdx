@@ -1,0 +1,66 @@
+---
+title: Freepi 文档
+description: Freepi 是终端里的免费 AI 编程智能体：装好、登录，就能在自己的项目里让智能体读代码、改代码、跑命令。
+sidebar:
+  order: 0
+  label: 文档首页
+  group:
+    label: 文档
+---
+
+Freepi 是 [pi](https://github.com/earendil-works/pi) 编程智能体的免费发行版：在终端里运行，用 GitHub 登录，就能免费使用多种大模型。费用由终端里的广告和每日免费额度承担，你不需要自己管理任何模型 API Key。
+
+<Aside type="tip" title="三十秒上手">
+  打开项目文件夹，运行一条命令，登录后直接用自然语言描述你要做的事。
+
+  ```sh
+  cd your-project
+  npx -y free-pi-cli@latest
+  ```
+</Aside>
+
+## 从这里开始
+
+<CardGrid>
+  <Card title="快速开始" href="/docs/getting-started">
+    安装并运行 Freepi CLI，用 GitHub 登录，完成第一次编程会话。
+  </Card>
+  <Card title="使用智能体" href="/docs/using-the-agent">
+    了解 Freepi 能做什么、内置了哪些工具，以及如何恢复和切换会话。
+  </Card>
+  <Card title="命令与参数" href="/docs/commands-and-flags">
+    命令行参数、环境变量与所有斜杠命令的完整速查。
+  </Card>
+  <Card title="模型与额度" href="/docs/models-and-limits">
+    有哪些模型可选、每日免费额度如何运作、用完额度后怎么办。
+  </Card>
+  <Card title="Freepi 推理 API" href="/docs/api">
+    一个 Key 把免费推理接入 Pi、OpenCode、Codex、Claude Code 或你自己的应用。
+  </Card>
+  <Card title="Agent Drive" href="/docs/agent-drive">
+    随账号附赠的 5 GB 端到端加密云存储，用来保存智能体产出的文件。
+  </Card>
+</CardGrid>
+
+## 为什么免费
+
+终端里的广告和每日免费额度覆盖了模型推理的成本。你可以直接免费起步，不需要绑定信用卡；额度不够用时，可以等第二天刷新，也可以按需购买积分包（`/buy-credits`）。
+
+- **免费起步。** 登录 GitHub 即可获得每日免费额度，`/usage` 随时查看剩余用量。
+- **模型丰富。** 用 `/model` 随时切换 DeepSeek、Claude、GPT、GLM、Kimi、Qwen 等模型。
+- **开箱即用的工具。** 网页搜索、文档查询、图片生成与识别、发布站点、生成报告、Agent Drive 等能力都包含在内。
+- **可以带着会话迁移。** `/import` 可以接着 Claude Code 或 Codex 的会话继续干活。
+- **可扩展。** 用 `free-pi-cli mcp add` 接入自己的 MCP 服务器，还有一批内置技能可以直接使用。
+- **邀请好友。** 用 `/invite` 生成邀请链接，双方都能获得额外积分奖励。
+
+## 更多文档
+
+- [广告与隐私](/docs/ads-and-privacy)：终端广告如何运作，会话数据会被怎样收集和使用。
+- [邀请好友](/docs/referrals)：邀请规则与奖励说明。
+- [更新与故障排查](/docs/updating-and-troubleshooting)：自动更新机制与常见问题修复。
+- [从 Claude Code 迁移](/docs/moving-from-claude-code)：把指令文件、技能、MCP 服务器和自定义命令带过来。
+- [DeepSeek Harness 插件](/docs/deepseek-harness)：在 DeepSeek Harness 里使用 Freepi 的免费模型。
+
+<Aside type="note" title="面向 AI 智能体">
+  本站每个页面都同时提供 Markdown 版本（页面地址后加 `index.md`，例如 `/docs/getting-started/index.md`），并提供 [llms.txt](/docs/llms.txt) 与 [llms-full.txt](/llms-full.txt) 索引，方便编码智能体直接阅读。
+</Aside>

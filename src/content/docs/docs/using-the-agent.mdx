@@ -1,0 +1,70 @@
+---
+title: 使用智能体
+description: Freepi 运行 pi 编程智能体。用自然语言描述你想构建、修复或了解的内容，智能体就会在你当前目录里动手。
+sidebar:
+  order: 2
+---
+
+Freepi 运行的是 pi 编程智能体。在提示符下描述你的需求并回车，就像和其他编程助手对话一样。例如：
+
+- "找出登录测试失败的原因并修好它"
+- "解释一下 `src/queue.ts` 是做什么的"
+
+智能体会读取和搜索你的项目、提出修改方案并编辑文件。请先 `cd` 到希望它工作的项目目录，再运行 `free-pi-cli`。
+
+## 智能体能做什么
+
+智能体只能使用 Freepi 提供给你的工具。文件和 shell 工具包括：
+
+| 工具 | 作用 |
+| --- | --- |
+| `read` | 读取文件 |
+| `write` | 创建或覆盖文件 |
+| `edit` | 修改文件的一部分 |
+| `bash` | 执行 shell 命令 |
+| `grep` | 搜索文件内容 |
+| `find` | 按名称查找文件 |
+| `ls` | 列出目录内容 |
+
+由于 `bash`、`write` 和 `edit` 能改动你的机器，请在你愿意让它修改的项目里运行 Freepi，并把代码纳入版本控制。
+
+Freepi 还额外提供这些工具：
+
+- `todo`：为多步骤任务维护待办清单
+- `web_search`：搜索网页获取最新信息
+- `docs_lookup`：查询库和框架文档
+- `generate_image`：根据提示词生成图片文件
+- `look_at_image`：就项目里的截图或图片提问
+- `create_artifact`：把 HTML 页面（看板、图表或报告）保存到项目的 `artifacts/` 目录
+- `create_website` 和 `manage_websites`：从项目发布网站，以及列出、回滚或取消发布
+- `create_video` 和 `resume_video`：使用高级积分生成短视频（账号开通该能力时可用）
+- `subagent`：把任务的一部分交给子智能体处理（需要高级积分）
+- `agent_drive_save`、`agent_drive_get` 和 `agent_drive_list`：向 [Agent Drive](/docs/agent-drive) 保存、获取和列出文件
+- `free_pi_usage`：查看用量，与 `/usage` 命令一致
+- `free_pi_buy_credits`：打开购买积分页面
+- `free_pi_docs`：返回一份内置简介，方便你直接向智能体询问 Freepi 自身的额度、命令等问题
+
+通过 `free-pi-cli mcp` 添加的 MCP 服务器工具同样可用。如果模型收到了其他任何未授权的工具，CLI 会拦截这次调用并向服务器报告。
+
+## 终端里的快捷键
+
+- `Esc`：智能体正在工作时打断它
+- `Ctrl+C`：清空输入，或退出
+- `/`：打开命令列表，见 [命令与参数](/docs/commands-and-flags)
+- `!`：自己执行 shell 命令，在 `!` 后面输入命令
+- `Ctrl+O`：展开或折叠工具调用输出
+
+## 会话与恢复
+
+你可以在多个终端同时运行 Freepi。已登录账号最多可以同时运行 4 个会话。使用积分付费的请求只有在没有其他进行中的请求时才会执行，所以第二个会话会等第一个结束。如果之前的会话卡住了（比如终端被强制关闭），在智能体里运行 `/close-other-session` 即可清理。
+
+每次运行 `npx -y free-pi-cli@latest` 都会开启一个新会话。要接着之前的会话继续：
+
+- `free-pi-cli --continue`（或 `--resume`）：恢复当前文件夹的最近一次会话
+- `free-pi-cli --session <id>`：恢复指定会话，退出时 Freepi 会打印完整的恢复命令
+- 在 Freepi 里输入 `/resume`：切换到其他更早的会话
+- `free-pi-cli --new` 或 `/new`：开启一个全新会话
+
+## 切换模型
+
+在智能体里输入 `/model` 打开模型选择器；也可以启动时用 `--model <id>` 指定默认模型。详见 [模型与额度](/docs/models-and-limits)。

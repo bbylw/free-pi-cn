@@ -1,0 +1,43 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import LandingNav from "@/components/landing/LandingNav.astro";
+import LandingHero from "@/components/landing/LandingHero.astro";
+import LandingFeatures from "@/components/landing/LandingFeatures.astro";
+import LandingQuickstart from "@/components/landing/LandingQuickstart.astro";
+import LandingModels from "@/components/landing/LandingModels.astro";
+import LandingDocs from "@/components/landing/LandingDocs.astro";
+import LandingPricing from "@/components/landing/LandingPricing.astro";
+import LandingFaq from "@/components/landing/LandingFaq.astro";
+import LandingFooter from "@/components/landing/LandingFooter.astro";
+
+const title = "Freepi — 终端里的免费 AI 编程智能体";
+const description =
+  "Freepi 是终端里的免费 AI 编程智能体：npx -y free-pi-cli@latest 即可安装，GitHub 登录，无需 API Key。每日免费额度、多模型切换、内置工具与 MCP 扩展，由体面的终端广告支持。";
+---
+
+<BaseLayout title={title} description={description} socialImageAlt="Freepi 文档 — 终端里的免费 AI 编程智能体">
+  <div class="landing-dark min-h-screen bg-[#0B0B10] text-white antialiased">
+    <LandingNav />
+    <main id="main-content">
+      <LandingHero />
+      <LandingFeatures />
+      <LandingQuickstart />
+      <LandingModels />
+      <LandingDocs />
+      <LandingPricing />
+      <LandingFaq />
+    </main>
+    <LandingFooter />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  /* 落地页固定深色：避免浅色主题下过滚动时露出浅色背景。 */
+  html:has(.landing-dark) body {
+    background-color: #0b0b10;
+  }
+  .landing-dark ::selection {
+    background: rgba(59, 130, 246, 0.4);
+    color: #fff;
+  }
+</style>

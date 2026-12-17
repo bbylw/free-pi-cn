@@ -1,0 +1,108 @@
+---
+import Logo from "@/components/Logo.astro";
+import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+
+const columns = [
+  {
+    title: "产品",
+    links: [
+      { label: "快速开始", href: "/docs/getting-started" },
+      { label: "使用智能体", href: "/docs/using-the-agent" },
+      { label: "模型与额度", href: "/docs/models-and-limits" },
+      { label: "Freepi 推理 API", href: "/docs/api" },
+      { label: "Agent Drive", href: "/docs/agent-drive" },
+    ],
+  },
+  {
+    title: "文档",
+    links: [
+      { label: "文档首页", href: "/docs" },
+      { label: "命令与参数", href: "/docs/commands-and-flags" },
+      { label: "从 Claude Code 迁移", href: "/docs/moving-from-claude-code" },
+      { label: "更新与故障排查", href: "/docs/updating-and-troubleshooting" },
+      { label: "面向 AI：llms.txt", href: "/llms.txt" },
+    ],
+  },
+  {
+    title: "资源",
+    links: [
+      { label: "GitHub 仓库", href: "https://github.com/dennisonbertram/free-pi-cli", external: true },
+      { label: "npm 包", href: "https://www.npmjs.com/package/free-pi-cli", external: true },
+      { label: "freepi.ai 官网", href: "https://freepi.ai", external: true },
+      { label: "更新日志", href: "https://github.com/dennisonbertram/free-pi-cli/blob/main/CHANGELOG.md", external: true },
+    ],
+  },
+  {
+    title: "条款",
+    links: [
+      { label: "广告与隐私", href: "/docs/ads-and-privacy" },
+      { label: "服务条款", href: "https://freepi.ai/terms", external: true },
+      { label: "隐私政策", href: "https://freepi.ai/privacy", external: true },
+      { label: "邀请好友", href: "/docs/referrals" },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-white/[0.06] bg-[#08080C]">
+  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_repeat(4,1fr)]">
+      <div class="max-w-xs">
+        <a href="/" class="flex items-center gap-2.5 text-white no-underline">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C6FD6]">
+            <Logo class="h-4 w-7 text-white" />
+          </span>
+          <span class="text-base font-semibold tracking-tight">Freepi</span>
+        </a>
+        <p class="mt-4 text-sm leading-6 text-white/50">
+          终端里的免费 AI 编程智能体。终端广告和每日免费额度为模型付费，你永远不需要填写银行卡。
+        </p>
+        <div class="mt-5 flex items-center gap-2">
+          <a
+            href="https://github.com/dennisonbertram/free-pi-cli"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white"
+          >
+            <Icon name="ph:github-logo" class="h-4 w-4" />
+          </a>
+          <a
+            href="https://freepi.ai"
+            target="_blank"
+            rel="noopener"
+            aria-label="freepi.ai"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white"
+          >
+            <Icon name="ph:globe" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      {columns.map((col) => (
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white/40">{col.title}</h3>
+          <ul class="mt-4 space-y-2.5">
+            {col.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  target={"external" in link && link.external ? "_blank" : undefined}
+                  rel={"external" in link && link.external ? "noopener" : undefined}
+                  class="text-sm text-white/60 no-underline transition-colors hover:text-white"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+      <p>Freepi CLI 以 MIT 许可开源。本站内容根据官方 README 与 freepi.ai/docs 整理，具体条款与数据以官方页面为准。</p>
+      <p class="font-mono">npx -y free-pi-cli@latest</p>
+    </div>
+  </div>
+</footer>

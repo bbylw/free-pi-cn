@@ -1,0 +1,54 @@
+---
+title: 在 DeepSeek Harness 中使用 Freepi
+description: 通过官方插件在 DeepSeek Harness 应用里使用 Freepi 的免费模型。插件目前处于 beta 阶段。
+sidebar:
+  order: 11
+---
+
+## 你将获得
+
+- 在 DeepSeek Harness 的模型菜单中使用 Freepi 的模型，新会话默认选中 "Freepi Auto"。无需 API Key，无需信用卡。
+- 输入框上方有一条广告栏，和 CLI 一样，由广告为模型付费。
+- 与 CLI 相同的账号、每日免费额度和限制。见 [模型与额度](/docs/models-and-limits)。
+
+## 安装
+
+在 DeepSeek Harness 的 Web 版本中：
+
+```sh
+dsh plugin --profile web add dsh-free-pi-official@beta
+```
+
+在桌面应用中，先打开一次应用，然后完全退出，再运行：
+
+```sh
+dsh plugin --profile desktop add dsh-free-pi-official@beta
+```
+
+请使用 DeepSeek Harness 自带的 `dsh` 命令。安装完成后重新启动应用。包名是 `dsh-free-pi-official`，名称相似的其他包并非由 Freepi 提供。
+
+## 登录
+
+输入框上方会出现 Freepi 广告栏。点击栏中的 **Sign in with GitHub**，在打开的浏览器标签页中完成登录。广告栏之后会显示广告，你就可以发送第一条消息了。
+
+## 广告栏必须保持在屏幕上
+
+只有广告栏可见时 Freepi 才会响应消息。如果广告栏被其他窗口、菜单或浏览器扩展遮挡，或者标签页处于后台，下一条消息会被拒绝，广告栏会说明原因。把广告栏露出来再发送即可。长时间无操作后，广告栏会询问 "Still there?"，点击 **I'm here** 继续。显示广告本身就是全部要求，点击广告从来不是必须的，也不会带来奖励。
+
+## 适用范围
+
+- Chromium 内核浏览器：Chrome、Edge、Brave、Arc 等。Firefox 和 Safari 不受支持，因为它们无法告诉广告栏自身是否被遮挡。
+- macOS 上的 DeepSeek Harness 桌面应用。Windows 和 Linux 尚未测试。
+- 如果内容拦截器隐藏了广告栏，Freepi 在 Harness 中将无法工作；请为 Harness 页面放行。
+
+## 购买积分
+
+已购买的积分在 Harness 中与在 CLI 中一样有效。用同一账号登录 [freepi.ai](https://freepi.ai)，在控制台选择 **Buy credits** 即可。付费使用时广告栏同样需要保持显示。
+
+## 卸载
+
+在 DeepSeek Harness 的插件页面卸载 "Freepi"，或运行：
+
+```sh
+dsh plugin --profile web remove dsh-free-pi-official
+```

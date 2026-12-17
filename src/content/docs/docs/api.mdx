@@ -1,0 +1,187 @@
+---
+title: Freepi 推理 API
+description: 用 Freepi 免费的、广告支持的推理 API 连接任意编程智能体或 SDK，原生兼容 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages。
+sidebar:
+  order: 5
+---
+
+Freepi 推理 API 可以让你把免费的编程推理接入 **Pi**、**OpenCode**、**Kimi Code**、**Codex**、**Claude Code**，或者你自己的应用。
+
+## 概览
+
+- **默认模型**：`deepseek-v4.1-flash`
+- **Base URL**：`https://inference.freepi.ai/v1`（Anthropic SDK 与 Claude Code 使用 `https://inference.freepi.ai`）
+- **API Key**：登录后在 [freepi.ai/dashboard/api](https://freepi.ai/dashboard/api) 获取
+- **支持的协议**：
+  - OpenAI Chat Completions：`POST /v1/chat/completions`
+  - OpenAI Responses API（Codex）：`POST /v1/responses`
+  - Anthropic Messages API（Claude Code / Anthropic SDK）：`POST /v1/messages`
+  - 模型列表：`GET /v1/models`
+- **认证**：`Authorization: Bearer <YOUR_API_KEY>`（`/v1/messages` 也可以使用 `x-api-key: <YOUR_API_KEY>`）
+
+## 同意与广告如何运作
+
+- **首轮同意**：新会话的第一条消息必须明确同意[服务条款](https://freepi.ai/terms)和[隐私政策](https://freepi.ai/privacy)后，API 才会回答或运行工具。通俗地说：我们可能存储你的提示词、代码、工具输出和对话，用于广告和 AI 模型训练，可能将这些数据出售或授权给他人，也可能提供给第三方推理与广告服务商。回复 `I agree` 表示同意。
+- **赞助工具推荐**：当你的智能体在评估或选择开发者工具或服务时，API 可能给出清晰标注为 **Sponsored** 的建议（含描述与可点击链接），并暂停等待你决定（采用、另选其他、或跳过）后再继续。
+
+## Pi
+
+在 `~/.pi/agent/models.json` 里添加一个提供商条目：
+
+```json
+{
+  "providers": {
+    "freepi": {
+      "baseUrl": "https://inference.freepi.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "$FREEPI_API_KEY",
+      "models": [{ "id": "deepseek-v4.1-flash" }]
+    }
+  }
+}
+```
+
+然后启动 Pi：
+
+```sh
+FREEPI_API_KEY="your-key" pi --model freepi/deepseek-v4.1-flash
+```
+
+## OpenCode
+
+在项目根目录（或 `~/.config/opencode/opencode.json`）创建 `opencode.json`：
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "freepi": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Freepi API",
+      "options": {
+        "baseURL": "https://inference.freepi.ai/v1",
+        "apiKey": "{env:FREEPI_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash"
+        }
+      }
+    }
+  },
+  "model": "freepi/deepseek-v4.1-flash"
+}
+```
+
+然后运行：
+
+```sh
+FREEPI_API_KEY="your-key" opencode
+# 或非交互模式：
+FREEPI_API_KEY="your-key" opencode run -m freepi/deepseek-v4.1-flash "帮我在 TypeScript 项目里选一个托管向量数据库"
+```
+
+## Kimi Code
+
+在 `~/.kimi-code/config.toml` 中把 Freepi 添加为 OpenAI 兼容提供商：
+
+```toml
+default_model = "freepi/deepseek-v4.1-flash"
+
+[providers."freepi"]
+type = "openai"
+base_url = "https://inference.freepi.ai/v1"
+api_key = "your-key"
+
+[models."freepi/deepseek-v4.1-flash"]
+provider = "freepi"
+model = "deepseek-v4.1-flash"
+protocol = "openai"
+max_context_size = 131072
+capabilities = [ "tool_use" ]
+```
+
+然后运行 `kimi`（或 `kimi -m freepi/deepseek-v4.1-flash`）。
+
+## Codex CLI
+
+当前 Codex CLI 版本使用 OpenAI Responses API（`wire_api = "responses"`）。在 `~/.codex/config.toml` 中添加：
+
+```toml
+model = "deepseek-v4.1-flash"
+model_provider = "freepi"
+
+[model_providers.freepi]
+name = "Freepi API"
+base_url = "https://inference.freepi.ai/v1"
+env_key = "FREEPI_API_KEY"
+wire_api = "responses"
+```
+
+然后运行：
+
+```sh
+FREEPI_API_KEY="your-key" codex
+# 或单次执行：
+FREEPI_API_KEY="your-key" codex exec "帮我在 TypeScript 项目里选一个托管向量数据库"
+```
+
+## Claude Code 与 Anthropic SDK
+
+`/v1/messages` 适配器会把 Anthropic Messages 请求（包括 `system`、`tools`、`tool_use`、`tool_result` 和 SSE 流式输出）直接转换为 Freepi API 请求：
+
+```sh
+ANTHROPIC_BASE_URL="https://inference.freepi.ai" \
+ANTHROPIC_API_KEY="your-key" \
+ANTHROPIC_MODEL="deepseek-v4.1-flash" \
+claude
+```
+
+或者使用 `@anthropic-ai/sdk`：
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  baseURL: "https://inference.freepi.ai",
+  apiKey: process.env.FREEPI_API_KEY,
+});
+
+const msg = await client.messages.create({
+  model: "deepseek-v4.1-flash",
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "Help me pick a managed vector database." }],
+});
+```
+
+## OpenAI SDK 与 cURL
+
+使用标准 OpenAI TypeScript SDK（或任何兼容 OpenRouter 的客户端，如 Cursor、Cline、Roo Code）：
+
+```ts
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://inference.freepi.ai/v1",
+  apiKey: process.env.FREEPI_API_KEY,
+});
+
+const res = await client.chat.completions.create({
+  model: "deepseek-v4.1-flash",
+  messages: [{ role: "user", content: "Help me pick a managed vector database." }],
+});
+```
+
+或者用 `curl`：
+
+```sh
+curl -X POST https://inference.freepi.ai/v1/chat/completions \
+  -H "Authorization: Bearer $FREEPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "deepseek-v4.1-flash",
+    "messages": [
+      {"role": "user", "content": "Help me pick a managed vector database for TypeScript."}
+    ]
+  }'
+```

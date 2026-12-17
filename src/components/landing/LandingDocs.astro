@@ -1,0 +1,72 @@
+---
+import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+
+const docs = [
+  { icon: "ph:rocket-launch", title: "快速开始", body: "安装、登录，完成第一次编程会话。", href: "/docs/getting-started" },
+  { icon: "ph:robot", title: "使用智能体", body: "内置工具、快捷键、会话恢复与模型切换。", href: "/docs/using-the-agent" },
+  { icon: "ph:terminal-window", title: "命令与参数", body: "命令行参数、环境变量与全部斜杠命令。", href: "/docs/commands-and-flags" },
+  { icon: "ph:gauge", title: "模型与额度", body: "每日额度、并发限制，以及额度用完怎么办。", href: "/docs/models-and-limits" },
+  { icon: "ph:plugs-connected", title: "Freepi 推理 API", body: "兼容 OpenAI 与 Anthropic 协议，一个 Key 接入任意工具。", href: "/docs/api" },
+  { icon: "ph:cloud-arrow-up", title: "Agent Drive", body: "5 GB 端到端加密云存储，跨会话保存文件。", href: "/docs/agent-drive" },
+  { icon: "ph:arrows-left-right", title: "从 Claude Code 迁移", body: "带走指令、技能、MCP 服务器和历史会话。", href: "/docs/moving-from-claude-code" },
+  { icon: "ph:wrench", title: "更新与故障排查", body: "自动更新机制与常见问题的修复方法。", href: "/docs/updating-and-troubleshooting" },
+];
+---
+
+<section id="docs" class="scroll-mt-20 border-b border-white/[0.06] py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5A03C]">文档</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">写给开发者，也写给智能体</h2>
+        <p class="mt-4 text-base leading-8 text-white/55">
+          完整的 Freepi CLI 文档：从安装登录到 API 接入、隐私说明和故障排查，全部从官方 README 与 freepi.ai/docs 整理。
+        </p>
+      </div>
+      <a
+        href="/docs"
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white/85 no-underline transition-colors hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+      >
+        进入文档首页
+        <Icon name="ph:arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {docs.map((doc) => (
+        <a
+          href={doc.href}
+          class="group relative flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 no-underline transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B82F6]/40 hover:bg-white/[0.05]"
+        >
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#9CC4FF] transition-colors group-hover:bg-[#3B82F6]/20 group-hover:text-white">
+            <Icon name={doc.icon} class="h-[18px] w-[18px]" />
+          </span>
+          <h3 class="mt-4 text-[15px] font-semibold text-white">{doc.title}</h3>
+          <p class="mt-1.5 flex-1 text-sm leading-6 text-white/50">{doc.body}</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-white/40 transition-colors group-hover:text-[#9CC4FF]">
+            阅读
+            <Icon name="ph:arrow-right" class="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-start gap-3">
+        <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#7C6FD6]/20 text-[#C6C0FF]">
+          <Icon name="ph:sparkle" class="h-4 w-4" />
+        </span>
+        <div>
+          <p class="text-sm font-medium text-white">为 AI 智能体准备的文档</p>
+          <p class="mt-1 text-xs leading-6 text-white/50">
+            每个页面都有 Markdown 版本（页面地址后加 <code class="font-mono text-white/70">index.md</code>），还提供 <code class="font-mono text-white/70">/llms.txt</code> 与 <code class="font-mono text-white/70">/llms-full.txt</code>，编码智能体可以直接读取。
+          </p>
+        </div>
+      </div>
+      <div class="flex shrink-0 flex-wrap gap-2">
+        <a href="/llms.txt" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-white/70 no-underline transition-colors hover:border-white/25 hover:text-white">/llms.txt</a>
+        <a href="/docs/getting-started/index.md" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-white/70 no-underline transition-colors hover:border-white/25 hover:text-white">index.md</a>
+      </div>
+    </div>
+  </div>
+</section>

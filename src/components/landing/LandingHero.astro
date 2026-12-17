@@ -1,0 +1,140 @@
+---
+import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+import CommandBox from "./CommandBox.astro";
+
+const facts = [
+  "无需信用卡",
+  "开源 MIT",
+  "macOS · Linux · Windows",
+  "每日免费额度",
+];
+---
+
+<section class="relative overflow-hidden border-b border-white/[0.06]">
+  <!-- 背景：网格 + 光晕 -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+    <div class="lp-grid-bg absolute inset-0"></div>
+    <div class="animate-lp-glow absolute -top-40 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full bg-[#3B82F6]/25 blur-[120px]"></div>
+    <div class="absolute right-[8%] top-[22%] h-64 w-64 rounded-full bg-[#7C6FD6]/20 blur-[90px]"></div>
+    <div class="absolute left-[6%] top-[36%] h-56 w-56 rounded-full bg-[#F5A03C]/12 blur-[90px]"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
+    <div class="mx-auto max-w-3xl text-center">
+      <a
+        href="https://github.com/dennisonbertram/free-pi-cli"
+        target="_blank"
+        rel="noopener"
+        class="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1.5 pr-3 text-xs text-white/70 no-underline backdrop-blur-sm transition-colors hover:border-white/25 hover:text-white"
+      >
+        <span class="rounded-full bg-[#3B82F6]/20 px-2 py-0.5 text-[11px] font-semibold text-[#9CC4FF]">免费</span>
+        <span>终端广告支持 · 开源 MIT · 无需 API Key</span>
+        <Icon name="ph:arrow-up-right" class="h-3.5 w-3.5 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+      </a>
+
+      <h1 class="mt-7 text-balance text-[2.5rem] font-semibold leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
+        终端里的
+        <span class="lp-gradient-text block pb-1">免费 AI 编程智能体</span>
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-pretty text-base leading-8 text-white/60 sm:text-lg sm:leading-9">
+        Freepi 运行开源的 pi 编程智能体，用 GitHub 登录即可开始。它读你的代码、改文件、跑命令、修测试——模型费用由终端里体面的广告和每日免费额度承担，你不用填银行卡，也不用管 API Key。
+      </p>
+
+      <div class="mx-auto mt-9 max-w-xl">
+        <CommandBox command="npx -y free-pi-cli@latest" size="lg" />
+        <p class="mt-3 text-xs text-white/40">
+          需要 Node.js 22.15+ · 也可以 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/70">npm install -g free-pi-cli</code> 后直接运行 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/70">free-pi-cli</code>
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/docs/getting-started"
+          class="inline-flex items-center gap-2 rounded-xl bg-[#3B82F6] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[0_10px_40px_-10px_rgba(59,130,246,0.9)] transition-all hover:bg-[#2f73e6] hover:shadow-[0_14px_46px_-10px_rgba(59,130,246,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+        >
+          阅读文档
+          <Icon name="ph:arrow-right" class="h-4 w-4" />
+        </a>
+        <a
+          href="/docs/api"
+          class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-5 py-3 text-sm font-medium text-white/85 no-underline backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
+        >
+          <Icon name="ph:plugs-connected" class="h-4 w-4" />
+          接入推理 API
+        </a>
+      </div>
+
+      <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/45">
+        {facts.map((fact) => (
+          <li class="flex items-center gap-1.5">
+            <Icon name="ph:check-circle" class="h-3.5 w-3.5 text-emerald-400/80" />
+            {fact}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- 终端演示 -->
+    <div class="relative mx-auto mt-16 max-w-3xl sm:mt-20">
+      <div aria-hidden="true" class="absolute -inset-x-8 -top-6 bottom-0 rounded-[36px] bg-gradient-to-b from-[#3B82F6]/25 via-[#7C6FD6]/10 to-transparent blur-2xl"></div>
+
+      <div class="lp-card-glow animate-lp-float relative overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E15]/95 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur">
+        <!-- 窗口标题栏 -->
+        <div class="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.02] px-4 py-3">
+          <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
+          <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
+          <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
+          <span class="ml-3 flex items-center gap-2 font-mono text-xs text-white/45">
+            <Icon name="ph:terminal-window" class="h-3.5 w-3.5" />
+            ~/my-project — free-pi-cli
+          </span>
+        </div>
+
+        <!-- 终端内容 -->
+        <div class="space-y-3 px-4 py-5 font-mono text-[12.5px] leading-6 text-white/75 sm:px-6 sm:text-[13.5px]">
+          <div class="flex flex-wrap items-center gap-x-2">
+            <span class="text-[#7C9DFF]">$</span>
+            <span class="text-white">npx -y free-pi-cli@latest</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/40">
+            <span class="flex items-center gap-1 text-emerald-400/90"><Icon name="ph:check" class="h-3.5 w-3.5" />已登录 · GitHub</span>
+            <span>模型 <span class="text-white/70">Particle-1</span> · <span class="text-[#9CC4FF]">/model</span> 切换</span>
+          </div>
+
+          <div class="border-t border-white/[0.06] pt-4">
+            <div class="flex gap-2 text-white">
+              <span class="text-[#F5A03C]">&gt;</span>
+              <span>登录测试一直失败，帮我看看并修好它</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 border-l-2 border-[#3B82F6]/40 pl-4 text-white/65">
+            <div class="flex items-center gap-2"><Icon name="ph:circle-notch" class="h-3.5 w-3.5 text-[#7C9DFF]" /><span><span class="text-white/90">读取</span> src/auth/login.test.ts</span></div>
+            <div class="flex items-center gap-2"><Icon name="ph:magnifying-glass" class="h-3.5 w-3.5 text-[#7C9DFF]" /><span><span class="text-white/90">grep</span> "login" src/ — 3 处匹配</span></div>
+            <div class="flex items-start gap-2"><Icon name="ph:lightbulb" class="mt-1 h-3.5 w-3.5 shrink-0 text-[#F5A03C]" /><span>token 过期时间把毫秒当成了秒，修正 <span class="rounded bg-white/[0.06] px-1">src/auth/token.ts</span></span></div>
+            <div class="flex items-center gap-2"><Icon name="ph:pencil-simple" class="h-3.5 w-3.5 text-[#7C9DFF]" /><span><span class="text-white/90">编辑</span> src/auth/token.ts</span></div>
+            <div class="flex items-center gap-2"><Icon name="ph:terminal" class="h-3.5 w-3.5 text-[#7C9DFF]" /><span><span class="text-white/90">执行</span> npm test</span></div>
+            <div class="flex items-center gap-2 text-emerald-400"><Icon name="ph:check-circle" class="h-3.5 w-3.5" /><span>12 passed (2.4s)</span></div>
+          </div>
+
+          <p class="text-white/85">
+            已修复：过期判断按时钟单位换算，并补了一条边界测试。可以继续提问，或输入
+            <span class="text-[#9CC4FF]">/usage</span> 查看今日额度。
+          </p>
+
+          <div class="flex items-center gap-2 border-t border-white/[0.06] pt-3 text-white/50">
+            <span class="text-[#F5A03C]">&gt;</span>
+            <span class="h-4 w-[7px] animate-lp-blink bg-white/70"></span>
+          </div>
+
+          <!-- 终端广告卡片 -->
+          <div class="mt-4 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-white/40">
+            <span class="mr-2 rounded border border-white/15 px-1 py-0.5 text-[10px] uppercase tracking-wide text-white/50">赞助</span>
+            广告以一张体面的卡片出现在这里，为你的免费推理付费。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

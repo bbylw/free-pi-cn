@@ -1,0 +1,57 @@
+---
+title: 更新与故障排查
+description: free-pi-cli 如何保持最新，以及最常见问题的修复方法。
+sidebar:
+  order: 9
+---
+
+## 更新
+
+- **通过 npx 运行**：`npx free-pi-cli` 可能复用 npm 缓存的旧版本。总是运行 `npx -y free-pi-cli@latest` 以获取最新版本。
+- **全局安装**：CLI 启动时会检查新版本。如果存在新版本且你是用 `npm install -g` 安装的，它会自动更新，新版本在下次启动时生效。你也可以在智能体里运行 `/update`，或自己执行 `npm install -g free-pi-cli@latest`。
+- **强制更新**：如果你的版本低于服务器允许的最低版本，CLI 会尝试自动更新，失败时停止并提示用 `npx free-pi-cli@latest` 更新。
+- **关闭自动更新**：单次运行设置 `FREEPI_NO_AUTO_UPDATE=1`，或把 `{"autoUpdate": false}` 写入 `~/.free-pi/config.json`。关闭后标题栏会显示 "Update Available" 提示。
+- **更新之后**：下次启动会展示一次更新内容，任何时候都可以用 `/whats-new` 查看最近的亮点。
+
+离线时，启动版本检查不会打扰你；检查失败也从不阻止 CLI 启动。
+
+## 故障排查
+
+### "free-pi-cli can't run on Node ..."
+
+你的 Node.js 版本太旧。智能体需要 Node 22.15 或更新版本（Current 版本线需要 23.8 或更新版本）。升级（例如 `nvm install 22`）后重新运行 `npx -y free-pi-cli@latest`。
+
+### "first-run consent needs an interactive terminal"
+
+你在标准输入不是终端的环境（如脚本或 CI）里运行了 CLI。Freepi 是交互式终端应用，请在普通终端中运行 `npx -y free-pi-cli@latest`。
+
+### 登录时没有打开浏览器
+
+在 SSH 或容器环境中没有浏览器可用，CLI 会打印 GitHub 设备码和一个 github.com 网址。在任意设备上打开网址并输入代码即可。在普通机器上也可以用 `npx -y free-pi-cli@latest --device-login` 主动使用这种方式。
+
+### 会话卡住，或提示已有会话在运行
+
+在每日免费额度内，已登录账号在 CLI 和 Handoff 合计最多可运行 4 个并发会话（使用购买或赠送积分时只允许 1 个活跃流）。如果之前的会话没有正常退出导致达到上限：
+
+- 在智能体里运行 `/close-other-session`；
+- 如果连智能体都启动不了，等待旧会话租约过期后重试。
+
+### 请求失败，提示限流或额度消息
+
+你大概用完了今天的免费额度。运行 `/usage` 查看，处理方法见 [模型与额度](/docs/models-and-limits)。
+
+### 我想重新登录，或切换 GitHub 账号
+
+运行 `free-pi-cli logout`，然后重新启动 CLI，按提示同意并登录。
+
+### "unknown argument"
+
+CLI 会拒绝不认识的参数和子命令，避免拼写错误悄悄开启消耗额度的会话。支持的命令和参数见 [命令与参数](/docs/commands-and-flags)。
+
+### 智能体提示某个工具不被允许
+
+只有内置工具列表中的工具被允许使用。见 [使用智能体](/docs/using-the-agent)。
+
+## 获取帮助
+
+直接问智能体即可——它内置了关于 Freepi 的简介。账号或法律问题请发邮件到 legal@freepi.ai。

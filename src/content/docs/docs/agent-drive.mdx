@@ -1,0 +1,58 @@
+---
+title: Agent Drive
+description: 随 Freepi 账号附赠的 5 GB 免费加密云存储，用来保存智能体产出的文件。
+sidebar:
+  order: 6
+---
+
+Agent Drive 是随 Freepi 账号附赠的 5 GB 免费加密云存储，为智能体的工作成果提供跨会话、跨设备的存放位置：计划、报告、设计、生成的文件和交接说明。文件在上传前会在你的电脑上加密，密钥只留在本机，Freepi 任何人都无法打开你的文件。
+
+## 设置
+
+首次启动 Freepi 0.6.33 及以上版本时，会询问你是否要设置 Agent Drive。你可以拒绝，Freepi 会记住你的选择，之后不再在启动时询问。
+
+你也可以随时：
+
+- 输入 `/drive` 手动设置；
+- 让智能体在需要时自行设置。它会先征求你的同意，如果你拒绝，本次会话内不再询问。
+
+## 使用
+
+直接告诉智能体把某个文件保存到 Agent Drive，或者取回某个文件即可。智能体有三个工具：`agent_drive_save`、`agent_drive_get` 和 `agent_drive_list`。保存成功后会告诉你文件路径。
+
+## 命令
+
+| 命令 | 说明 |
+| --- | --- |
+| `/drive` | 查看存储状态：方案、已用空间、drive id、密钥文件和备份情况 |
+| `/drive ls [prefix]` | 列出文件 |
+| `/drive backup <file>` | 导出恢复文件，请保存在本机之外的安全位置 |
+| `/drive import <file>` | 在本机导入恢复文件 |
+| `/drive delete` | 告诉你如何删除 drive |
+| `/drive help` | 显示这些命令的帮助 |
+
+## 备份你的密钥
+
+你的 drive 密钥只保存在本机。如果电脑丢失且没有备份，文件将无法打开。设置完成后，请运行：
+
+```sh
+/drive backup ~/agent-drive-recovery.txt
+```
+
+并把这个文件放到安全的地方。要在另一台电脑上使用同一个 drive，在那台电脑上运行 `/drive import <recovery-file>`。
+
+## 删除 drive
+
+删除 drive 只能在 Agent Drive 网站上进行，不能在 CLI 中完成：
+
+<Steps>
+  <Step title="打开控制台">
+    打开 [freepi.ai/dashboard](https://freepi.ai/dashboard)，用你的 Freepi 账号登录。
+  </Step>
+  <Step title="进入 Agent Drive">
+    点击 **Agent Drive**，这会登录到 Agent Drive 网站。
+  </Step>
+  <Step title="删除 drive">
+    在网站上删除你的 drive。删除的文件无法恢复。
+  </Step>
+</Steps>

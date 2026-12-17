@@ -1,0 +1,82 @@
+---
+title: 命令与参数
+description: free-pi-cli 的命令行参数、子命令、环境变量和斜杠命令速查。
+sidebar:
+  order: 3
+---
+
+## 命令行
+
+```sh
+free-pi-cli [command]
+```
+
+- `free-pi-cli`：启动编程智能体。首次运行会显示同意页与登录流程。
+- `free-pi-cli --model <id>`：以指定模型启动并保存为默认模型，例如 `--model savant-1.4`。服务器不提供的 id 会被忽略并给出提示（需要 0.6.33 及以上版本）。
+- `free-pi-cli --continue`（或 `--resume`）：恢复当前文件夹最近一次会话。
+- `free-pi-cli --new`：直接开启新会话，不询问是否恢复最近的会话。
+- `free-pi-cli --session <id>`：按 ID 恢复指定会话。
+- `free-pi-cli --import [claude|codex|opencode]`：导入并继续 Claude Code 或 Codex 的最近会话（支持 opencode 渠道）。
+- `free-pi-cli --device-login`：使用 GitHub 设备码登录，而不是打开浏览器。
+- `free-pi-cli --redeem <code>`：启动前兑换积分码。
+- `free-pi-cli --ref <code>` / `--src <channel>`：记录首次运行的推荐码或渠道归因。
+- `free-pi-cli logout`：在 Freepi 服务器上吊销登录状态，然后删除本地保存的登录凭证；下次运行需要重新登录。
+- `free-pi-cli mcp <command>`：添加、删除、列出或登录你自己的 MCP 服务器（`free-pi-cli mcp --help` 查看详情）。
+- `free-pi-cli --version` 或 `-v`：打印 CLI 版本。
+- `free-pi-cli --help`、`-h` 或 `help`：打印用法说明。
+
+其他任何参数都会打印帮助并以错误退出。这是刻意设计的：拼错的命令（例如 `loguot`）不会悄悄启动一个消耗你额度的会话。`--version` 和 `--help` 不会连接 Freepi 服务器；`logout` 只在尝试吊销登录凭证时连接服务器。
+
+这些命令都可以用 `npx -y free-pi-cli@latest ...` 运行，无需全局安装。
+
+## 环境变量
+
+| 变量 | 作用 |
+| --- | --- |
+| `FREEPI_BASE_URL` | 覆盖后端地址，默认 `https://api.freepi.ai`，可用于指向本地开发服务器 |
+| `FREEPI_DEVICE_LOGIN` | 设为 `1` 强制使用 GitHub 设备码登录（同 `--device-login`） |
+| `FREEPI_NO_AUTO_UPDATE` | 设为任意值，本次运行关闭原地自动更新 |
+| `FREEPI_NO_GRAVITY_PIXEL` | 设为 `1` 关闭 Gravity 的广告归因像素 |
+| `FREEPI_NO_INTRO` | 设为 `1` 或 `true` 跳过首次运行的欢迎消息 |
+| `FREEPI_REF` / `FREEPI_SRC` | 未传 `--ref` / `--src` 时的推荐码与渠道 |
+| `FREEPI_KEEP_ENV_PROVIDERS` | 设为 `1` 时在模型选择器中保留你自己环境里的模型提供商。默认只显示 Freepi 的模型；OpenAI、Anthropic、OpenCode 和 OpenRouter 的 Key 永远不会从环境中读取 |
+
+要永久关闭自动更新，创建 `~/.free-pi/config.json`，内容为 `{"autoUpdate": false}`。
+
+## 斜杠命令
+
+在智能体里输入 `/` 即可列出所有命令。以下是 Freepi 提供的命令。除 `/import`（它会总结导入的会话并开启一轮对话）外，其余命令都不消耗模型轮次，所以即使额度用完也能使用。
+
+| 命令 | 说明 |
+| --- | --- |
+| `/drive` | 设置并管理 Agent Drive 免费加密存储 |
+| `/usage` | 查看今日剩余额度、每日额度刷新时间，以及购买或赠送的积分余额 |
+| `/buy-credits` | 打开购买额外积分的页面 |
+| `/redeem <code>` | 兑换积分码 |
+| `/invite` | 打印邀请码和邀请链接，双方都能获得每日奖励 |
+| `/referrals` | 查看已注册和已达标的邀请人数，以及当前生效的奖励 |
+| `/dashboard` | 打开 Freepi 控制台（`https://freepi.ai/dashboard`） |
+| `/import [claude\|codex]` | 把最近的 Claude Code 或 Codex 会话导入当前文件夹 |
+| `/todos` | 列出并管理本会话的待办事项 |
+| `/tools [compact\|full\|hidden]` | 控制终端里工具调用显示多少细节 |
+| `/copy-code [N]` | 把最新（或倒数第 N 个）代码块复制到剪贴板 |
+| `/rename <name>` | 给当前会话命名，方便以后恢复 |
+| `/remote [off\|unlink]` | 连接或断开本机会话与 Telegram Remote |
+| `/reverse-engineer-anything` | 加载 `rea-agents` MCP 服务器，用于二进制、应用、APK 或网站逆向分析 |
+| `/feedback <text>` / `/bug <text>` | 向 Freepi 团队发送反馈或问题报告 |
+| `/login` / `/logout` | 在会话内登录或退出登录 |
+| `/close-other-session` | 达到并发上限时，清理卡住的会话租约 |
+| `/update` | 把 free-pi-cli 更新到最新版本 |
+| `/whats-new` | 查看最近三个版本的更新亮点 |
+| `/help` | 查看命令与快捷键帮助 |
+| `/exit` | 退出 CLI |
+| `/tos` | 在浏览器中打开服务条款 |
+| `/privacy-policy` | 在浏览器中打开隐私政策 |
+
+智能体还有 pi 自带的内置命令，例如 `/model`。
+
+### 部分命令细节
+
+- **`/usage`**：打印今日剩余与总额度、美东时间的额度刷新时间、购买或赠送的积分余额，以及连续使用天数。
+- **`/close-other-session`**：释放了其他会话时回复 "Cleared your other session"，否则回复 "No other session was running."。
+- **`/update`**：执行 `npm install -g free-pi-cli@latest`。如果你是通过 `npx` 启动的，它会提示你已经是最新版本；用 `npx` 获取最新版请运行 `npx -y free-pi-cli@latest`。

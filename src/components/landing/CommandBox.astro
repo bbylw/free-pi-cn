@@ -1,0 +1,74 @@
+---
+/**
+ * 一条可复制到终端的命令展示框。深色外观，适合落地页。
+ */
+interface Props {
+  command: string;
+  /** 前缀（例如终端提示符 "$"），不参与复制内容。 */
+  prompt?: string;
+  size?: "md" | "lg";
+  class?: string;
+}
+
+const { command, prompt = "$", size = "md", class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "group/cmd relative flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] backdrop-blur-sm transition-colors hover:border-white/20",
+    size === "lg" ? "px-4 py-3.5 sm:px-5" : "px-3.5 py-2.5",
+    className,
+  ]}
+>
+  <span class:list={["select-none font-mono text-[#7C9DFF]", size === "lg" ? "text-base" : "text-sm"]} aria-hidden="true">
+    {prompt}
+  </span>
+  <code
+    class:list={[
+      "lp-code-scroll flex-1 overflow-x-auto whitespace-nowrap font-mono text-white/95",
+      size === "lg" ? "text-sm sm:text-base" : "text-[13px] sm:text-sm",
+    ]}
+    data-copy-source>{command}</code>
+  <button
+    type="button"
+    class="flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-xs font-medium text-white/70 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C9DFF]"
+    data-copy-btn
+    aria-label={`复制命令 ${command}`}
+  >
+    <span data-copy-icon><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></span>
+    <span data-copy-check class="hidden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 text-emerald-400" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+    <span data-copy-label>复制</span>
+  </button>
+</div>
+
+<script>
+  const bindClipboard = () => {
+    document.querySelectorAll<HTMLElement>("[data-copy-btn]").forEach((btn) => {
+      if (btn.dataset.copyBound === "true") return;
+      btn.dataset.copyBound = "true";
+      btn.addEventListener("click", async () => {
+        const box = btn.closest(".group\\/cmd");
+        const source = box?.querySelector<HTMLElement>("[data-copy-source]");
+        const label = btn.querySelector<HTMLElement>("[data-copy-label]");
+        const icon = btn.querySelector<HTMLElement>("[data-copy-icon]");
+        const check = btn.querySelector<HTMLElement>("[data-copy-check]");
+        if (!source || !label) return;
+        try {
+          await navigator.clipboard.writeText(source.textContent?.trim() ?? "");
+          label.textContent = "已复制";
+          icon?.classList.add("hidden");
+          check?.classList.remove("hidden");
+        } catch {
+          label.textContent = "复制失败";
+        }
+        window.setTimeout(() => {
+          label.textContent = "复制";
+          icon?.classList.remove("hidden");
+          check?.classList.add("hidden");
+        }, 1600);
+      });
+    });
+  };
+  bindClipboard();
+  document.addEventListener("astro:page-load", bindClipboard);
+</script>

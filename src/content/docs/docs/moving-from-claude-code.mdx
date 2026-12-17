@@ -1,0 +1,85 @@
+---
+title: 从 Claude Code 迁移
+description: 如何从 Claude Code 切换到 Freepi：安装、登录，并把指令文件、技能、MCP 服务器和自定义命令带过来。
+sidebar:
+  order: 10
+---
+
+## 安装并登录
+
+在项目目录运行：
+
+```sh
+npx -y free-pi-cli@latest
+```
+
+同意条款并用 GitHub 登录即可。不需要选择套餐，也不需要粘贴 API Key。所需 Node.js 版本以及首次运行的细节见 [快速开始](/docs/getting-started)。
+
+Freepi 的文件保存在 `~/.free-pi/agent`，而不是 `~/.claude`。你现有的 Claude Code 配置不会被改动，Freepi 也不会自动读取它。下面列出需要手动复制的内容。
+
+## 哪些东西可以带过来
+
+- **项目 `CLAUDE.md`**：通常什么都不用做。Freepi 运行 pi 智能体，它会读取工作目录及上级目录里的 `CLAUDE.md` 或 `AGENTS.md`。如果同一个文件夹里两者都有，只会加载一个，且 `AGENTS.override.md` 或 `AGENTS.md` 优先于 `CLAUDE.md`，因此请把指令合并到一个文件里。
+- **个人 `~/.claude/CLAUDE.md`**：复制到 `~/.free-pi/agent/CLAUDE.md` 或 `AGENTS.md`。该目录下只使用其中一个文件名，优先级同上。
+- **项目技能 `.claude/skills/<name>/SKILL.md`**：把技能文件夹复制到 `.agents/skills/<name>/`。
+- **个人技能 `~/.claude/skills/<name>/SKILL.md`**：复制到 `~/.agents/skills/<name>/`。
+- **项目 MCP 服务器 `.mcp.json`**：把 `mcpServers` 里的条目复制到 `.pi/mcp.json`。添加服务器请用 `npx -y free-pi-cli@latest mcp add` 代替 `claude mcp add`。使用旧式 SSE 传输（`"type": "sse"`）的服务器会被拒绝，需要改用它的 streamable HTTP 地址。
+- **自定义命令 `.claude/commands/<name>.md`**：把文件复制到 `.pi/prompts/<name>.md`，文件名就是斜杠命令名。
+
+关于指令文件、技能、MCP 和提示词的规则来自 Freepi 内置版本的 pi 智能体文档。下面各部分有更详细的说明。
+
+### 指令文件
+
+两个工具都会在会话开始时加载一份常驻指令文件。如果你的项目已有 `CLAUDE.md` 或 `AGENTS.md`，Freepi 会直接使用。每个文件夹只加载一个文件，且 `AGENTS.override.md` 或 `AGENTS.md` 优先于 `CLAUDE.md`，所以两者都保留时请合并成一个。Claude Code 在 `CLAUDE.md` 里使用的 `@path` 导入是 Claude Code 的特性，Freepi 文档没有描述它——如果依赖它，请把被导入的文本直接粘贴进文件。
+
+### 技能
+
+两个工具使用相同的技能格式：一个文件夹，里面有以 `name` 和 `description` frontmatter 开头的 `SKILL.md`。把技能文件夹复制到项目里的 `.agents/skills/`，或所有项目通用的 `~/.agents/skills/`。也可以使用 `~/.free-pi/agent/skills/` 或 `.pi/skills/`。Freepi 自带几个技能，例如 security-audit 技能。想自己运行某个技能，输入 `/skill:name`。
+
+### MCP 服务器
+
+本地（stdio）服务器和 streamable HTTP 服务器都使用相同的 `mcpServers` 格式。把条目复制到项目的 `.pi/mcp.json`，或全局的 `~/.free-pi/agent/mcp.json`。不支持 SSE 服务器（`"type": "sse"`），请改用它的 streamable HTTP 地址。也可以从命令行添加（命令使用 `npx`，无需全局安装）：
+
+```sh
+npx -y free-pi-cli@latest mcp add files -- npx -y @modelcontextprotocol/server-filesystem .
+npx -y free-pi-cli@latest mcp add docs --url https://example.com/mcp
+```
+
+在会话中输入 `/mcp` 检查连接并登录。手动修改文件后运行 `/reload` 重新加载。
+
+### 自定义命令
+
+`.pi/prompts/`（或 `~/.free-pi/agent/prompts/`）里的 Markdown 文件会成为以文件名为名的斜杠命令，支持 `$1`、`$2` 和 `$ARGUMENTS`，与 Claude Code 命令文件相同。
+
+### 项目信任
+
+项目技能、MCP 服务器和设置可能执行代码。首次在包含这些内容的文件夹启动 Freepi 时，它会询问 `Trust this folder? [y/N]`。回答否则忽略这些项目文件；像 `CLAUDE.md` 这样的指令文件无论如何都会加载。
+
+## 把 Claude Code 会话带过来
+
+你可以在 Freepi 里继续 Claude Code 的会话。`/import` 从 free-pi-cli 0.6.10 开始提供，请使用该版本或更新版本。在同一个项目文件夹里启动 Freepi，然后：
+
+- `/import`：打开选择器，列出当前文件夹最近的 Claude Code 和 Codex 会话。
+- `/import claude`：直接取当前文件夹最新的 Claude Code 会话；`/import codex` 同理。
+- `npx -y free-pi-cli@latest --import`：启动时导入；后面加上 `claude` 或 `codex` 指定来源，例如 `--import claude`。
+
+如果一个会话在该文件夹或其 git 根目录运行过，它就算作"这个文件夹"的会话。如果普通的 `/import` 没有找到当前文件夹的会话，会改为显示其他文件夹最近的会话。
+
+发送任何内容之前，Freepi 都会先告诉你将要发送什么并请求确认。随后它读取本机的会话文件，遮蔽看起来像密钥的内容，然后请 Freepi 的模型生成一份简短的交接说明，涵盖目标、已完成事项、剩余事项、关键决策、涉及文件、最后的错误和下一步。如果总结失败，会改为发送纯文本摘录。
+
+这份说明会作为一条消息发给智能体（如果用了 `--import`，就是第一条消息）。它会告诉智能体文件夹里的文件才是唯一事实来源，并要求智能体先说出自己的理解、提出下一步建议，在你说"开始"之前不做任何改动。`--import` 会开启新会话，因此与 `--session` 或 `--continue` 同时使用时会被忽略，并且需要交互式终端；没有交互式终端时会正常启动。如果在智能体工作时运行 `/import`，它会在这一轮结束后才生效，请稍后再运行一次。
+
+## 有哪些不同
+
+- **模型**：Freepi 的默认模型是 Particle-1，可用 `/model` 从目录中选择其他模型。见 [模型与额度](/docs/models-and-limits)。
+- **额度而非套餐**：每天获得一份免费额度，次日刷新，`/usage` 查看已用用量。
+- **固定的工具集**：智能体可以读写编辑文件、搜索和列出文件、运行 shell 命令，以及你添加的 MCP 工具。
+- **不同的斜杠命令**：`/usage`、`/invite` 等是 Freepi 的命令，见 [命令与参数](/docs/commands-and-flags)。
+- **本文档未覆盖**：Claude Code 的 hooks、子智能体、plan 模式和自动记忆。如果你依赖其中某项能力，请先确认 Freepi 有对应功能，再整体迁移工作流。
+- **广告与数据**：Freepi 免费，是因为终端里会显示广告，并且可能使用会话数据训练模型。见 [广告与隐私](/docs/ads-and-privacy)。
+
+由于智能体能改动文件并运行命令，请始终把项目置于版本控制之下。
+
+## 想回去也没问题
+
+两个工具可以同时使用。你的 `CLAUDE.md`、`AGENTS.md` 和 `.mcp.json` 都留在原地，Claude Code 会忽略你为 Freepi 准备的副本。

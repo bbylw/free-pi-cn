@@ -1,0 +1,74 @@
+---
+title: 快速开始
+description: 安装并运行 Freepi CLI，用 GitHub 登录，在终端里开始第一次编程会话。
+sidebar:
+  order: 1
+---
+
+## 准备工作
+
+- 一个终端。
+- Node.js 22.15 或更新版本；如果使用 Current 版本线，需要 23.8 或更新版本。旧版 Node 会在智能体内部崩溃，因此 `free-pi-cli` 会在启动时检查版本，版本过低会直接提示并退出。用 nvm 升级可以运行 `nvm install 22`。
+- 一个 GitHub、Google 或邮箱账号。推荐使用 GitHub，每日免费额度更大，也支持邀请奖励。
+
+## 运行
+
+<Render file="install" />
+
+如果喜欢更短的命令，也可以全局安装一次，之后直接按名称运行：
+
+```sh
+npm install -g free-pi-cli
+free-pi-cli
+```
+
+注意命令名是 `free-pi-cli`，不是 `pi`。
+
+<Aside type="note" title="在 Windows 上">
+  Freepi 支持 Windows 11（Intel/AMD 与 Arm）。在全新的 Windows PowerShell 中，`npx free-pi-cli@latest` 可能因为默认执行策略而报错 "running scripts is disabled on this system"。这时可以改用 `npx.cmd free-pi-cli@latest`，或者运行一次 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 允许本地脚本。安装 [Git for Windows](https://git-scm.com/download/win) 是可选项，推荐安装：装了以后智能体会在 Git Bash 中执行 shell 命令，否则使用 PowerShell。
+</Aside>
+
+## 首次运行会发生什么
+
+<Steps>
+  <Step title="同意条款">
+    Freepi 会显示一页同意说明，并询问 `Accept? [y/N]`。内容涵盖终端广告、使用会话数据训练模型，以及服务条款和隐私政策。如果拒绝，CLI 会直接退出，不会向 Freepi 服务器发送任何内容。具体内容见 [广告与隐私](/docs/ads-and-privacy)。
+  </Step>
+  <Step title="欢迎消息">
+    一段简短介绍会说明如何向 Freepi 提问，以及以后如何恢复会话（`npx -y free-pi-cli@latest --continue`）。设置环境变量 `FREEPI_NO_INTRO=1` 可以跳过它。
+  </Step>
+  <Step title="登录">
+    CLI 会在浏览器中打开 freepi.ai 的登录页面，并在终端打印一个确认码。登录后（推荐 GitHub，也支持 Google 或邮箱），确认页面上的确认码一致，点击连接即可。CLI 会等待你完成后继续。在 SSH、容器或无法打开浏览器的环境中，CLI 会自动改用 GitHub 设备码登录：打印一个代码和一个 github.com 网址，你在任意设备上打开输入即可。也可以用 `--device-login` 强制使用设备码登录。
+  </Step>
+  <Step title="开始使用">
+    终端会切换到编程智能体界面。接下来可以阅读 [使用智能体](/docs/using-the-agent)。
+  </Step>
+</Steps>
+
+同意条款需要交互式终端。如果标准输入不是 TTY（例如脚本或 CI 环境），CLI 会给出说明后退出。先在普通终端里运行一次完成同意，之后的非交互运行就可以正常进行。
+
+## 再次运行
+
+登录凭证会被保存，关闭终端不会让你退出登录。下次运行 `npx -y free-pi-cli@latest` 会直接进入智能体。启动时会校验凭证；如果服务器不再接受，会重新要求同意并登录。
+
+## 文件保存在哪里
+
+Freepi 的配置和登录凭证保存在 `~/.free-pi/agent` 目录下，与 `~/.pi/agent` 分开，不会影响已安装的 pi。
+
+## 退出登录
+
+```sh
+free-pi-cli logout
+```
+
+这会删除本机保存的登录凭证，并请求 Freepi 服务器吊销它。如果无法确认服务器已吊销（例如离线时），CLI 会打印警告。下次运行时会重新要求同意并登录。
+
+## 常用启动参数
+
+```sh
+npx -y free-pi-cli@latest --continue   # 继续上次会话
+npx -y free-pi-cli@latest --new        # 开始新会话
+npx -y free-pi-cli@latest --model deepseek-v4.1-flash  # 指定模型
+```
+
+完整列表见 [命令与参数](/docs/commands-and-flags)。

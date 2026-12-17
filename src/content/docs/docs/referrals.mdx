@@ -1,0 +1,42 @@
+---
+title: 邀请好友
+description: 邀请好友加入 Freepi，双方都能在 30 天内每天额外获得 5,000 积分。本页说明如何获取邀请链接以及奖励生效的条件。
+sidebar:
+  order: 7
+---
+
+把 Freepi 推荐给朋友，好友完成首次使用后，你们双方都会在 30 天内每天额外获得 **5,000 积分**。
+
+## 如何邀请好友
+
+<Steps>
+  <Step title="获取邀请链接">
+    在 Freepi CLI 中运行 `/invite`，或者登录后打开 [freepi.ai/credits](https://freepi.ai/credits)。两种方式都会给出你的邀请码和邀请链接，形如 `https://freepi.ai/?ref=<code>`。
+  </Step>
+  <Step title="分享给好友">
+    好友在 freepi.ai 打开链接后，页面上的安装命令会自动带上你的邀请码：`npx -y free-pi-cli@latest --ref <code>`。
+  </Step>
+  <Step title="好友运行并登录">
+    好友运行这条命令并用 GitHub 登录。也可以跳过网站，直接运行 `npx -y free-pi-cli@latest --ref <code>`。
+  </Step>
+  <Step title="奖励生效">
+    当好友完成第一次消耗积分的请求（免费每日额度也算，不需要付费）后，你们双方都会在正常每日额度之外，连续 30 天获得每天 +5,000 积分。
+  </Step>
+</Steps>
+
+登录后，邀请链接也会显示在 [freepi.ai/credits](https://freepi.ai/credits) 上，页面还会显示已有多少好友占用了你的邀请名额。
+
+## 查看进度
+
+在 CLI 中运行 `/referrals`，可以看到已注册好友数、已达标好友数、当前生效的奖励以及最近一次奖励的结束时间。登录后，[freepi.ai/referrals](https://freepi.ai/referrals) 上也有同样的数据。
+
+## 规则
+
+- 只有 Freepi 新用户才算数；已经拥有账号的用户之后无法被邀请。
+- 好友必须使用 GitHub 登录，访客账号不算。
+- 好友首次登录 Freepi 时，其 GitHub 账号注册时间需满 30 天。不满 30 天的账号不计入，之后再等待也不会改变结果。
+- 不能邀请自己。
+- 好友只注册但从未发出请求，双方都拿不到奖励。
+- 你同时最多可以有 10 个邀请奖励处于生效状态（你注册时获得的奖励不计入）。如果已有 10 个生效时又有好友达标，你拿不到该好友的奖励，但好友仍能获得自己的那份。
+
+每日额度如何运作见 [模型与额度](/docs/models-and-limits)。
