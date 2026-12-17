@@ -37,14 +37,16 @@ shots/                             构建后浏览器截图（本地验证用，
 
 ## 修改指引
 
-- **站点地址**：部署前把 `astro.config.ts` 里的 `site` 改成实际域名（目前是官方 `https://freepi.ai`）。它会影响 canonical、OG 绝对地址、sitemap 与 `/llms.txt`。
+- **站点地址**：`astro.config.ts` 默认 `site: https://freepi.nastu.net`、`base: /`（GitHub Pages + 自定义域名）。它会影响 canonical、OG 绝对地址、sitemap 与 `/llms.txt`；换域名或部署到子路径可用环境变量覆盖：`SITE=https://example.com BASE=/sub pnpm build`。
 - **文档**：在 `src/content/docs/docs/` 新增 `.mdx`，文件路径即 URL，侧边栏自动收录；`sidebar.order` 控制排序。
 - **落地页**：编辑 `src/components/landing/` 下对应区块；颜色与动效 token 在 `src/styles/globals.css` 末尾。
 - **界面文案**：搜索、分页、目录、复制按钮等界面文案位于 `src/components/ui/` 与 `src/layouts/`。
 
 ## 部署
 
-默认 `output: "static"`，`pnpm build` 后把 `dist/` 部署到任意静态托管即可。仓库附带 `wrangler.jsonc`（Cloudflare 静态资源）：`pnpm deploy`。
+推送到 `main` 后由 GitHub Actions（`.github/workflows/deploy.yml`）自动构建并发布到 GitHub Pages，线上地址 <https://freepi.nastu.net/>（仓库 Pages 已绑定自定义域名，`public/CNAME` 同步声明）。
+
+默认 `output: "static"`，`pnpm build` 后也可把 `dist/` 部署到任意静态托管；仓库另附 `wrangler.jsonc`（Cloudflare 静态资源）：`pnpm deploy`。
 
 ## 说明
 
