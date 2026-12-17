@@ -5,10 +5,10 @@ import nimbus, {
 } from "@cloudflare/nimbus-docs";
 import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
 
-// 默认部署在 GitHub Pages 项目页：https://bbylw.github.io/free-pi-cn/
-// 绑定自定义域名时用环境变量覆盖：SITE=https://freepi.ai BASE=/ pnpm build
-const site = process.env.SITE ?? "https://bbylw.github.io";
-const base = process.env.BASE ?? "/free-pi-cn";
+// 部署在 GitHub Pages（仓库 bbylw/free-pi-cn，自定义域名 https://freepi.nastu.net/）。
+// 换域名或部署到子路径时用环境变量覆盖：SITE=https://example.com BASE=/sub pnpm build
+const site = process.env.SITE ?? "https://freepi.nastu.net";
+const base = process.env.BASE ?? "/";
 
 const nimbusConfig = defineNimbusConfig({
   // 站点的正式访问地址（结尾不要带斜杠）。它决定 canonical、OG 绝对地址、
