@@ -13,3 +13,7 @@ ignoredBuiltDependencies: # pnpm 10
   - esbuild
   - sharp
   - workerd
+
+overrides:
+  # Nimbus 0.20.2 声明 satori ^0.63.2；实测 0.66 正常，放宽这个 peer 范围。
+  "@cloudflare/nimbus-docs>satori:peer": "^0.26.0 || ^0.63.2 || ^0.66.0"

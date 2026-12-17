@@ -6,14 +6,11 @@ import nimbus, {
 import { tableScroll } from "@cloudflare/nimbus-docs/markdown";
 
 // 部署在 GitHub Pages（仓库 bbylw/free-pi-cn，自定义域名 https://freepi.nastu.net/）。
-// 换域名或部署到子路径时用环境变量覆盖：SITE=https://example.com BASE=/sub pnpm build
-const site = process.env.SITE ?? "https://freepi.nastu.net";
-const base = process.env.BASE ?? "/";
-
+// site 与 base 必须写成字面量，Nimbus 才能在构建前静态校验；换域名时直接改这里。
 const nimbusConfig = defineNimbusConfig({
   // 站点的正式访问地址（结尾不要带斜杠）。它决定 canonical、OG 绝对地址、
   // robots.txt、sitemap 与 /llms.txt 里的链接。
-  site,
+  site: "https://freepi.nastu.net",
   title: "Freepi 文档",
   description:
     "Freepi 是终端里的免费 AI 编程智能体：每日免费额度、终端广告支持、无需 API Key。这里是 Freepi 的文档与上手指南。",
@@ -34,8 +31,8 @@ const nimbusConfig = defineNimbusConfig({
 export default defineConfig({
   // nimbus:adapter
   output: "static",
-  site,
-  base,
+  site: "https://freepi.nastu.net",
+  base: "/",
   // Tailwind v4 via its Vite plugin.
   vite: {
     plugins: [tailwindcss()],
