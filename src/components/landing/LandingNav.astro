@@ -1,20 +1,22 @@
 ---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import Logo from "@/components/Logo.astro";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const links = [
   { label: "特性", href: "#features" },
   { label: "上手", href: "#quickstart" },
   { label: "模型", href: "#models" },
   { label: "定价", href: "#pricing" },
-  { label: "文档", href: "/docs" },
+  { label: "文档", href: u("/docs") },
   { label: "FAQ", href: "#faq" },
 ];
 ---
 
 <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-[#0B0B10]/80 backdrop-blur-xl">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-    <a href="/" class="group flex shrink-0 items-center gap-2.5 text-white no-underline">
+    <a href={u("/")} class="group flex shrink-0 items-center gap-2.5 text-white no-underline">
       <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C6FD6] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_8px_24px_-8px_rgba(59,130,246,0.8)]">
         <Logo class="h-4 w-7 text-white" />
       </span>
@@ -44,7 +46,7 @@ const links = [
         <span>GitHub</span>
       </a>
       <a
-        href="/docs/getting-started"
+        href={u("/docs/getting-started")}
         class="inline-flex items-center gap-1.5 rounded-lg border border-transparent bg-white px-3.5 py-1.5 text-sm font-medium text-[#0B0B10] no-underline transition-colors duration-150 ease-out hover:bg-white/90 active:translate-y-px motion-reduce:active:translate-y-0"
       >
         快速开始

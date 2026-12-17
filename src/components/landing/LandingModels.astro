@@ -1,5 +1,7 @@
 ---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const unlimited = ["DeepSeek V4.1 Flash", "Particle-1", "GLM 5.3 Flash"];
 const counted = [
@@ -27,7 +29,7 @@ const counted = [
         </p>
       </div>
       <a
-        href="/docs/models-and-limits"
+        href={u("/docs/models-and-limits")}
         class="inline-flex shrink-0 items-center gap-1.5 py-1 text-sm text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white"
       >
         了解额度和限制

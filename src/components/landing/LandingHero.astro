@@ -1,6 +1,8 @@
 ---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 import CommandBox from "./CommandBox.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const facts = [
   "无需信用卡",
@@ -49,13 +51,13 @@ const facts = [
 
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a
-          href="/docs/getting-started"
+          href={u("/docs/getting-started")}
           class="inline-flex items-center gap-2 rounded-xl border border-transparent bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_30px_-10px_rgba(37,99,235,0.9)] transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-[#1D4ED8] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_12px_36px_-10px_rgba(37,99,235,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 active:translate-y-px motion-reduce:active:translate-y-0"
         >
           快速开始
         </a>
         <a
-          href="/docs/api"
+          href={u("/docs/api")}
           class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] py-3 pe-4 ps-3.5 text-sm font-medium text-white/85 no-underline backdrop-blur-sm transition-colors duration-150 ease-out hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:translate-y-px motion-reduce:active:translate-y-0"
         >
           <Icon name="ph:plugs-connected" class="h-4 w-4" />

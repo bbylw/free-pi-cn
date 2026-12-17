@@ -1,6 +1,8 @@
 ---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import Logo from "@/components/Logo.astro";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const columns = [
   {
@@ -15,10 +17,10 @@ const columns = [
   {
     title: "条款",
     links: [
-      { label: "广告与隐私", href: "/docs/ads-and-privacy" },
+      { label: "广告与隐私", href: u("/docs/ads-and-privacy") },
       { label: "服务条款", href: "https://freepi.ai/terms", external: true },
       { label: "隐私政策", href: "https://freepi.ai/privacy", external: true },
-      { label: "邀请好友", href: "/docs/referrals" },
+      { label: "邀请好友", href: u("/docs/referrals") },
     ],
   },
 ];
@@ -28,7 +30,7 @@ const columns = [
   <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
     <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr]">
       <div class="max-w-xs">
-        <a href="/" class="flex items-center gap-2.5 text-white no-underline">
+        <a href={u("/")} class="flex items-center gap-2.5 text-white no-underline">
           <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C6FD6] shadow-[0_0_0_1px_rgba(255,255,255,0.12)]">
             <Logo class="h-4 w-7 text-white" />
           </span>

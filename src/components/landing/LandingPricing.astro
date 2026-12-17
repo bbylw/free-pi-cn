@@ -1,5 +1,7 @@
 ---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const freePerks = [
   "每日免费额度，登录 GitHub 额度更大",
@@ -49,7 +51,7 @@ const packs = [
           ))}
         </ul>
         <a
-          href="/docs/getting-started"
+          href={u("/docs/getting-started")}
           class="mt-8 inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] transition-[background-color,transform] duration-150 ease-out hover:bg-[#1D4ED8] active:translate-y-px motion-reduce:active:translate-y-0"
         >
           安装并登录
@@ -81,7 +83,7 @@ const packs = [
           在 CLI 里输入 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/75">/buy-credits</code> 打开购买页面，也可以先用 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/75">/redeem</code> 兑换积分码。
         </p>
         <a
-          href="/docs/models-and-limits"
+          href={u("/docs/models-and-limits")}
           class="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm font-medium text-white/85 no-underline transition-colors duration-150 ease-out hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:translate-y-px motion-reduce:active:translate-y-0"
         >
           了解额度与积分
@@ -118,7 +120,7 @@ const packs = [
           </li>
         </ul>
         <a
-          href="/docs/referrals"
+          href={u("/docs/referrals")}
           class="mt-8 inline-flex items-center justify-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm font-medium text-white/85 no-underline transition-colors duration-150 ease-out hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:translate-y-px motion-reduce:active:translate-y-0"
         >
           查看邀请规则

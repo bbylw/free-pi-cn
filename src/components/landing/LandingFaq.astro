@@ -1,6 +1,8 @@
 ---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import CommandBox from "./CommandBox.astro";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const faqs = [
   {
@@ -40,13 +42,13 @@ const faqs = [
           还有疑问？在 CLI 里直接问智能体，它内置了一份 Freepi 简介。
         </p>
         <div class="mt-6 flex flex-col items-start gap-1 text-sm">
-          <a href="/docs/models-and-limits" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
+          <a href={u("/docs/models-and-limits")} class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
             模型与额度
           </a>
-          <a href="/docs/ads-and-privacy" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
+          <a href={u("/docs/ads-and-privacy")} class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
             广告与隐私
           </a>
-          <a href="/docs/updating-and-troubleshooting" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
+          <a href={u("/docs/updating-and-troubleshooting")} class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
             更新与故障排查
           </a>
         </div>
@@ -89,7 +91,7 @@ const faqs = [
         </div>
         <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="/docs/getting-started"
+            href={u("/docs/getting-started")}
             class="inline-flex items-center gap-2 rounded-xl border border-transparent bg-white px-5 py-3 text-sm font-semibold text-[#0B0B10] no-underline transition-[background-color,transform] duration-150 ease-out hover:bg-white/90 active:translate-y-px motion-reduce:active:translate-y-0"
           >
             快速开始

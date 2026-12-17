@@ -1,5 +1,7 @@
 ---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import CommandBox from "./CommandBox.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 ---
 
 <section id="quickstart" class="lp-defer scroll-mt-20 border-b border-white/[0.06] py-20 sm:py-28">
@@ -18,11 +20,11 @@ import CommandBox from "./CommandBox.astro";
           <CommandBox command="npx -y free-pi-cli@latest" />
         </div>
         <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <a href="/docs/getting-started" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
+          <a href={u("/docs/getting-started")} class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white">
             查看完整快速开始
           </a>
           <span aria-hidden="true" class="text-white/30">·</span>
-          <a href="/docs/moving-from-claude-code" class="inline-flex items-center gap-1.5 py-1 text-white/65 no-underline transition-colors duration-150 hover:text-white">
+          <a href={u("/docs/moving-from-claude-code")} class="inline-flex items-center gap-1.5 py-1 text-white/65 no-underline transition-colors duration-150 hover:text-white">
             从 Claude Code 迁移
           </a>
         </div>

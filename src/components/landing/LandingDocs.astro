@@ -1,15 +1,17 @@
 ---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const docs = [
-  { icon: "ph:rocket-launch", title: "快速开始", body: "安装、登录，完成第一次编程会话。", href: "/docs/getting-started" },
-  { icon: "ph:robot", title: "使用智能体", body: "内置工具、快捷键、会话恢复与模型切换。", href: "/docs/using-the-agent" },
-  { icon: "ph:terminal-window", title: "命令与参数", body: "命令行参数、环境变量与全部斜杠命令。", href: "/docs/commands-and-flags" },
-  { icon: "ph:gauge", title: "模型与额度", body: "每日额度、并发限制，以及额度用完怎么办。", href: "/docs/models-and-limits" },
-  { icon: "ph:plugs-connected", title: "Freepi 推理 API", body: "兼容 OpenAI 与 Anthropic 协议，一个 Key 接入任意工具。", href: "/docs/api" },
-  { icon: "ph:cloud-arrow-up", title: "Agent Drive", body: "5 GB 端到端加密云存储，跨会话保存文件。", href: "/docs/agent-drive" },
-  { icon: "ph:arrows-left-right", title: "从 Claude Code 迁移", body: "带走指令、技能、MCP 服务器和历史会话。", href: "/docs/moving-from-claude-code" },
-  { icon: "ph:wrench", title: "更新与故障排查", body: "自动更新机制与常见问题的修复方法。", href: "/docs/updating-and-troubleshooting" },
+  { icon: "ph:rocket-launch", title: "快速开始", body: "安装、登录，完成第一次编程会话。", href: u("/docs/getting-started") },
+  { icon: "ph:robot", title: "使用智能体", body: "内置工具、快捷键、会话恢复与模型切换。", href: u("/docs/using-the-agent") },
+  { icon: "ph:terminal-window", title: "命令与参数", body: "命令行参数、环境变量与全部斜杠命令。", href: u("/docs/commands-and-flags") },
+  { icon: "ph:gauge", title: "模型与额度", body: "每日额度、并发限制，以及额度用完怎么办。", href: u("/docs/models-and-limits") },
+  { icon: "ph:plugs-connected", title: "Freepi 推理 API", body: "兼容 OpenAI 与 Anthropic 协议，一个 Key 接入任意工具。", href: u("/docs/api") },
+  { icon: "ph:cloud-arrow-up", title: "Agent Drive", body: "5 GB 端到端加密云存储，跨会话保存文件。", href: u("/docs/agent-drive") },
+  { icon: "ph:arrows-left-right", title: "从 Claude Code 迁移", body: "带走指令、技能、MCP 服务器和历史会话。", href: u("/docs/moving-from-claude-code") },
+  { icon: "ph:wrench", title: "更新与故障排查", body: "自动更新机制与常见问题的修复方法。", href: u("/docs/updating-and-troubleshooting") },
 ];
 ---
 
@@ -24,7 +26,7 @@ const docs = [
         </p>
       </div>
       <a
-        href="/docs"
+        href={u("/docs")}
         class="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white/85 no-underline transition-colors duration-150 ease-out hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:translate-y-px motion-reduce:active:translate-y-0"
       >
         进入文档首页
@@ -62,8 +64,8 @@ const docs = [
         </div>
       </div>
       <div class="flex shrink-0 flex-wrap gap-2">
-        <a href="/llms.txt" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs leading-5 text-white/70 no-underline transition-colors duration-150 hover:border-white/25 hover:text-white">/llms.txt</a>
-        <a href="/docs/getting-started/index.md" target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs leading-5 text-white/70 no-underline transition-colors duration-150 hover:border-white/25 hover:text-white">index.md</a>
+        <a href={u("/llms.txt")} class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs leading-5 text-white/70 no-underline transition-colors duration-150 hover:border-white/25 hover:text-white">/llms.txt</a>
+        <a href={u("/docs/getting-started/index.md")} target="_blank" rel="noopener" class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs leading-5 text-white/70 no-underline transition-colors duration-150 hover:border-white/25 hover:text-white">index.md</a>
       </div>
     </div>
   </div>
