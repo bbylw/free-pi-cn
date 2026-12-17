@@ -41,6 +41,7 @@ shots/                             构建后浏览器截图（本地验证用，
 - **文档**：在 `src/content/docs/docs/` 新增 `.mdx`，文件路径即 URL，侧边栏自动收录；`sidebar.order` 控制排序。
 - **落地页**：编辑 `src/components/landing/` 下对应区块；颜色与动效 token 在 `src/styles/globals.css` 末尾。
 - **界面文案**：搜索、分页、目录、复制按钮等界面文案位于 `src/components/ui/` 与 `src/layouts/`。
+- **提交信息**：Git commit message 统一使用英文（如 `feat: ...`、`fix: ...`、`polish(ui): ...`）。
 
 ## 部署
 
