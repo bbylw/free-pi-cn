@@ -6,8 +6,6 @@
 
 Freepi 运行 [pi](https://github.com/earendil-works/pi) 编程智能体，并免费提供模型访问。终端里展示的广告和每日免费额度为其付费，你永远不需要自己处理模型 API Key。
 
-> 本文档由 [free-pi-cli 官方 README](https://github.com/dennisonbertram/free-pi-cli/blob/main/README.md) 翻译而来，内容可能随上游更新而变化，请以原文为准。
-
 ## 安装与运行
 
 ```
