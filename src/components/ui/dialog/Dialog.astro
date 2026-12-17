@@ -2,13 +2,18 @@
 /**
  * Dialog — modal overlay built on the native <dialog>.
  *
- * Open with `el.showModal()`, close with `el.close()` or Escape.
- * Scroll-lock and backdrop-click-to-close are handled automatically.
+ * Open with `<button commandfor="<id>" command="show-modal">` or
+ * `el.showModal()`; close with `command="close"` on a `<DialogClose for="…">`,
+ * or Escape. `closedby="any"` adds click-outside dismissal natively (with a
+ * progressive-enhancement fallback in dialog.client.ts for browsers without
+ * `closedBy`). Scroll containment comes from CSS (`dialog:modal` +
+ * `::backdrop` overscroll-behavior), so there is no scroll lock or backdrop
+ * listener here.
  *
  *   <Dialog id="confirm">
  *     <DialogContent>
  *       <div>Are you sure?</div>
- *       <DialogClose>Cancel</DialogClose>
+ *       <DialogClose for="confirm">Cancel</DialogClose>
  *     </DialogContent>
  *   </Dialog>
  */
@@ -24,6 +29,7 @@ const { class: className, "data-slot": slot = "dialog", ...attrs } = Astro.props
 <dialog
   data-slot={slot}
   data-dialog
+  closedby="any"
   class={cn("fixed inset-0 z-50 m-0 h-full w-full max-h-full max-w-full bg-transparent p-0 backdrop:bg-black/40", className)}
   {...attrs}
 >

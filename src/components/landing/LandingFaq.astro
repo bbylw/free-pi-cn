@@ -30,7 +30,7 @@ const faqs = [
 ];
 ---
 
-<section id="faq" class="scroll-mt-20 border-b border-white/[0.06] py-20 sm:py-28">
+<section id="faq" class="lp-defer scroll-mt-20 border-b border-white/[0.06] py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
@@ -40,13 +40,13 @@ const faqs = [
           还有疑问？在 CLI 里直接问智能体，它内置了一份 Freepi 简介。
         </p>
         <div class="mt-6 flex flex-col gap-2 text-sm">
-          <a href="/docs/models-and-limits" class="inline-flex items-center gap-1.5 text-[#9CC4FF] no-underline transition-colors hover:text-white">
+          <a href="/docs/models-and-limits" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors hover:text-white">
             <Icon name="ph:arrow-right" class="h-3.5 w-3.5" /> 模型与额度
           </a>
-          <a href="/docs/ads-and-privacy" class="inline-flex items-center gap-1.5 text-[#9CC4FF] no-underline transition-colors hover:text-white">
+          <a href="/docs/ads-and-privacy" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors hover:text-white">
             <Icon name="ph:arrow-right" class="h-3.5 w-3.5" /> 广告与隐私
           </a>
-          <a href="/docs/updating-and-troubleshooting" class="inline-flex items-center gap-1.5 text-[#9CC4FF] no-underline transition-colors hover:text-white">
+          <a href="/docs/updating-and-troubleshooting" class="inline-flex items-center gap-1.5 py-1 text-[#9CC4FF] no-underline transition-colors hover:text-white">
             <Icon name="ph:arrow-right" class="h-3.5 w-3.5" /> 更新与故障排查
           </a>
         </div>
@@ -57,7 +57,7 @@ const faqs = [
           <details class="group rounded-2xl border border-white/[0.08] bg-white/[0.025] transition-colors open:border-white/[0.16] open:bg-white/[0.04]">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[15px] font-medium text-white marker:hidden [&::-webkit-details-marker]:hidden">
               {item.q}
-              <Icon name="ph:plus" class="h-4 w-4 shrink-0 text-white/40 transition-transform duration-200 group-open:rotate-45" />
+              <Icon name="ph:plus" class="h-4 w-4 shrink-0 text-white/60 transition-transform duration-200 group-open:rotate-45" />
             </summary>
             <p class="px-5 pb-5 text-sm leading-7 text-white/55">{item.a}</p>
           </details>
@@ -67,7 +67,7 @@ const faqs = [
   </div>
 </section>
 
-<section id="start" class="scroll-mt-20 py-20 sm:py-28">
+<section id="start" class="lp-defer scroll-mt-20 py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="relative overflow-hidden rounded-[32px] border border-white/[0.1] bg-gradient-to-br from-[#151827] via-[#0E0E17] to-[#0B0B10] px-6 py-14 text-center sm:px-12 sm:py-20">
       <div aria-hidden="true" class="pointer-events-none absolute -top-28 left-1/2 h-72 w-[520px] -translate-x-1/2 rounded-full bg-[#3B82F6]/30 blur-[110px]"></div>
@@ -92,7 +92,7 @@ const faqs = [
             href="/docs/getting-started"
             class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[#0B0B10] no-underline transition-colors hover:bg-white/85"
           >
-            阅读文档
+            快速开始
             <Icon name="ph:arrow-right" class="h-4 w-4" />
           </a>
           <a

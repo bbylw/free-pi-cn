@@ -2,7 +2,7 @@
  *  that opens it in the zoom dialog, and keeps that right as images load,
  *  appear (a tab or disclosure opening) or the viewport changes. */
 
-import { lockScroll, mount, unlockScroll } from "@cloudflare/nimbus-docs/client";
+import { mount } from "@cloudflare/nimbus-docs/client";
 
 // Below this gain, zooming isn't worth a button (a phone screenshot already
 // fills the column).
@@ -35,7 +35,7 @@ mount("[data-nb-image-zoom]", (root) => {
     button.type = "button";
     button.setAttribute("data-nb-zoom-trigger", "");
     button.setAttribute("aria-haspopup", "dialog");
-    button.setAttribute("aria-label", img.alt ? `Enlarge image: ${img.alt}` : "Enlarge image");
+    button.setAttribute("aria-label", img.alt ? `放大图片：${img.alt}` : "放大图片");
     button.style.display = display === "inline" ? "inline-block" : "block";
     target.replaceWith(button);
     button.append(target);
@@ -73,7 +73,6 @@ mount("[data-nb-image-zoom]", (root) => {
     media = clone;
     opener = trigger;
     dialog.showModal();
-    lockScroll();
   };
 
   const onContentClick = (event: MouseEvent) => {
@@ -83,7 +82,6 @@ mount("[data-nb-image-zoom]", (root) => {
   // Esc, the close button, or a click anywhere closes it.
   const onDialogClick = () => dialog.close();
   const onClose = () => {
-    unlockScroll();
     opener?.focus();
     opener = null;
   };
@@ -109,10 +107,6 @@ mount("[data-nb-image-zoom]", (root) => {
     removeEventListener("resize", schedule);
     observer.disconnect();
     cancelAnimationFrame(frame);
-    // `close` fires later, after the page has gone; release the lock now.
-    if (dialog.open) {
-      dialog.close();
-      unlockScroll();
-    }
+    if (dialog.open) dialog.close();
   };
 });

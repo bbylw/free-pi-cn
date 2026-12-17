@@ -1,27 +1,31 @@
 ---
 /**
- * DialogClose — button that closes the nearest ancestor <dialog>.
- * Consumer provides the visual (icon, text, kbd hint) via default slot.
+ * DialogClose — button that closes a dialog declaratively with Invoker
+ * Commands (`commandfor` + `command="close"`). Browsers without the API load
+ * the `invokers-polyfill` conditionally in BaseLayout.
+ *
+ * Pass the target dialog's `id` as `for`. `type="button"` keeps the button
+ * from submitting if it is ever wrapped in a <form>.
  */
 import { cn } from "@/lib/cn";
 import type { HTMLAttributes } from "astro/types";
 
-interface Props extends HTMLAttributes<"button"> {}
+interface Props extends HTMLAttributes<"button"> {
+  /** The id of the <dialog> to close. */
+  for: string;
+}
 
-// A composing component can pass its own `data-slot` in place of this one.
-const { class: className, "data-slot": slot = "dialog-close", ...attrs } = Astro.props;
+const { class: className, "data-slot": slot = "dialog-close", for: dialogId, ...attrs } = Astro.props;
 ---
 
 <button
   data-slot={slot}
   data-dialog-close
   type="button"
+  commandfor={dialogId}
+  command="close"
   class={cn(className)}
   {...attrs}
 >
   <slot />
 </button>
-
-<script>
-  import "./dialog-close.client";
-</script>

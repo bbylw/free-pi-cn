@@ -34,7 +34,7 @@ const columns = [
           </span>
           <span class="text-base font-semibold tracking-tight">Freepi</span>
         </a>
-        <p class="mt-4 text-sm leading-6 text-white/50">
+        <p class="mt-4 text-sm leading-6 text-white/60">
           终端里的免费 AI 编程智能体。终端广告和每日免费额度为模型付费，你永远不需要填写银行卡。
         </p>
         <div class="mt-5 flex items-center gap-2">
@@ -51,7 +51,7 @@ const columns = [
             href="https://freepi.ai"
             target="_blank"
             rel="noopener"
-            aria-label="freepi.ai"
+            aria-label="freepi.ai 官网"
             class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors hover:border-white/25 hover:text-white"
           >
             <Icon name="ph:globe" class="h-4 w-4" />
@@ -61,7 +61,7 @@ const columns = [
 
       {columns.map((col) => (
         <div>
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-white/40">{col.title}</h3>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-white/60">{col.title}</h3>
           <ul class="mt-4 space-y-2.5">
             {col.links.map((link) => (
               <li>
@@ -69,7 +69,7 @@ const columns = [
                   href={link.href}
                   target={"external" in link && link.external ? "_blank" : undefined}
                   rel={"external" in link && link.external ? "noopener" : undefined}
-                  class="text-sm text-white/60 no-underline transition-colors hover:text-white"
+                  class="inline-block py-1 text-sm text-white/60 no-underline transition-colors hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -80,7 +80,7 @@ const columns = [
       ))}
     </div>
 
-    <div class="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
       <p>Freepi CLI 以 MIT 许可开源。本站内容根据官方 README 与 freepi.ai/docs 整理，具体条款与数据以官方页面为准。</p>
       <p class="font-mono">npx -y free-pi-cli@latest</p>
     </div>

@@ -74,6 +74,7 @@ const resolvedMarkdownUrl =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <WebMCP />
 
@@ -168,6 +169,13 @@ const resolvedMarkdownUrl =
       import { codeCopy, headingAnchors } from "@cloudflare/nimbus-docs/client";
       codeCopy();
       headingAnchors();
+    </script>
+    <script>
+      // Invoker Commands (`command` / `commandfor`) are newly available; load
+      // the polyfill only where the native API is missing.
+      if (!("commandForElement" in HTMLButtonElement.prototype)) {
+        void import("invokers-polyfill");
+      }
     </script>
   </body>
 </html>

@@ -14,7 +14,7 @@ const facts = [
   <!-- 背景：网格 + 光晕 -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-0">
     <div class="lp-grid-bg absolute inset-0"></div>
-    <div class="animate-lp-glow absolute -top-40 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full bg-[#3B82F6]/25 blur-[120px]"></div>
+    <div class="absolute -top-40 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full bg-[#3B82F6]/25 blur-[120px]"></div>
     <div class="absolute right-[8%] top-[22%] h-64 w-64 rounded-full bg-[#7C6FD6]/20 blur-[90px]"></div>
     <div class="absolute left-[6%] top-[36%] h-56 w-56 rounded-full bg-[#F5A03C]/12 blur-[90px]"></div>
   </div>
@@ -29,7 +29,7 @@ const facts = [
       >
         <span class="rounded-full bg-[#3B82F6]/20 px-2 py-0.5 text-[11px] font-semibold text-[#9CC4FF]">免费</span>
         <span>终端广告支持 · 开源 MIT · 无需 API Key</span>
-        <Icon name="ph:arrow-up-right" class="h-3.5 w-3.5 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+        <Icon name="ph:arrow-up-right" class="h-3.5 w-3.5 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
       </a>
 
       <h1 class="mt-7 text-balance text-[2.5rem] font-semibold leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
@@ -43,7 +43,7 @@ const facts = [
 
       <div class="mx-auto mt-9 max-w-xl">
         <CommandBox command="npx -y free-pi-cli@latest" size="lg" />
-        <p class="mt-3 text-xs text-white/40">
+        <p class="mt-3 text-xs text-white/60">
           需要 Node.js 22.15+ · 也可以 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/70">npm install -g free-pi-cli</code> 后直接运行 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/70">free-pi-cli</code>
         </p>
       </div>
@@ -51,9 +51,9 @@ const facts = [
       <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
         <a
           href="/docs/getting-started"
-          class="inline-flex items-center gap-2 rounded-xl bg-[#3B82F6] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[0_10px_40px_-10px_rgba(59,130,246,0.9)] transition-all hover:bg-[#2f73e6] hover:shadow-[0_14px_46px_-10px_rgba(59,130,246,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
+          class="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[0_10px_40px_-10px_rgba(59,130,246,0.9)] transition-all hover:bg-[#1D4ED8] hover:shadow-[0_14px_46px_-10px_rgba(59,130,246,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60"
         >
-          阅读文档
+          快速开始
           <Icon name="ph:arrow-right" class="h-4 w-4" />
         </a>
         <a
@@ -65,7 +65,7 @@ const facts = [
         </a>
       </div>
 
-      <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/45">
+      <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
         {facts.map((fact) => (
           <li class="flex items-center gap-1.5">
             <Icon name="ph:check-circle" class="h-3.5 w-3.5 text-emerald-400/80" />
@@ -79,13 +79,13 @@ const facts = [
     <div class="relative mx-auto mt-16 max-w-3xl sm:mt-20">
       <div aria-hidden="true" class="absolute -inset-x-8 -top-6 bottom-0 rounded-[36px] bg-gradient-to-b from-[#3B82F6]/25 via-[#7C6FD6]/10 to-transparent blur-2xl"></div>
 
-      <div class="lp-card-glow animate-lp-float relative overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E15]/95 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur">
+      <div class="lp-card-glow relative overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E15]/95 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur">
         <!-- 窗口标题栏 -->
         <div class="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.02] px-4 py-3">
           <span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span>
           <span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span>
           <span class="h-3 w-3 rounded-full bg-[#28C840]"></span>
-          <span class="ml-3 flex items-center gap-2 font-mono text-xs text-white/45">
+          <span class="ml-3 flex items-center gap-2 font-mono text-xs text-white/60">
             <Icon name="ph:terminal-window" class="h-3.5 w-3.5" />
             ~/my-project — free-pi-cli
           </span>
@@ -97,7 +97,7 @@ const facts = [
             <span class="text-[#7C9DFF]">$</span>
             <span class="text-white">npx -y free-pi-cli@latest</span>
           </div>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/40">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/60">
             <span class="flex items-center gap-1 text-emerald-400/90"><Icon name="ph:check" class="h-3.5 w-3.5" />已登录 · GitHub</span>
             <span>模型 <span class="text-white/70">Particle-1</span> · <span class="text-[#9CC4FF]">/model</span> 切换</span>
           </div>
@@ -123,14 +123,14 @@ const facts = [
             <span class="text-[#9CC4FF]">/usage</span> 查看今日额度。
           </p>
 
-          <div class="flex items-center gap-2 border-t border-white/[0.06] pt-3 text-white/50">
+          <div class="flex items-center gap-2 border-t border-white/[0.06] pt-3 text-white/60">
             <span class="text-[#F5A03C]">&gt;</span>
-            <span class="h-4 w-[7px] animate-lp-blink bg-white/70"></span>
+            <span class="h-4 w-[7px] bg-white/70"></span>
           </div>
 
           <!-- 终端广告卡片 -->
-          <div class="mt-4 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-white/40">
-            <span class="mr-2 rounded border border-white/15 px-1 py-0.5 text-[10px] uppercase tracking-wide text-white/50">赞助</span>
+          <div class="mt-4 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-[11px] text-white/60">
+            <span class="mr-2 rounded border border-white/15 px-1 py-0.5 text-[10px] uppercase tracking-wide text-white/60">赞助</span>
             广告以一张体面的卡片出现在这里，为你的免费推理付费。
           </div>
         </div>
