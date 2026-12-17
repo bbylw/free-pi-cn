@@ -3,7 +3,12 @@ import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
-const unlimited = ["DeepSeek V4.1 Flash", "Particle-1", "GLM 5.3 Flash"];
+const unlimited = [
+  { name: "DeepSeek V4.1 Flash", note: "限时无限通道" },
+  { name: "Particle-1", note: "默认模型" },
+  { name: "GLM 5.3 Flash", note: "限时无限通道" },
+];
+
 const counted = [
   "DeepSeek V4 Pro",
   "Claude Haiku 5.5",
@@ -18,63 +23,78 @@ const counted = [
 ];
 ---
 
-<section id="models" class="lp-defer scroll-mt-20 border-b border-white/[0.06] py-20 sm:py-28">
+<section id="models" class="lp-defer scroll-mt-20 border-b border-white/[0.08] py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div class="max-w-2xl">
-        <p class="text-xs font-semibold tracking-[0.14em] text-[#7C9DFF]">模型</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-[-0.015em] text-white sm:text-4xl">今天就能用的免费模型</h2>
-        <p class="mt-4 text-base leading-7 text-white/60">
-          模型目录由 Freepi 服务器在启动时下发，随时可能更新，不用升级 CLI。默认模型是 Particle-1，在会话里输入 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-white/80">/model</code> 查看实时列表，并显示每个模型相对默认模型的额度消耗速度。
+        <h2 class="text-3xl font-semibold tracking-[-0.02em] text-[#F3F5F8] sm:text-4xl">今天就能用的免费模型</h2>
+        <p class="mt-4 text-base leading-7 text-[#9AA4B2]">
+          模型目录由 Freepi 服务器在启动时下发，随时可能更新，不用升级 CLI。默认模型是 Particle-1，在会话里输入 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-[#E2E8F0]">/model</code> 查看实时列表，并显示每个模型相对默认模型的额度消耗速度。
         </p>
       </div>
       <a
         href={u("/docs/models-and-limits")}
-        class="inline-flex shrink-0 items-center gap-1.5 py-1 text-sm text-[#9CC4FF] no-underline transition-colors duration-150 hover:text-white"
+        class="inline-flex shrink-0 items-center py-1 text-sm text-[#93C5FD] no-underline transition-colors duration-150 hover:text-white"
       >
         了解额度和限制
       </a>
     </div>
 
-    <div class="mt-10 grid gap-4 lg:grid-cols-2">
-      <div class="relative overflow-hidden rounded-2xl border border-[#3B82F6]/25 bg-gradient-to-br from-[#3B82F6]/15 via-white/[0.02] to-transparent p-6 shadow-[inset_0_1px_0_oklch(1_0_0/0.06)]">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="flex items-center gap-2 text-base font-semibold text-white">
-            <Icon name="ph:infinity" class="h-5 w-5 text-[#9CC4FF]" />
-            不计入每日额度
-          </h3>
-          <span class="whitespace-nowrap rounded-full border border-[#3B82F6]/40 bg-[#3B82F6]/15 px-2.5 py-1 text-xs font-medium leading-none text-[#9CC4FF]">限时 · Free Unlimited</span>
+    <div class="mt-10 space-y-5">
+      <!-- Tier 1: Free Unlimited -->
+      <div class="overflow-hidden rounded-2xl border border-[#3B82F6]/35 bg-[#0E1420]">
+        <div class="flex flex-col justify-between gap-3 border-b border-[#3B82F6]/20 px-6 py-4 sm:flex-row sm:items-center">
+          <div class="flex items-center gap-2.5">
+            <Icon name="ph:infinity" class="h-5 w-5 text-[#60A5FA]" />
+            <h3 class="text-base font-semibold text-[#F3F5F8]">不计入每日额度</h3>
+            <span class="rounded-full border border-[#3B82F6]/35 bg-[#2563EB]/20 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#93C5FD]">
+              限时 · Free Unlimited
+            </span>
+          </div>
+          <p class="text-xs text-[#9AA4B2]">
+            仅限已登录的 CLI 与桌面端用户（访客、Web、Bots 和推理 API 除外）
+          </p>
         </div>
-        <p class="mt-3 text-sm leading-6 text-white/60">
-          已登录的 CLI 与桌面端用户，以下模型计费为 0，不消耗每日额度。访客、Web、Bots 和推理 API 不在这条通道上。
-        </p>
-        <ul class="mt-5 flex flex-wrap gap-2">
+
+        <div class="grid gap-px bg-white/[0.08] sm:grid-cols-3">
           {unlimited.map((model) => (
-            <li class="rounded-lg border border-white/10 bg-white/[0.06] px-3 py-1.5 font-mono text-[13px] leading-5 text-white/90">{model}</li>
+            <div class="flex items-center justify-between gap-3 bg-[#0E1420] px-6 py-4">
+              <div>
+                <p class="font-mono text-sm font-medium text-[#F3F5F8]">{model.name}</p>
+                <p class="mt-0.5 text-xs text-[#737E90]">{model.note}</p>
+              </div>
+              <span class="shrink-0 font-mono text-xs font-medium text-emerald-400">0x</span>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
 
-      <div class="lp-surface rounded-2xl p-6">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="flex items-center gap-2 text-base font-semibold text-white">
-            <Icon name="ph:stack" class="h-5 w-5 text-[#C6C0FF]" />
-            计入每日免费额度
-          </h3>
-          <span class="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs leading-none text-white/60">每日刷新</span>
+      <!-- Tier 2: 计入每日免费额度 -->
+      <div class="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0C0F14]">
+        <div class="flex flex-col justify-between gap-2 border-b border-white/[0.08] px-6 py-4 sm:flex-row sm:items-center">
+          <div class="flex items-center gap-2.5">
+            <Icon name="ph:stack" class="h-5 w-5 text-[#9AA4B2]" />
+            <h3 class="text-base font-semibold text-[#F3F5F8]">计入每日免费额度</h3>
+            <span class="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-[#9AA4B2]">
+              每日刷新
+            </span>
+          </div>
+          <p class="text-xs text-[#737E90]">
+            实时目录以 <code class="font-mono text-[#9AA4B2]">/model</code> 为准 · 越大模型消耗越快，超出后积分包可保持全速
+          </p>
         </div>
-        <p class="mt-3 text-sm leading-6 text-white/60">
-          示例模型列表，实时目录以 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-white/75">/model</code> 为准。越大的模型消耗额度越快，超出后积分包可以保持全速。
-        </p>
-        <ul class="mt-5 flex flex-wrap gap-2">
+
+        <ul class="grid grid-cols-2 gap-px bg-white/[0.07] sm:grid-cols-3 lg:grid-cols-5">
           {counted.map((model) => (
-            <li class="rounded-lg border border-white/[0.07] bg-white/[0.03] px-3 py-1.5 font-mono text-[13px] leading-5 text-white/65">{model}</li>
+            <li class="bg-[#0C0F14] px-5 py-3.5 font-mono text-[13px] leading-5 text-[#CBD5E1]">
+              {model}
+            </li>
           ))}
         </ul>
       </div>
     </div>
 
-    <p class="mt-6 text-[13px] leading-6 text-white/60">
+    <p class="mt-6 text-[13px] leading-6 text-[#737E90]">
       所有请求都经 Freepi 服务器转发，你不需要管理模型 API Key。选择器默认只显示 Freepi 模型，环境里自己的 Key 不会让会话绕过 Freepi。
     </p>
   </div>

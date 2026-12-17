@@ -16,7 +16,7 @@ const description =
 ---
 
 <BaseLayout title={title} description={description} socialImageAlt="Freepi 文档 — 终端里的免费 AI 编程智能体">
-  <div class="landing-dark min-h-screen bg-[#0B0B10] text-white antialiased">
+  <div class="landing-dark min-h-screen bg-[#090B0E] text-[#F3F5F8] antialiased">
     <LandingNav />
     <main id="main-content">
       <LandingHero />
@@ -34,10 +34,10 @@ const description =
 <style is:global>
   /* 落地页固定深色：避免浅色主题下过滚动时露出浅色背景。 */
   html:has(.landing-dark) body {
-    background-color: #0b0b10;
+    background-color: #090b0e;
   }
   .landing-dark ::selection {
-    background: rgba(59, 130, 246, 0.4);
+    background: rgba(59, 130, 246, 0.35);
     color: #fff;
   }
 </style>

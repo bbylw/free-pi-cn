@@ -1,101 +1,122 @@
 ---
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 
-const features = [
-  {
-    icon: "ph:gift",
-    title: "免费起步，不填银行卡",
-    body: "用 GitHub 登录就送每日免费额度，输入 /usage 随时查看剩余用量。额度用完可以等次日刷新，也可以按需购买积分包。",
-    tag: "每日额度自动刷新",
-    span: "md:col-span-2",
-  },
+const secondaryFeatures = [
   {
     icon: "ph:swap",
     title: "多模型随时切换",
     body: "在会话里输入 /model 打开选择器，DeepSeek、Claude、GPT、GLM、Kimi、Qwen 等模型随用随换，列表由服务器实时下发。",
-    tag: "/model",
+    token: "/model",
   },
   {
     icon: "ph:lightning",
     title: "限时无限 DeepSeek V4.1 Flash",
     body: "已登录的 CLI 与桌面端用户，DeepSeek V4.1 Flash 计费为 0，不计入每日额度；Particle-1 与 GLM 5.3 Flash 也在同一条限时通道上。",
-    tag: "Free Unlimited",
-  },
-  {
-    icon: "ph:robot",
-    title: "真正会动手的编程智能体",
-    body: "读取和搜索项目、编辑文件、运行 shell 命令，一条自然语言指令就能定位问题并修好它。多步骤任务会用待办清单实时跟踪进度。",
-    tag: "pi 智能体内核",
-    span: "md:col-span-2",
-  },
-  {
-    icon: "ph:toolbox",
-    title: "一整套开箱即用的工具",
-    body: "网页搜索、文档查询、图片生成与识别、本地 HTML 报告、发布网站、Agent Drive 云存储。符合条件的账号还可以生成短视频、调用子智能体。",
-    tag: "内置工具",
-    span: "md:col-span-2",
-    chips: ["web_search", "docs_lookup", "generate_image", "create_website", "Agent Drive"],
+    token: "Free Unlimited",
   },
   {
     icon: "ph:arrows-left-right",
     title: "带着会话上下文迁移",
     body: "用 /import 接着 Claude Code 或 Codex 的会话继续做。发送前会先展示将上传的内容，自动遮蔽密钥，并生成一份交接说明。",
-    tag: "/import",
+    token: "/import",
+  },
+  {
+    icon: "ph:toolbox",
+    title: "一整套开箱即用的工具",
+    body: "网页搜索、文档查询、图片生成与识别、本地 HTML 报告、发布网站、Agent Drive 云存储。符合条件的账号还可以生成短视频、调用子智能体。",
+    token: "web_search · docs_lookup · Agent Drive",
   },
   {
     icon: "ph:puzzle-piece",
     title: "可扩展：MCP 与技能",
     body: "用 free-pi-cli mcp add 接入自己的 MCP 服务器；内置安全审计、浏览器、长任务、PDF/PPT、UX 等技能；.pi/prompts 里的 Markdown 就是自定义命令。",
-    tag: "MCP · Skills",
+    token: "MCP · Skills",
   },
   {
     icon: "ph:shield-check",
     title: "体面且透明的广告",
     body: "广告以带标注的卡片出现在终端里，从不强制点击。广告如何运作、会话数据如何收集与使用，都在同意页和文档里写清楚。",
-    tag: "广告与隐私",
-    span: "md:col-span-2",
-    chips: ["标注为赞助卡片", "点击完全可选", "同意页说明数据用途"],
+    token: "赞助卡片 · 可选点击",
   },
 ];
 ---
 
-<section id="features" class="lp-defer scroll-mt-20 border-b border-white/[0.06] py-20 sm:py-28">
+<section id="features" class="lp-defer scroll-mt-20 border-b border-white/[0.08] py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
     <div class="max-w-2xl">
-      <p class="text-xs font-semibold tracking-[0.14em] text-[#7C9DFF]">为什么是 Freepi</p>
-      <h2 class="mt-3 text-3xl font-semibold tracking-[-0.015em] text-white sm:text-4xl">
+      <h2 class="text-3xl font-semibold tracking-[-0.02em] text-[#F3F5F8] sm:text-4xl">
         免费的模型，配得上一个真正的编程智能体
       </h2>
-      <p class="mt-4 text-base leading-7 text-white/60">
-        不是“免费试用”，而是一个用广告养活自己、每天都能打开的终端智能体。下面这些能力全部包含在一条 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-white/80">npx -y free-pi-cli@latest</code> 里。
+      <p class="mt-4 text-base leading-7 text-[#9AA4B2]">
+        不是“免费试用”，而是一个用广告养活自己、每天都能打开的终端智能体。下面这些能力全部包含在一条 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-[#F3F5F8]">npx -y free-pi-cli@latest</code> 里。
       </p>
     </div>
 
-    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {features.map((f) => (
-        <article
-          class:list={[
-            "lp-surface group relative flex flex-col rounded-2xl p-6 hover:bg-white/[0.045] hover:shadow-[0_0_0_1px_oklch(1_0_0/0.16),inset_0_1px_0_oklch(1_0_0/0.05)]",
-            f.span,
-          ]}
-        >
-          <div class="flex items-center justify-between gap-3">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#3B82F6]/25 to-[#7C6FD6]/15 text-[#9CC4FF] shadow-[inset_0_1px_0_oklch(1_0_0/0.08)] transition-colors duration-200 group-hover:text-white">
-              <Icon name={f.icon} class="h-5 w-5" />
-            </span>
-            <span class="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-xs leading-none text-white/60">{f.tag}</span>
+    <!-- 1px 细线规格矩阵 -->
+    <div class="mt-12 overflow-hidden rounded-2xl border border-white/[0.1] bg-white/[0.08]">
+      <!-- 第一行：两个核心特性 + 内联视觉示意 -->
+      <div class="grid gap-px lg:grid-cols-2">
+        <article class="flex flex-col justify-between bg-[#0C0F14] p-6 transition-colors duration-150 hover:bg-[#10141C] sm:p-7">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <Icon name="ph:gift" class="h-5 w-5 text-[#60A5FA]" />
+                <h3 class="text-[17px] font-semibold leading-6 tracking-[-0.01em] text-[#F3F5F8]">免费起步，不填银行卡</h3>
+              </div>
+              <span class="font-mono text-xs text-[#737E90]">/usage</span>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-[#9AA4B2]">
+              用 GitHub 登录就送每日免费额度，输入 <code class="rounded bg-white/[0.06] px-1 py-0.5 font-mono text-xs text-[#E2E8F0]">/usage</code> 随时查看剩余用量。额度用完可以等次日刷新，也可以按需购买积分包。
+            </p>
           </div>
-          <h3 class="mt-5 text-[17px] font-semibold leading-6 tracking-[-0.01em] text-white">{f.title}</h3>
-          <p class="mt-2.5 text-sm leading-6 text-white/60">{f.body}</p>
-          {"chips" in f && f.chips && (
-            <ul class="mt-5 flex flex-wrap gap-1.5">
-              {f.chips.map((chip) => (
-                <li class="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-xs leading-none text-white/70">{chip}</li>
-              ))}
-            </ul>
-          )}
+
+          <div class="mt-6 rounded-xl border border-white/[0.08] bg-[#101318] p-3.5">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-[#9AA4B2]">今日免费额度</span>
+              <span class="text-[#93C5FD]">次日自动刷新</span>
+            </div>
+            <div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
+              <div class="h-full w-3/4 rounded-full bg-[#2563EB]"></div>
+            </div>
+          </div>
         </article>
-      ))}
+
+        <article class="flex flex-col justify-between bg-[#0C0F14] p-6 transition-colors duration-150 hover:bg-[#10141C] sm:p-7">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <Icon name="ph:robot" class="h-5 w-5 text-[#60A5FA]" />
+                <h3 class="text-[17px] font-semibold leading-6 tracking-[-0.01em] text-[#F3F5F8]">真正会动手的编程智能体</h3>
+              </div>
+              <span class="font-mono text-xs text-[#737E90]">pi 内核</span>
+            </div>
+            <p class="mt-3 text-sm leading-6 text-[#9AA4B2]">
+              读取和搜索项目、编辑文件、运行 shell 命令，一条自然语言指令就能定位问题并修好它。多步骤任务会用待办清单实时跟踪进度。
+            </p>
+          </div>
+
+          <div class="mt-6 grid grid-cols-4 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.07] font-mono text-xs">
+            <div class="bg-[#101318] px-2.5 py-2 text-center text-[#9AA4B2]">01 读取</div>
+            <div class="bg-[#101318] px-2.5 py-2 text-center text-[#9AA4B2]">02 检索</div>
+            <div class="bg-[#101318] px-2.5 py-2 text-center text-[#9AA4B2]">03 修改</div>
+            <div class="bg-[#101318] px-2.5 py-2 text-center text-emerald-400">04 验证</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- 第二行：6 项能力矩阵 -->
+      <div class="grid gap-px border-t border-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
+        {secondaryFeatures.map((f) => (
+          <article class="flex flex-col bg-[#0C0F14] p-6 transition-colors duration-150 hover:bg-[#10141C]">
+            <div class="flex items-center gap-2.5">
+              <Icon name={f.icon} class="h-5 w-5 shrink-0 text-[#60A5FA]" />
+              <h3 class="text-base font-semibold leading-6 tracking-[-0.01em] text-[#F3F5F8]">{f.title}</h3>
+            </div>
+            <p class="mt-3 flex-1 text-sm leading-6 text-[#9AA4B2]">{f.body}</p>
+            <p class="mt-4 font-mono text-xs text-[#737E90]">{f.token}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </div>
 </section>

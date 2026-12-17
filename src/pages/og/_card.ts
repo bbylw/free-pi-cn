@@ -1,6 +1,6 @@
 /**
  * 站点的社交分享卡片：构建时生成的 1200 × 630 PNG。
- * 深色底 + Freepi 蓝色 π 标记 + 页面所属分组与标题。
+ * Precision Terminal Instrument 风格：石墨底 #090B0E + 钴蓝 π 徽章 + 底部元信息栏。
  * `og/[...slug].ts` 为每个页面生成一张，`og.png.ts` 生成站点卡片。
  *
  * 汉字字形来自 NotoSansSC（随仓库放在 _fonts/），Inter 负责拉丁字符与数字。
@@ -11,16 +11,18 @@ import { root } from "astro:config/server";
 
 import { logo } from "@/components/logo";
 
-const FOREGROUND = "#F5F5F7";
-const MUTED = "#9BA3B4";
-const ACCENT = "#3B82F6";
-const BORDER = "#23232D";
-const BACKGROUND = "#0B0B10";
+const FOREGROUND = "#F3F5F8";
+const MUTED = "#7A869A";
+const SECTION_ACCENT = "#60A5FA";
+const ACCENT = "#2563EB";
+const BORDER = "#1C222E";
+const BACKGROUND = "#090B0E";
+const SURFACE = "#101318";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const LEFT = 80;
-const COLUMN = WIDTH - LEFT - 200;
+const LEFT = 76;
+const COLUMN = WIDTH - LEFT * 2;
 
 const FONT_STACK = "Inter, Noto Sans SC";
 
@@ -33,9 +35,9 @@ const TITLE: CardTypography = {
 };
 const SECTION: CardTypography = {
   fontFamily: FONT_STACK,
-  fontWeight: 400,
+  fontWeight: 500,
   lineHeight: 1.2,
-  color: MUTED,
+  color: SECTION_ACCENT,
 };
 
 // 字体放在本文件旁边，而不是 public/，因此不会随站点发布。
@@ -68,7 +70,7 @@ const Logo = (height: number): CardNode => ({
     width: Math.round((height * logo.width) / logo.height),
     height,
     viewBox: `0 0 ${logo.width} ${logo.height}`,
-    children: logo.paths.map((d) => ({ type: "path", props: { d, fill: ACCENT } })),
+    children: logo.paths.map((d) => ({ type: "path", props: { d, fill: "#FFFFFF" } })),
   },
 });
 
@@ -83,58 +85,143 @@ async function card({
 }): Promise<CardNode> {
   const heading = await renderer.fit(title, { width: COLUMN, sizes, lines: 3, style: TITLE });
   const label = section
-    ? await renderer.fit(section, { width: COLUMN, sizes: [26], lines: 1, style: SECTION })
+    ? await renderer.fit(section, { width: COLUMN, sizes: [24], lines: 1, style: SECTION })
     : undefined;
-  return el("div", { width: WIDTH, height: HEIGHT, display: "flex", position: "relative", background: BACKGROUND }, [
-    // 背景光晕
-    el("div", {
-      position: "absolute",
-      right: -160,
-      top: -220,
-      width: 640,
-      height: 640,
-      borderRadius: 320,
-      background: "rgba(59,130,246,0.22)",
-    }),
-    el("div", {
-      position: "absolute",
-      right: 180,
-      bottom: -260,
-      width: 480,
-      height: 480,
-      borderRadius: 240,
-      background: "rgba(245,160,60,0.12)",
-    }),
-    el("div", { position: "absolute", left: LEFT, top: 72, display: "flex" }, Logo(34)),
-    el("div", {
-      position: "absolute",
-      left: LEFT + 68,
-      top: 76,
+
+  return el(
+    "div",
+    {
+      width: WIDTH,
+      height: HEIGHT,
       display: "flex",
-      fontFamily: FONT_STACK,
-      fontSize: 26,
-      fontWeight: 500,
-      color: FOREGROUND,
-    }, "Freepi 文档"),
-    el("div", {
-      position: "absolute",
-      left: LEFT,
-      right: LEFT,
-      top: 150,
-      height: 0,
-      borderTop: `1.5px solid ${BORDER}`,
-    }),
-    el("div", { position: "absolute", left: LEFT, top: 206, display: "flex", flexDirection: "column" }, [
-      label && el("div", { display: "flex", marginBottom: 18 }, label.node),
-      heading.node,
-    ]),
-  ]);
+      flexDirection: "column",
+      justifyContent: "space-between",
+      position: "relative",
+      background: BACKGROUND,
+      border: `1px solid ${BORDER}`,
+    },
+    [
+      // 顶部 4px 钴蓝信号条
+      el("div", {
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: WIDTH,
+        height: 4,
+        background: ACCENT,
+      }),
+
+      // 顶栏：品牌徽章 + 标题
+      el(
+        "div",
+        {
+          display: "flex",
+          flexDirection: "column",
+          paddingTop: 64,
+          paddingLeft: LEFT,
+          paddingRight: LEFT,
+        },
+        [
+          el(
+            "div",
+            {
+              display: "flex",
+              alignItems: "center",
+              paddingBottom: 32,
+              borderBottom: `1.5px solid ${BORDER}`,
+            },
+            [
+              el(
+                "div",
+                {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: 44,
+                  height: 44,
+                  borderRadius: 10,
+                  background: ACCENT,
+                  marginRight: 16,
+                },
+                Logo(22),
+              ),
+              el(
+                "div",
+                {
+                  display: "flex",
+                  fontFamily: FONT_STACK,
+                  fontSize: 26,
+                  fontWeight: 500,
+                  color: FOREGROUND,
+                },
+                "Freepi 文档",
+              ),
+            ],
+          ),
+
+          // 主标题区
+          el(
+            "div",
+            {
+              display: "flex",
+              flexDirection: "column",
+              paddingTop: 48,
+            },
+            [
+              label && el("div", { display: "flex", marginBottom: 18 }, label.node),
+              heading.node,
+            ],
+          ),
+        ],
+      ),
+
+      // 底部元信息栏
+      el(
+        "div",
+        {
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingLeft: LEFT,
+          paddingRight: LEFT,
+          paddingTop: 22,
+          paddingBottom: 28,
+          borderTop: `1.5px solid ${BORDER}`,
+          background: SURFACE,
+        },
+        [
+          el(
+            "div",
+            {
+              display: "flex",
+              fontFamily: FONT_STACK,
+              fontSize: 20,
+              fontWeight: 400,
+              color: MUTED,
+            },
+            "freepi.nastu.net",
+          ),
+          el(
+            "div",
+            {
+              display: "flex",
+              fontFamily: FONT_STACK,
+              fontSize: 20,
+              fontWeight: 500,
+              color: FOREGROUND,
+            },
+            "npx -y free-pi-cli@latest",
+          ),
+        ],
+      ),
+    ],
+  );
 }
 
 /** 单个页面的卡片。 */
 export const renderPageCard = async (input: { section?: string; title: string }) =>
-  renderer.png(await card({ ...input, sizes: [64, 56, 50, 44] }));
+  renderer.png(await card({ ...input, sizes: [60, 52, 46, 40] }));
 
 /** 站点卡片：使用站点描述，没有描述时使用标题。 */
 export const renderSiteCard = async (input: { title: string }) =>
-  renderer.png(await card({ ...input, sizes: [60, 52, 46, 40, 36] }));
+  renderer.png(await card({ ...input, sizes: [56, 48, 42, 36] }));

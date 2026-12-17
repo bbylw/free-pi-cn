@@ -13,7 +13,6 @@ import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 import BaseLayout from "./BaseLayout.astro";
 import Header from "@/components/Header.astro";
 import Logo from "@/components/Logo.astro";
-import { config } from "virtual:nimbus/config";
 import { Banner } from "@/components/ui/banner";
 import { Sidebar, SidebarFilter } from "@/components/ui/sidebar";
 import { TOC, MobileTOC } from "@/components/ui/toc";
@@ -183,7 +182,7 @@ const showToc = headings !== false && (hasToc || headings.length > 0);
           </main>
 
           {showSidebar && (
-            <aside id="desktop-sidebar" aria-label="侧边导航" data-nb-desktop-sidebar class="order-first hidden md:flex w-60 lg:w-(--nb-sidebar-width) shrink-0 border-e border-border bg-background sticky top-(--nb-header-height) h-[calc(100vh-var(--nb-header-height))] flex-col relative">
+            <aside id="desktop-sidebar" aria-label="侧边导航" data-nb-desktop-sidebar class="order-first hidden md:flex w-60 lg:w-(--nb-sidebar-width) shrink-0 border-e border-border bg-muted/40 dark:bg-background sticky top-(--nb-header-height) h-[calc(100vh-var(--nb-header-height))] flex-col relative">
               {/* One tree per page: this node moves into the mobile drawer
                   while it is open and comes back on close. It owns the
                   scroll, so open-group and scroll state follow it. */}
@@ -304,11 +303,12 @@ const showToc = headings !== false && (hasToc || headings.length > 0);
       <div data-mobile-sidebar-panel class="flex h-full w-(--nb-sidebar-width) max-w-[85vw] -translate-x-full flex-col border-e border-border bg-card transition-transform duration-250 ease-out group-data-[state=open]:translate-x-0 rtl:translate-x-full rtl:group-data-[state=open]:translate-x-0 motion-reduce:transition-none">
         <div class="sticky top-0 z-[1] flex items-center justify-between border-b border-border bg-card px-4 py-3">
           {/* The mark + wordmark, as in the header. */}
-          <a href={homeHref} class="flex items-center gap-2 text-foreground transition-opacity hover:opacity-75">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C6FD6]">
+          <a href={homeHref} class="flex items-center gap-2 text-foreground no-underline transition-opacity hover:opacity-80">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#2563EB] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-white/15">
               <Logo class="h-3.5 w-6 shrink-0 text-white" />
             </span>
-            <span class="text-[15px] font-semibold leading-none tracking-tight">{config.title}</span>
+            <span class="text-[15px] font-semibold leading-none tracking-tight">Freepi</span>
+            <span class="rounded bg-accent px-1.5 py-0.5 font-mono text-[11px] font-medium leading-none text-muted-foreground">文档</span>
           </a>
           <button data-close-sidebar class="flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:bg-accent hover:text-foreground transition-colors" aria-label="关闭侧边栏">
             <Icon name="ph:x" class="w-5 h-5" />

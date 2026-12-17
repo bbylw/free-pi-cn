@@ -26,17 +26,17 @@ const columns = [
 ];
 ---
 
-<footer class="border-t border-white/[0.06] bg-[#08080C]">
+<footer class="border-t border-white/[0.08] bg-[#07090C]">
   <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
     <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr]">
       <div class="max-w-xs">
-        <a href={u("/")} class="flex items-center gap-2.5 text-white no-underline">
-          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#3B82F6] to-[#7C6FD6] shadow-[0_0_0_1px_rgba(255,255,255,0.12)]">
-            <Logo class="h-4 w-7 text-white" />
+        <a href={u("/")} class="flex items-center gap-2.5 text-[#F3F5F8] no-underline">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#2563EB] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-white/15">
+            <Logo class="h-3.5 w-6 text-white" />
           </span>
-          <span class="text-base font-semibold tracking-tight">Freepi</span>
+          <span class="text-[15px] font-semibold tracking-tight">Freepi</span>
         </a>
-        <p class="mt-4 text-sm leading-6 text-white/60">
+        <p class="mt-4 text-sm leading-6 text-[#9AA4B2]">
           终端里的免费 AI 编程智能体。终端广告和每日免费额度为模型付费，你永远不需要填写银行卡。
         </p>
         <div class="mt-5 flex items-center gap-2">
@@ -45,7 +45,7 @@ const columns = [
             target="_blank"
             rel="noopener"
             aria-label="GitHub"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors duration-150 ease-out hover:border-white/25 hover:text-white"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#0D1016] text-[#9AA4B2] transition-colors duration-150 ease-out hover:border-white/25 hover:text-[#F3F5F8]"
           >
             <Icon name="ph:github-logo" class="h-4 w-4" />
           </a>
@@ -54,7 +54,7 @@ const columns = [
             target="_blank"
             rel="noopener"
             aria-label="freepi.ai 官网"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white/60 transition-colors duration-150 ease-out hover:border-white/25 hover:text-white"
+            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#0D1016] text-[#9AA4B2] transition-colors duration-150 ease-out hover:border-white/25 hover:text-[#F3F5F8]"
           >
             <Icon name="ph:globe" class="h-4 w-4" />
           </a>
@@ -63,7 +63,7 @@ const columns = [
 
       {columns.map((col) => (
         <div>
-          <h3 class="text-xs font-semibold tracking-[0.14em] text-white/60">{col.title}</h3>
+          <h3 class="text-xs font-semibold tracking-[0.12em] text-[#737E90]">{col.title}</h3>
           <ul class="mt-4 space-y-2">
             {col.links.map((link) => (
               <li>
@@ -71,7 +71,7 @@ const columns = [
                   href={link.href}
                   target={"external" in link && link.external ? "_blank" : undefined}
                   rel={"external" in link && link.external ? "noopener" : undefined}
-                  class="inline-block py-1 text-sm text-white/60 no-underline transition-colors duration-150 ease-out hover:text-white"
+                  class="inline-block py-1 text-sm text-[#9AA4B2] no-underline transition-colors duration-150 ease-out hover:text-[#F3F5F8]"
                 >
                   {link.label}
                 </a>
@@ -82,9 +82,9 @@ const columns = [
       ))}
     </div>
 
-    <div class="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-xs leading-5 text-white/60 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs leading-5 text-[#737E90] sm:flex-row sm:items-center sm:justify-between">
       <p>Freepi CLI 以 MIT 许可开源。本站内容根据官方 README 与 freepi.ai/docs 整理，具体条款与数据以官方页面为准。</p>
-      <p class="shrink-0 font-mono">npx -y free-pi-cli@latest</p>
+      <p class="shrink-0 font-mono text-[#9AA4B2]">npx -y free-pi-cli@latest</p>
     </div>
   </div>
 </footer>

@@ -56,8 +56,10 @@
 }
 
 .docs-content :where(blockquote:not([class])) {
-  padding-inline-start: 1rem;
-  border-inline-start: 2px solid var(--nb-border-strong);
+  padding: 0.75rem 1rem;
+  border-inline-start: 2px solid color-mix(in oklch, var(--nb-brand) 55%, var(--nb-border-strong));
+  border-radius: 0 var(--nb-radius-sm) var(--nb-radius-sm) 0;
+  background: color-mix(in oklch, var(--nb-muted) 65%, transparent);
   color: var(--nb-muted-foreground);
 }
 
@@ -162,6 +164,7 @@
   direction: ltr;
   unicode-bidi: isolate;
   background: var(--nb-code-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--nb-foreground) 7%, transparent);
   border-radius: var(--nb-radius-sm);
   padding: 0.125rem 0.3125rem;
   font-size: 0.875em;
@@ -256,7 +259,16 @@
 .docs-content :where(th:not([class])) {
   font-weight: 500;
   color: var(--nb-muted-foreground);
+  background: color-mix(in oklch, var(--nb-muted) 65%, transparent);
   white-space: nowrap;
+}
+
+.docs-content :where(tbody:not([class]) tr:not([class])) {
+  transition: background-color 120ms ease-out;
+}
+
+.docs-content :where(tbody:not([class]) tr:not([class]):hover) {
+  background: color-mix(in oklch, var(--nb-muted) 45%, transparent);
 }
 
 /* Code in a cell is usually an identifier: keep it whole and let the table

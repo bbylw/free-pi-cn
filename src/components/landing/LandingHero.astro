@@ -5,139 +5,320 @@ import CommandBox from "./CommandBox.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const facts = [
-  "无需信用卡",
-  "开源 MIT",
-  "macOS · Linux · Windows",
-  "每日免费额度",
+  { label: "无需信用卡", tone: "bg-emerald-400" },
+  { label: "开源 MIT", tone: "bg-[#60A5FA]" },
+  { label: "macOS · Linux · Windows", tone: "bg-[#60A5FA]" },
+  { label: "每日免费额度", tone: "bg-[#F59E0B]" },
+];
+
+const scenarios = [
+  { id: "fix", label: "修测试" },
+  { id: "model", label: "/model" },
+  { id: "import", label: "/import" },
 ];
 ---
 
-<section class="relative overflow-hidden border-b border-white/[0.06]">
-  <!-- 背景：网格 + 光晕 -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-    <div class="lp-grid-bg absolute inset-0"></div>
-    <div class="absolute -top-40 left-1/2 h-[560px] w-[820px] -translate-x-1/2 rounded-full bg-[#3B82F6]/25 blur-[120px]"></div>
-    <div class="absolute right-[8%] top-[22%] h-64 w-64 rounded-full bg-[#7C6FD6]/20 blur-[90px]"></div>
-    <div class="absolute left-[6%] top-[36%] h-56 w-56 rounded-full bg-[#F5A03C]/12 blur-[90px]"></div>
-  </div>
+<section class="relative overflow-hidden border-b border-white/[0.08]">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,rgba(37,99,235,0.16),transparent)]"
+  ></div>
 
-  <div class="relative mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
-    <div class="mx-auto max-w-3xl text-center">
-      <a
-        href="https://github.com/dennisonbertram/free-pi-cli"
-        target="_blank"
-        rel="noopener"
-        class="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1.5 pr-3 text-[13px] text-white/70 no-underline backdrop-blur-sm transition-colors duration-150 ease-out hover:border-white/25 hover:text-white"
-      >
-        <span class="rounded-full bg-[#3B82F6]/20 px-2 py-0.5 text-xs font-semibold leading-none text-[#9CC4FF]">免费</span>
-        <span>终端广告支持 · 开源 MIT · 无需 API Key</span>
-      </a>
+  <div class="relative mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20">
+    <div class="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14">
+      <!-- 左侧：主叙事 + 命令台 + 操作入口 -->
+      <div>
+        <h1 class="text-balance text-[2.5rem] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F3F5F8] sm:text-5xl lg:text-[3.375rem]">
+          终端里的
+          <span class="block text-[#93C5FD]">免费 AI 编程智能体</span>
+        </h1>
 
-      <h1 class="mt-7 text-balance text-[2.5rem] font-semibold leading-[1.16] tracking-[-0.02em] text-white sm:text-6xl sm:leading-[1.12] lg:text-[4.25rem]">
-        终端里的
-        <span class="lp-gradient-text block pb-1.5">免费 AI 编程智能体</span>
-      </h1>
-
-      <p class="mx-auto mt-6 max-w-2xl text-pretty text-base leading-7 text-white/65 sm:text-[1.0625rem] sm:leading-8">
-        Freepi 运行开源的 pi 编程智能体，用 GitHub 登录即可开始。它读你的代码、改文件、跑命令、修测试——模型费用由终端里体面的广告和每日免费额度承担，你不用填银行卡，也不用管 API Key。
-      </p>
-
-      <div class="mx-auto mt-9 max-w-xl">
-        <CommandBox command="npx -y free-pi-cli@latest" size="lg" />
-        <p class="mt-3 text-[13px] leading-6 text-white/60">
-          需要 Node.js 22.15+ · 也可以 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/75">npm install -g free-pi-cli</code> 后直接运行 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-white/75">free-pi-cli</code>
+        <p class="mt-5 max-w-[48ch] text-pretty text-base leading-7 text-[#9AA4B2] sm:text-[1.0625rem] sm:leading-8">
+          Freepi 运行开源的 pi 编程智能体，用 GitHub 登录即可开始。它读你的代码、改文件、跑命令、修测试——模型费用由终端里体面的广告和每日免费额度承担，你不用填银行卡，也不用管 API Key。
         </p>
-      </div>
 
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a
-          href={u("/docs/getting-started")}
-          class="inline-flex items-center gap-2 rounded-xl border border-transparent bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_8px_30px_-10px_rgba(37,99,235,0.9)] transition-[background-color,box-shadow,transform] duration-150 ease-out hover:bg-[#1D4ED8] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_12px_36px_-10px_rgba(37,99,235,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/60 active:translate-y-px motion-reduce:active:translate-y-0"
-        >
-          快速开始
-        </a>
-        <a
-          href={u("/docs/api")}
-          class="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.04] py-3 pe-4 ps-3.5 text-sm font-medium text-white/85 no-underline backdrop-blur-sm transition-colors duration-150 ease-out hover:border-white/25 hover:bg-white/[0.08] hover:text-white active:translate-y-px motion-reduce:active:translate-y-0"
-        >
-          <Icon name="ph:plugs-connected" class="h-4 w-4" />
-          接入推理 API
-        </a>
-      </div>
-
-      <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-[13px] text-white/65">
-        {facts.map((fact) => (
-          <li class="flex items-center gap-1.5 whitespace-nowrap">
-            <Icon name="ph:check-circle" class="h-3.5 w-3.5 text-emerald-400" />
-            {fact}
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <!-- 终端演示 -->
-    <figure class="relative mx-auto mt-16 max-w-3xl sm:mt-20">
-      <figcaption class="sr-only">
-        终端界面示例：运行 npx -y free-pi-cli@latest，用 GitHub 登录后让智能体修复登录测试。智能体读取测试文件、搜索代码、定位问题、编辑 token 模块并运行测试，12 项测试全部通过。
-      </figcaption>
-      <div aria-hidden="true" class="absolute -inset-x-8 -top-6 bottom-0 rounded-[36px] bg-gradient-to-b from-[#3B82F6]/25 via-[#7C6FD6]/10 to-transparent blur-2xl"></div>
-
-      <div class="lp-card-glow relative overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E15]/95 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur">
-        <!-- 窗口标题栏 -->
-        <div class="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.02] px-4 py-3">
-          <span aria-hidden="true" class="h-3 w-3 rounded-full bg-[#FF5F57] ring-1 ring-black/20"></span>
-          <span aria-hidden="true" class="h-3 w-3 rounded-full bg-[#FEBC2E] ring-1 ring-black/20"></span>
-          <span aria-hidden="true" class="h-3 w-3 rounded-full bg-[#28C840] ring-1 ring-black/20"></span>
-          <span class="ml-3 flex items-center gap-2 font-mono text-xs text-white/60">
-            <Icon name="ph:terminal-window" class="h-3.5 w-3.5" />
-            ~/my-project — free-pi-cli
-          </span>
+        <div class="mt-8 max-w-xl">
+          <CommandBox
+            command="npx -y free-pi-cli@latest"
+            size="lg"
+            alternatives={[
+              { label: "npx", command: "npx -y free-pi-cli@latest" },
+              { label: "全局安装", command: "npm install -g free-pi-cli && free-pi-cli" },
+            ]}
+          />
+          <p class="mt-2.5 text-[13px] leading-6 text-[#737E90]">
+            全局安装后可直接运行 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[#9AA4B2]">free-pi-cli</code> · 终端广告支持 · 无需 API Key
+          </p>
         </div>
 
-        <!-- 终端内容 -->
-        <div class="space-y-4 px-4 py-5 font-mono text-xs leading-6 text-white/75 sm:px-6 sm:py-6 sm:text-[13px]">
-          <div class="flex flex-wrap items-center gap-x-2">
-            <span class="text-[#7C9DFF]">$</span>
-            <span class="text-white">npx -y free-pi-cli@latest</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/60">
-            <span class="flex items-center gap-1 text-emerald-400"><Icon name="ph:check" class="h-3.5 w-3.5" />已登录 · GitHub</span>
-            <span>模型 <span class="text-white/75">Particle-1</span> · <span class="text-[#9CC4FF]">/model</span> 切换</span>
-          </div>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={u("/docs/getting-started")}
+            class="inline-flex items-center gap-2 rounded-xl border border-transparent bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white no-underline shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-[background-color,transform] duration-150 ease-out hover:bg-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] active:translate-y-px motion-reduce:active:translate-y-0"
+          >
+            快速开始
+          </a>
+          <a
+            href={u("/docs/api")}
+            class="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#101318] py-3 pe-4 ps-3.5 text-sm font-medium text-[#F3F5F8] no-underline transition-colors duration-150 ease-out hover:border-white/25 hover:bg-[#151922] active:translate-y-px motion-reduce:active:translate-y-0"
+          >
+            <Icon name="ph:plugs-connected" class="h-4 w-4 text-[#60A5FA]" />
+            接入推理 API
+          </a>
+        </div>
 
-          <div class="border-t border-white/[0.06] pt-4">
-            <div class="flex gap-2 text-white">
-              <span aria-hidden="true" class="text-[#F5A03C]">&gt;</span>
-              <span>登录测试一直失败，帮我看看并修好它</span>
+        <ul class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-white/[0.08] pt-5 text-[13px] text-[#9AA4B2]">
+          {facts.map((fact) => (
+            <li class="flex items-center gap-2 whitespace-nowrap">
+              <span aria-hidden="true" class:list={["h-1.5 w-1.5 rounded-full", fact.tone]}></span>
+              {fact.label}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- 右侧：多场景交互式终端仪 -->
+      <figure class="relative">
+        <figcaption class="sr-only">
+          Freepi CLI 终端演示：支持查看代码修复与测试运行、/model 实时模型切换以及 /import 从 Claude Code 或 Codex 迁移会话。
+        </figcaption>
+
+        <div
+          class="overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0D1016] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.9)]"
+          data-hero-terminal
+        >
+          <!-- 终端仪顶栏（无红黄绿装饰圆点） -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#101318] px-4 py-2.5">
+            <div class="flex items-center gap-2 font-mono text-xs text-[#9AA4B2]">
+              <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-[#2563EB]/20 text-[11px] font-semibold text-[#93C5FD]">π</span>
+              <span class="text-[#F3F5F8]">free-pi-cli</span>
+              <span aria-hidden="true" class="text-white/20">/</span>
+              <span class="text-[#737E90]">~/my-project</span>
+            </div>
+
+            <div class="flex items-center gap-1" role="tablist" aria-label="终端演示场景">
+              {scenarios.map((sc, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={i === 0 ? "true" : "false"}
+                  data-hero-tab={sc.id}
+                  class:list={[
+                    "rounded-md px-2.5 py-1 font-mono text-xs leading-none transition-colors duration-150",
+                    i === 0
+                      ? "bg-[#2563EB]/20 text-[#93C5FD] ring-1 ring-inset ring-[#3B82F6]/35"
+                      : "text-[#737E90] hover:bg-white/[0.05] hover:text-[#F3F5F8]",
+                  ]}
+                >
+                  {sc.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div class="space-y-2 border-l-2 border-[#3B82F6]/40 pl-4 text-white/65">
-            <div class="flex items-start gap-2"><Icon name="ph:circle-notch" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#7C9DFF]" /><span><span class="text-white/90">读取</span> src/auth/login.test.ts</span></div>
-            <div class="flex items-start gap-2"><Icon name="ph:magnifying-glass" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#7C9DFF]" /><span><span class="text-white/90">grep</span> "login" src/ — 3 处匹配</span></div>
-            <div class="flex items-start gap-2"><Icon name="ph:lightbulb" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#F5A03C]" /><span>token 过期时间把毫秒当成了秒，修正 <code class="rounded bg-white/[0.06] px-1 font-mono">src/auth/token.ts</code></span></div>
-            <div class="flex items-start gap-2"><Icon name="ph:pencil-simple" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#7C9DFF]" /><span><span class="text-white/90">编辑</span> src/auth/token.ts</span></div>
-            <div class="flex items-start gap-2"><Icon name="ph:terminal" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#7C9DFF]" /><span><span class="text-white/90">执行</span> npm test</span></div>
-            <div class="flex items-start gap-2 text-emerald-400"><Icon name="ph:check-circle" class="mt-[5px] h-3.5 w-3.5 shrink-0" /><span>12 passed (2.4s)</span></div>
+          <!-- 终端内容区：固定最小高度避免切换跳动 -->
+          <div class="min-h-[420px] px-4 py-5 font-mono text-xs leading-6 text-[#9AA4B2] sm:px-6 sm:py-5 sm:text-[13px]">
+            <!-- 场景 1：修测试 -->
+            <div data-hero-panel="fix" role="tabpanel" class="space-y-3.5">
+              <div class="flex items-center gap-2 text-[#F3F5F8]">
+                <span class="text-[#60A5FA]">$</span>
+                <span>npx -y free-pi-cli@latest</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#737E90]">
+                <span class="flex items-center gap-1 text-emerald-400">
+                  <Icon name="ph:check" class="h-3.5 w-3.5" />
+                  已登录 · GitHub
+                </span>
+                <span>模型 <span class="text-[#F3F5F8]">Particle-1</span> · <span class="text-[#93C5FD]">/model</span> 切换</span>
+              </div>
+
+              <div class="border-t border-white/[0.07] pt-3.5">
+                <div class="flex gap-2 text-[#F3F5F8]">
+                  <span aria-hidden="true" class="text-[#F59E0B]">&gt;</span>
+                  <span>登录测试一直失败，帮我看看并修好它</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 border-l-2 border-[#3B82F6]/45 pl-3.5 text-[#9AA4B2]">
+                <div class="flex items-start gap-2">
+                  <Icon name="ph:circle-notch" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                  <span><span class="text-[#F3F5F8]">读取</span> src/auth/login.test.ts</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <Icon name="ph:magnifying-glass" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                  <span><span class="text-[#F3F5F8]">grep</span> "login" src/ — 3 处匹配</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <Icon name="ph:lightbulb" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+                  <span>token 过期时间把毫秒当成了秒，修正 <code class="rounded bg-white/[0.06] px-1 text-[#F3F5F8]">src/auth/token.ts</code></span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <Icon name="ph:pencil-simple" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                  <span><span class="text-[#F3F5F8]">编辑</span> src/auth/token.ts</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <Icon name="ph:terminal" class="mt-[5px] h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                  <span><span class="text-[#F3F5F8]">执行</span> npm test</span>
+                </div>
+                <div class="flex items-start gap-2 text-emerald-400">
+                  <Icon name="ph:check-circle" class="mt-[5px] h-3.5 w-3.5 shrink-0" />
+                  <span>12 passed (2.4s)</span>
+                </div>
+              </div>
+
+              <p class="text-[#E2E8F0]">
+                已修复：过期判断按时钟单位换算，并补了一条边界测试。可以继续提问，或输入
+                <span class="text-[#93C5FD]">/usage</span> 查看今日额度。
+              </p>
+
+              <div class="flex items-center gap-2 border-t border-white/[0.07] pt-3">
+                <span aria-hidden="true" class="text-[#F59E0B]">&gt;</span>
+                <span aria-hidden="true" class="lp-terminal-cursor h-4 w-2 rounded-[1px] bg-[#F3F5F8]/80"></span>
+              </div>
+
+              <div class="rounded-lg border border-white/[0.08] bg-[#101318] px-3 py-2.5 text-xs leading-5 text-[#9AA4B2]">
+                <span class="mr-2 inline-block rounded border border-white/15 px-1.5 py-px text-[11px] leading-4 tracking-[0.06em] text-[#9AA4B2]">赞助</span>
+                广告以一张体面的卡片出现在这里，为你的免费推理付费。
+              </div>
+            </div>
+
+            <!-- 场景 2：/model 模型切换 -->
+            <div data-hero-panel="model" role="tabpanel" class="hidden space-y-3.5">
+              <div class="flex items-center gap-2 text-[#F3F5F8]">
+                <span class="text-[#F59E0B]">&gt;</span>
+                <span>/model</span>
+              </div>
+              <div class="text-xs text-[#737E90]">实时模型目录 · 按消耗倍率排序</div>
+
+              <div class="overflow-hidden rounded-lg border border-white/[0.08] bg-[#101318]">
+                <div class="flex items-center justify-between border-b border-white/[0.07] bg-[#2563EB]/15 px-3 py-2 text-[#F3F5F8]">
+                  <span class="flex items-center gap-2">
+                    <span class="text-[#60A5FA]">●</span>
+                    <span>Particle-1</span>
+                    <span class="rounded bg-[#2563EB]/25 px-1.5 py-0.5 text-[10px] text-[#93C5FD]">默认</span>
+                  </span>
+                  <span class="text-emerald-400">0x · Free Unlimited</span>
+                </div>
+                <div class="divide-y divide-white/[0.06]">
+                  <div class="flex items-center justify-between px-3 py-2">
+                    <span class="text-[#E2E8F0]">DeepSeek V4.1 Flash</span>
+                    <span class="text-emerald-400">0x · Free Unlimited</span>
+                  </div>
+                  <div class="flex items-center justify-between px-3 py-2">
+                    <span class="text-[#E2E8F0]">GLM 5.3 Flash</span>
+                    <span class="text-emerald-400">0x · Free Unlimited</span>
+                  </div>
+                  <div class="flex items-center justify-between px-3 py-2">
+                    <span class="text-[#9AA4B2]">Claude Haiku 5.5</span>
+                    <span class="text-[#737E90]">~1x 每日额度</span>
+                  </div>
+                  <div class="flex items-center justify-between px-3 py-2">
+                    <span class="text-[#9AA4B2]">DeepSeek V4 Pro</span>
+                    <span class="text-[#737E90]">~1.5x 每日额度</span>
+                  </div>
+                  <div class="flex items-center justify-between px-3 py-2">
+                    <span class="text-[#9AA4B2]">GPT-6 Luna</span>
+                    <span class="text-[#737E90]">~2x 每日额度</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs leading-6 text-[#9AA4B2]">
+                已登录的 CLI 与桌面端用户可不计额度使用 <span class="text-[#F3F5F8]">Free Unlimited</span> 通道，列表由服务器启动时自动下发。
+              </p>
+
+              <div class="flex items-center gap-2 border-t border-white/[0.07] pt-3">
+                <span aria-hidden="true" class="text-[#F59E0B]">&gt;</span>
+                <span class="text-[#737E90]">Enter 切换模型 · Esc 返回会话</span>
+              </div>
+            </div>
+
+            <!-- 场景 3：/import 会话迁移 -->
+            <div data-hero-panel="import" role="tabpanel" class="hidden space-y-3.5">
+              <div class="flex items-center gap-2 text-[#F3F5F8]">
+                <span class="text-[#F59E0B]">&gt;</span>
+                <span>/import</span>
+              </div>
+              <div class="text-xs text-[#737E90]">检测到本地会话记录 · Claude Code / Codex</div>
+
+              <div class="space-y-2 rounded-lg border border-white/[0.08] bg-[#101318] p-3.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-[#F3F5F8]">auth-refactor-session.jsonl</span>
+                  <span class="text-[#93C5FD]">38 条消息</span>
+                </div>
+                <div class="border-t border-white/[0.06] pt-2.5 space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 text-emerald-400">
+                    <Icon name="ph:shield-check" class="h-3.5 w-3.5 shrink-0" />
+                    <span>已自动遮蔽 2 处疑似密钥（API_KEY / Bearer Token）</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[#9AA4B2]">
+                    <Icon name="ph:file-text" class="h-3.5 w-3.5 shrink-0 text-[#60A5FA]" />
+                    <span>发送前可预览上传内容，并自动生成交接摘要</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-l-2 border-[#3B82F6]/45 pl-3.5 text-xs leading-6 text-[#E2E8F0]">
+                交接摘要已就绪：上次进度停留在 <code class="rounded bg-white/[0.06] px-1 text-[#93C5FD]">src/middleware/session.ts</code> 的刷新逻辑，可直接继续。
+              </div>
+
+              <div class="flex items-center gap-2 border-t border-white/[0.07] pt-3">
+                <span aria-hidden="true" class="text-[#F59E0B]">&gt;</span>
+                <span class="text-[#F3F5F8]">继续完成 session 刷新边界测试</span>
+                <span aria-hidden="true" class="lp-terminal-cursor h-4 w-2 rounded-[1px] bg-[#F3F5F8]/80"></span>
+              </div>
+            </div>
           </div>
 
-          <p class="text-white/85">
-            已修复：过期判断按时钟单位换算，并补了一条边界测试。可以继续提问，或输入
-            <span class="text-[#9CC4FF]">/usage</span> 查看今日额度。
-          </p>
-
-          <div class="flex items-center gap-2 border-t border-white/[0.06] pt-3 text-white/60">
-            <span aria-hidden="true" class="text-[#F5A03C]">&gt;</span>
-            <span aria-hidden="true" class="h-4 w-2 rounded-[1px] bg-white/70"></span>
-          </div>
-
-          <!-- 终端广告卡片 -->
-          <div class="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-xs leading-5 text-white/60">
-            <span class="mr-2 inline-block rounded border border-white/15 px-1.5 py-px text-[11px] leading-4 tracking-[0.08em] text-white/60">赞助</span>
-            广告以一张体面的卡片出现在这里，为你的免费推理付费。
+          <!-- 底部状态栏 -->
+          <div class="flex items-center justify-between border-t border-white/[0.08] bg-[#101318] px-4 py-2 font-mono text-[11px] text-[#737E90]">
+            <span>GitHub 已登录 · MIT</span>
+            <span>/usage · /model · /import</span>
           </div>
         </div>
-      </div>
-    </figure>
+      </figure>
+    </div>
   </div>
 </section>
+
+<script>
+  const bindHeroTerminal = () => {
+    document.querySelectorAll<HTMLElement>("[data-hero-terminal]").forEach((root) => {
+      if (root.dataset.heroBound === "true") return;
+      root.dataset.heroBound = "true";
+
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-hero-tab]"));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-hero-panel]"));
+
+      const activate = (id: string) => {
+        tabs.forEach((t) => {
+          const active = t.dataset.heroTab === id;
+          t.setAttribute("aria-selected", String(active));
+          t.className = active
+            ? "rounded-md px-2.5 py-1 font-mono text-xs leading-none transition-colors duration-150 bg-[#2563EB]/20 text-[#93C5FD] ring-1 ring-inset ring-[#3B82F6]/35"
+            : "rounded-md px-2.5 py-1 font-mono text-xs leading-none transition-colors duration-150 text-[#737E90] hover:bg-white/[0.05] hover:text-[#F3F5F8]";
+        });
+        panels.forEach((p) => {
+          p.classList.toggle("hidden", p.dataset.heroPanel !== id);
+        });
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => {
+          if (tab.dataset.heroTab) activate(tab.dataset.heroTab);
+        });
+        tab.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          const next = e.key === "ArrowRight"
+            ? tabs[(idx + 1) % tabs.length]
+            : tabs[(idx - 1 + tabs.length) % tabs.length];
+          next.focus();
+          if (next.dataset.heroTab) activate(next.dataset.heroTab);
+        });
+      });
+    });
+  };
+  bindHeroTerminal();
+  document.addEventListener("astro:page-load", bindHeroTerminal);
+</script>

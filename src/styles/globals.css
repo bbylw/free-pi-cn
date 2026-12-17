@@ -25,37 +25,37 @@
 	color-scheme: light;
 
 	/* Surfaces (paired with foregrounds for contrast) */
-	--nb-background: oklch(0.99 0 0);
-	--nb-foreground: oklch(0.21 0 0);
+	--nb-background: oklch(0.988 0.004 255);
+	--nb-foreground: oklch(0.185 0.014 255);
 
 	--nb-card: oklch(1 0 0);
 	--nb-card-foreground: var(--nb-foreground);
 
-	--nb-muted: oklch(0.98 0 0);
+	--nb-muted: oklch(0.964 0.006 255);
 	/* 4.5:1 or better on every light surface, inline code included. */
-	--nb-muted-foreground: oklch(0.52 0 0);
+	--nb-muted-foreground: oklch(0.46 0.016 255);
 
-	--nb-accent: oklch(0.967 0 0);
+	--nb-accent: oklch(0.955 0.007 255);
 	--nb-accent-foreground: var(--nb-foreground);
 
-	/* Primary action / brand — Freepi blue */
-	--nb-primary: oklch(0.546 0.215 262.9);
+	/* Primary action / brand — Freepi Cobalt */
+	--nb-primary: oklch(0.51 0.20 259);
 	--nb-primary-foreground: oklch(0.985 0 0);
-	--nb-primary-hover: oklch(0.47 0.2 263);
+	--nb-primary-hover: oklch(0.45 0.20 259);
 
 	/* Brand — used for wayfinding: where you are (current page, section, tab)
 	   and what you can act on (focus, link hover). */
-	--nb-brand: oklch(0.546 0.215 262.9);
+	--nb-brand: oklch(0.51 0.20 259);
 	/* The current page's fill: a light wash of the brand. */
 	--nb-brand-wash: color-mix(in oklch, var(--nb-brand) 8%, transparent);
 
 	/* Borders / focus */
-	--nb-border: oklch(0.935 0 0);
-	--nb-border-strong: oklch(0.87 0 0);
-	--nb-selected: oklch(0.92 0 0);
+	--nb-border: oklch(0.922 0.008 255);
+	--nb-border-strong: oklch(0.855 0.010 255);
+	--nb-selected: oklch(0.91 0.01 255);
 	/* Inline code's tint. */
 	--nb-code-tint: color-mix(in oklch, var(--nb-foreground) 4.5%, transparent);
-	--nb-ring: oklch(0.546 0.215 262.9 / 0.4);
+	--nb-ring: oklch(0.51 0.20 259 / 0.4);
 
 	/* Status colors — paired (saturated for text/border + muted for bg) */
 	--nb-info: oklch(0.424 0.199 265.638);
@@ -162,30 +162,30 @@
 [data-mode="dark"] {
 	color-scheme: dark;
 
-	--nb-background: oklch(0.085 0 0);
-	--nb-foreground: oklch(0.97 0 0);
+	--nb-background: oklch(0.145 0.008 255);
+	--nb-foreground: oklch(0.968 0.004 255);
 
-	--nb-card: #0F0F0F;
+	--nb-card: oklch(0.182 0.010 255);
 	--nb-card-foreground: var(--nb-foreground);
 
-	--nb-muted: #060606;
-	--nb-muted-foreground: oklch(0.708 0 0);
+	--nb-muted: oklch(0.125 0.007 255);
+	--nb-muted-foreground: oklch(0.71 0.014 255);
 
-	--nb-accent: oklch(0.269 0 0);
+	--nb-accent: oklch(0.225 0.012 255);
 	--nb-accent-foreground: var(--nb-foreground);
 
-	--nb-primary: oklch(0.72 0.16 254.6);
-	--nb-primary-foreground: oklch(0.12 0.01 260);
-	--nb-primary-hover: oklch(0.82 0.12 254);
+	--nb-primary: oklch(0.62 0.195 258);
+	--nb-primary-foreground: oklch(0.985 0 0);
+	--nb-primary-hover: oklch(0.68 0.18 258);
 
-	--nb-brand: oklch(0.75 0.15 254.6);
+	--nb-brand: oklch(0.68 0.175 258);
 	--nb-brand-wash: color-mix(in oklch, var(--nb-brand) 12%, transparent);
 
-	--nb-border: oklch(0.269 0 0);
-	--nb-border-strong: oklch(0.371 0 0);
-	--nb-selected: oklch(0.371 0 0);
-	--nb-code-tint: color-mix(in oklch, var(--nb-foreground) 6%, transparent);
-	--nb-ring: oklch(0.75 0.15 254.6 / 0.5);
+	--nb-border: oklch(0.255 0.012 255);
+	--nb-border-strong: oklch(0.35 0.015 255);
+	--nb-selected: oklch(0.35 0.015 255);
+	--nb-code-tint: color-mix(in oklch, var(--nb-foreground) 6.5%, transparent);
+	--nb-ring: oklch(0.68 0.175 258 / 0.5);
 
 	--nb-scrollbar-thumb: oklch(0.62 0 0);
 	--nb-scrollbar-track: oklch(0.15 0 0);
@@ -667,6 +667,7 @@ pre.astro-code .highlighted-word {
 	}
 	:is(.nb-sidebar-link, :is([data-nb-sidebar], [data-nb-api-nav], [data-nb-nav-results]) li > a) {
 		text-decoration: none;
+		transition: background-color 140ms ease-out, color 140ms ease-out;
 	}
 	/* Operation rows: the method chip sits closer to the edge. */
 	:is([data-nb-api-nav], [data-nb-nav-results]) li > a:has(> i[data-m]) {
@@ -812,48 +813,38 @@ body:not(:has([data-mobile-sidebar])) [data-menu-btn] {
 }
 
 /* ============================================================
- * Landing page (marketing) — always dark, Freepi brand palette
- *   深色底 #0B0B10 / 蓝 #2563EB / 橙 #F5A03C / 紫 #7C6FD6
+ * Landing page (marketing) — always dark, Precision Terminal Instrument
+ *   Canvas #090B0E / Surface #101318 / Cobalt #2563EB / Amber #F59E0B
  * ============================================================ */
 
 /* The landing is dark in every theme: tell the browser so root scrollbars,
    form controls and the canvas match, even before/without JS. */
 html:has(.landing-dark) {
 	color-scheme: dark !important;
-	--nb-scrollbar-thumb: oklch(0.62 0 0);
-	--nb-scrollbar-track: #0b0b10;
+	--nb-scrollbar-thumb: oklch(0.55 0.012 255);
+	--nb-scrollbar-track: #090b0e;
 }
 
-.lp-grid-bg {
-	background-image:
-		linear-gradient(to right, oklch(1 0 0 / 0.055) 1px, transparent 1px),
-		linear-gradient(to bottom, oklch(1 0 0 / 0.055) 1px, transparent 1px);
-	background-size: 56px 56px;
-	mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 78%);
+.lp-panel {
+	border: 1px solid oklch(1 0 0 / 0.09);
+	background-color: #101318;
+	box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.04);
+	transition: border-color 180ms ease-out, background-color 180ms ease-out;
 }
 
-.lp-gradient-text {
-	background: linear-gradient(102deg, #9cc4ff 0%, #ffffff 42%, #ffd3a1 88%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+@keyframes lp-cursor-blink {
+	0%, 49% { opacity: 1; }
+	50%, 100% { opacity: 0; }
 }
 
-.lp-card-glow {
-	position: relative;
+.lp-terminal-cursor {
+	animation: lp-cursor-blink 1.1s steps(1, end) infinite;
 }
-.lp-card-glow::before {
-	content: "";
-	position: absolute;
-	inset: -1px;
-	border-radius: inherit;
-	padding: 1px;
-	background: linear-gradient(140deg, oklch(1 0 0 / 0.22), oklch(1 0 0 / 0.04) 40%, transparent 70%);
-	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-	-webkit-mask-composite: xor;
-	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-	mask-composite: exclude;
-	pointer-events: none;
+
+@media (prefers-reduced-motion: reduce) {
+	.lp-terminal-cursor {
+		animation: none;
+	}
 }
 
 .lp-code-scroll {
@@ -865,96 +856,55 @@ html:has(.landing-dark) {
 }
 
 /* Below-the-fold landing sections skip layout and paint until they approach
-   the viewport. Each section sets its own --lp-h estimate (measured heights
-   per breakpoint) so the scrollbar does not jump before a section renders. */
+   the viewport. Each section sets its own --lp-h estimate so the scrollbar
+   does not jump before a section renders. */
 .lp-defer {
 	content-visibility: auto;
 	contain-intrinsic-block-size: auto var(--lp-h, 700px);
 }
-/* Small phones: single-column layout */
 #features {
-	--lp-h: 2491px;
+	--lp-h: 1600px;
 }
 #quickstart {
-	--lp-h: 1191px;
+	--lp-h: 720px;
 }
 #models {
-	--lp-h: 1235px;
+	--lp-h: 740px;
 }
 #docs {
-	--lp-h: 2283px;
+	--lp-h: 820px;
 }
 #pricing {
-	--lp-h: 1975px;
+	--lp-h: 860px;
 }
 #faq {
-	--lp-h: 869px;
+	--lp-h: 640px;
 }
 #start {
-	--lp-h: 635px;
+	--lp-h: 520px;
 }
-/* Small tablets: two-column features/docs */
-@media (min-width: 640px) and (max-width: 1023px) {
-	#features {
-		--lp-h: 1843px;
-	}
-	#quickstart {
-		--lp-h: 1027px;
-	}
-	#models {
-		--lp-h: 917px;
-	}
-	#docs {
-		--lp-h: 1339px;
-	}
-	#pricing {
-		--lp-h: 1871px;
-	}
-	#faq {
-		--lp-h: 909px;
-	}
-	#start {
-		--lp-h: 745px;
-	}
-}
-/* Desktop: full bento layout */
 @media (min-width: 1024px) {
 	#features {
-		--lp-h: 1433px;
+		--lp-h: 1020px;
 	}
 	#quickstart {
-		--lp-h: 659px;
+		--lp-h: 560px;
 	}
 	#models {
-		--lp-h: 769px;
+		--lp-h: 620px;
 	}
 	#docs {
-		--lp-h: 946px;
+		--lp-h: 660px;
 	}
 	#pricing {
-		--lp-h: 971px;
+		--lp-h: 680px;
 	}
 	#faq {
-		--lp-h: 633px;
+		--lp-h: 560px;
 	}
 	#start {
-		--lp-h: 745px;
+		--lp-h: 480px;
 	}
-}
-
-/* Surfaces: dark mode keeps one white ring as a box-shadow (depth shadows
-   vanish on dark) with a transparent border so Forced Colors mode still
-   draws an edge. Hover lift is progressive (Tailwind `hover:` is gated on
-   hover-capable pointers). */
-.lp-surface {
-	border: 1px solid transparent;
-	background-color: oklch(1 0 0 / 0.025);
-	box-shadow:
-		0 0 0 1px oklch(1 0 0 / 0.08),
-		inset 0 1px 0 oklch(1 0 0 / 0.03);
-	transition-property: box-shadow, background-color, transform;
-	transition-duration: 200ms;
-	transition-timing-function: ease-out;
 }
 
 /* Typography: balanced headings (h1–h2 only; balancing is a binary search),
@@ -1004,20 +954,15 @@ html:has(.landing-dark) {
 
 /* Landing focus ring: high contrast on the dark surface in either theme. */
 .landing-dark :where(a, button, summary, [tabindex]):focus-visible {
-	outline: 2px solid #9cc4ff;
+	outline: 2px solid #60a5fa;
 	outline-offset: 2px;
 }
 
 /* Forced Colors Mode (Windows High Contrast): keep text visible and drop
    decorative layers that disappear or leave invisible clipped text. */
 @media (forced-colors: active) {
-	.lp-gradient-text {
-		background: none;
-		color: CanvasText;
-	}
-	.lp-grid-bg,
-	.lp-card-glow::before {
-		display: none;
+	.lp-panel {
+		border-color: CanvasText;
 	}
 	.landing-dark :where(a, button, summary, [tabindex]):focus-visible {
 		outline-color: Highlight;
