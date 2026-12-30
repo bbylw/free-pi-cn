@@ -37,6 +37,12 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // Warm, low-saturation syntax themes that sit on the paper palette.
+  markdown: {
+    shikiConfig: {
+      themes: { light: "kanagawa-lotus", dark: "vesper" },
+    },
+  },
   // Hover-prefetch link targets so navigations feel instant.
   prefetch: {
     prefetchAll: true,

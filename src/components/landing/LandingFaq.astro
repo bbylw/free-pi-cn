@@ -1,107 +1,68 @@
 ---
 import { withBase } from "@cloudflare/nimbus-docs/runtime";
-import CommandBox from "./CommandBox.astro";
-import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const faqs = [
-  {
-    q: "Freepi 真的是免费的吗？",
-    a: "是的。终端里的广告和免费层会话数据覆盖了模型推理的成本；已登录的 CLI 与桌面端用户还可限时无限免费使用 Particle-1。不需要信用卡，也不用填 API Key。其他模型使用每日免费额度，用完后可以等第二天刷新，或者按需购买积分包。",
-  },
-  {
-    q: "有哪些模型可以用？",
-    a: "模型列表由服务器实时下发，在会话里输入 /model 查看你当前可用的全部模型。默认是 Particle-1；限时期间，已登录的 CLI 与桌面端用户可以不计额度使用 Particle-1。DeepSeek V4.1 Flash 与 GLM 5.3 Flash 同样免费，但会计入每日额度，繁忙时切回 Particle-1 即可。目录里还有 DeepSeek V4 Pro、Claude Haiku 5.5、GPT-6、Kimi、Qwen 等示例模型，越大的模型消耗额度越快。",
-  },
-  {
-    q: "支持哪些平台？",
-    a: "CLI 支持 macOS、Linux 和 Windows（Windows 11 的 Intel/AMD 与 Arm 均可）。桌面版仅支持 Apple 芯片的 Mac（M1 及以上、macOS 13 及以上）。目前没有 iOS 或 Android 编程应用，但可以把 CLI 会话连接到 Telegram Remote。",
-  },
-  {
-    q: "我的会话数据会被用于训练吗？",
-    a: "会。免费层的会话（提示词、代码、文件和输出）可能会经过（尽力而为的）匿名化处理，用于改进和训练模型，也可能被授权或出售给第三方，同意页里会明确说明。购买积分的请求不用于训练和转售。系统会尽力过滤 API Key、令牌、邮箱、公网 IP 和卡号，但无法保证 100% 干净——请不要在 Freepi 里处理密钥或无权分享的代码。",
-  },
-  {
-    q: "达到每日额度后会发生什么？",
-    a: "Particle-1 在超出免费额度后仍可继续使用；其他模型可能在较慢的空闲通道上继续运行，终端会给出提示。购买或获得的积分让你在全速通道继续使用，次日免费额度会重新刷新，/usage 等斜杠命令始终可用。",
-  },
-  {
-    q: "它会读取项目以外的文件吗？",
-    a: "智能体可以读取你的账号有权访问的文件，但只会读取完成当前任务所需的内容。项目里的设置、技能与 MCP 服务器只有在首次询问并得到你信任后才会加载；指令文件（如 CLAUDE.md）不受此限制。",
-  },
+	{
+		q: "Freepi 真的是免费的吗？",
+		a: "是的。终端里的广告和免费层会话数据覆盖了模型推理的成本；已登录的 CLI 与桌面端用户还可限时无限免费使用 Particle-1。不需要信用卡，也不用填 API Key。其他模型使用每日免费额度，用完后可以等第二天刷新，或者按需购买积分包。",
+	},
+	{
+		q: "有哪些模型可以用？",
+		a: "模型列表由服务器实时下发，在会话里输入 /model 查看你当前可用的全部模型。默认是 Particle-1；限时期间，已登录的 CLI 与桌面端用户可以不计额度使用 Particle-1。DeepSeek V4.1 Flash 与 GLM 5.3 Flash 同样免费，但会计入每日额度，繁忙时切回 Particle-1 即可。目录里还有 DeepSeek V4 Pro、Claude Haiku 5.5、GPT-6、Kimi、Qwen 等示例模型，越大的模型消耗额度越快。",
+	},
+	{
+		q: "支持哪些平台？",
+		a: "CLI 支持 macOS、Linux 和 Windows（Windows 11 的 Intel/AMD 与 Arm 均可）。桌面版仅支持 Apple 芯片的 Mac（M1 及以上、macOS 13 及以上）。目前没有 iOS 或 Android 编程应用，但可以把 CLI 会话连接到 Telegram Remote。",
+	},
+	{
+		q: "我的会话数据会被用于训练吗？",
+		a: "会。免费层的会话（提示词、代码、文件和输出）可能会经过（尽力而为的）匿名化处理，用于改进和训练模型，也可能被授权或出售给第三方，同意页里会明确说明。购买积分的请求不用于训练和转售。系统会尽力过滤 API Key、令牌、邮箱、公网 IP 和卡号，但无法保证 100% 干净——请不要在 Freepi 里处理密钥或无权分享的代码。",
+	},
+	{
+		q: "达到每日额度后会发生什么？",
+		a: "Particle-1 在超出免费额度后仍可继续使用；其他模型可能在较慢的空闲通道上继续运行，终端会给出提示。购买或获得的积分让你在全速通道继续使用，次日免费额度会重新刷新，/usage 等斜杠命令始终可用。",
+	},
+	{
+		q: "它会读取项目以外的文件吗？",
+		a: "智能体可以读取你的账号有权访问的文件，但只会读取完成当前任务所需的内容。项目里的设置、技能与 MCP 服务器只有在首次询问并得到你信任后才会加载；指令文件（如 CLAUDE.md）不受此限制。",
+	},
 ];
 ---
 
-<section id="faq" class="lp-defer scroll-mt-20 border-b border-white/[0.08] py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-      <div>
-        <h2 class="text-3xl font-semibold tracking-[-0.02em] text-[#F3F5F8] sm:text-4xl">你可能还想知道</h2>
-        <p class="mt-4 text-base leading-7 text-[#9AA4B2]">
-          还有疑问？在 CLI 里直接问智能体，它内置了一份 Freepi 简介。
-        </p>
-        <div class="mt-6 flex flex-col items-start gap-1 text-sm">
-          <a href={u("/docs/models-and-limits")} class="inline-flex items-center py-1 text-[#93C5FD] no-underline transition-colors duration-150 hover:text-white">
-            模型与额度
-          </a>
-          <a href={u("/docs/ads-and-privacy")} class="inline-flex items-center py-1 text-[#93C5FD] no-underline transition-colors duration-150 hover:text-white">
-            广告与隐私
-          </a>
-          <a href={u("/docs/updating-and-troubleshooting")} class="inline-flex items-center py-1 text-[#93C5FD] no-underline transition-colors duration-150 hover:text-white">
-            更新与故障排查
-          </a>
-        </div>
-      </div>
+<section id="faq" class="fp-section" data-section="faq">
+	<div class="fp-shell">
+		<SectionHeader
+			index="06"
+			eyebrow="Questions / 问答"
+			title="你可能还想知道"
+			lead="还有疑问？在 CLI 里直接问智能体，它内置了一份 Freepi 简介。"
+		/>
 
-      <!-- 细线分隔的编辑式手风琴 -->
-      <div class="lp-faq divide-y divide-white/[0.08] border-y border-white/[0.08]">
-        {faqs.map((item) => (
-          <details class="group transition-colors duration-150 open:bg-white/[0.02]">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 px-2 text-base font-medium leading-6 text-[#F3F5F8] transition-colors hover:text-white marker:hidden [&::-webkit-details-marker]:hidden">
-              {item.q}
-              <Icon name="ph:plus" class="h-4 w-4 shrink-0 text-[#737E90] transition-transform duration-200 ease-out group-open:rotate-45 group-open:text-[#93C5FD]" />
-            </summary>
-            <p class="px-2 pb-5 text-sm leading-6 text-[#9AA4B2]">{item.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
+		<div class="fp-faq-layout">
+			<aside class="fp-faq-aside fp-reveal">
+				<div class="fp-faq-big" aria-hidden="true">Q&amp;A</div>
+				<p>关于模型、额度、隐私和日常使用的常见问题，都整理在这里。</p>
+				<div class="fp-faq-links">
+					<a href={u("/docs/models-and-limits")} class="fp-text-link">模型与额度</a>
+					<a href={u("/docs/ads-and-privacy")} class="fp-text-link">广告与隐私</a>
+					<a href={u("/docs/updating-and-troubleshooting")} class="fp-text-link">更新与故障排查</a>
+				</div>
+			</aside>
 
-<section id="start" class="lp-defer scroll-mt-20 py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0E1219] px-6 py-14 text-center sm:px-12 sm:py-20">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-64 bg-[radial-gradient(ellipse_65%_70%_at_50%_0%,rgba(37,99,235,0.22),transparent)]"></div>
-
-      <div class="relative mx-auto max-w-2xl">
-        <h2 class="text-balance text-3xl font-semibold leading-tight tracking-[-0.02em] text-[#F3F5F8] sm:text-[2.625rem] sm:leading-[1.15]">
-          下一个项目，让免费的智能体陪你写完
-        </h2>
-        <p class="mx-auto mt-4 max-w-xl text-base leading-7 text-[#9AA4B2]">
-          一分钟内即可开始：Node.js 22.15+，一条命令，GitHub 登录。
-        </p>
-        <div class="mx-auto mt-8 max-w-lg text-left">
-          <CommandBox command="npx -y free-pi-cli@latest" size="lg" />
-        </div>
-        <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={u("/docs/getting-started")}
-            class="inline-flex items-center gap-2 rounded-xl border border-transparent bg-[#F3F5F8] px-5 py-3 text-sm font-semibold text-[#090B0E] no-underline transition-[background-color,transform] duration-150 ease-out hover:bg-white active:translate-y-px motion-reduce:active:translate-y-0"
-          >
-            快速开始
-          </a>
-          <a
-            href="https://github.com/dennisonbertram/free-pi-cli"
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-2 rounded-xl border border-white/[0.14] bg-[#101318] py-3 pe-4 ps-3.5 text-sm font-medium text-[#F3F5F8] no-underline transition-colors duration-150 ease-out hover:border-white/30 hover:bg-[#151922] active:translate-y-px motion-reduce:active:translate-y-0"
-          >
-            <Icon name="ph:github-logo" class="h-4 w-4" />
-            GitHub 源码
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
+			<div class="fp-faq fp-reveal" style="--reveal-delay:80ms">
+				{faqs.map((item, index) => (
+					<details open={index === 0}>
+						<summary>
+							<span class="fp-faq-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+							<span>{item.q}</span>
+							<span class="fp-faq-plus" aria-hidden="true">+</span>
+						</summary>
+						<p class="fp-faq-answer">{item.a}</p>
+					</details>
+				))}
+			</div>
+		</div>
+	</div>
 </section>

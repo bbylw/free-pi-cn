@@ -1,0 +1,59 @@
+---
+import { withBase } from "@cloudflare/nimbus-docs/runtime";
+import CommandBox from "./CommandBox.astro";
+import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
+---
+
+<section id="start" class="fp-cta" data-section="start">
+	<div class="fp-shell fp-cta-inner">
+		<div class="fp-section-eyebrow">
+			<span class="fp-section-num" aria-hidden="true">07</span>
+			<span class="fp-kicker">Colophon / 开始</span>
+			<span class="fp-section-hairline" aria-hidden="true"></span>
+		</div>
+
+		<div class="fp-cta-grid">
+			<div class="fp-reveal">
+				<h2 class="fp-cta-title">
+					下一个项目，<br /><em>free</em> 写完。
+				</h2>
+				<p class="fp-cta-lead">
+					一分钟内即可开始：Node.js 22.15+，一条命令，GitHub 登录。不用银行卡，不用 API Key，也不用先选套餐。
+				</p>
+			</div>
+
+			<div class="fp-cta-panel fp-reveal" style="--reveal-delay:100ms">
+				<CommandBox command="npx -y free-pi-cli@latest" size="lg" variant="paper" />
+
+				<div class="fp-cta-actions">
+					<a href={u("/docs/getting-started")} class="fp-btn fp-btn--primary">快速开始</a>
+					<a
+						href="https://github.com/dennisonbertram/free-pi-cli"
+						target="_blank"
+						rel="noopener"
+						class="fp-btn fp-btn--cream"
+					>
+						<Icon name="ph:github-logo" class="h-4 w-4" />
+						GitHub 源码
+					</a>
+				</div>
+
+				<div class="fp-cta-meta">
+					<div>
+						<span>Runtime</span>
+						<span>Node.js ≥ 22.15</span>
+					</div>
+					<div>
+						<span>Platform</span>
+						<span>macOS · Linux · Windows</span>
+					</div>
+					<div>
+						<span>License</span>
+						<span>MIT · 开源</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

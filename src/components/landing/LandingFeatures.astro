@@ -1,122 +1,375 @@
 ---
 import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
 
-const secondaryFeatures = [
-  {
-    icon: "ph:swap",
-    title: "多模型随时切换",
-    body: "在会话里输入 /model 打开选择器，DeepSeek、Claude、GPT、GLM、Kimi、Qwen 等模型随用随换，列表由服务器实时下发。",
-    token: "/model",
-  },
-  {
-    icon: "ph:lightning",
-    title: "限时无限 Particle-1",
-    body: "已登录的 CLI 与桌面端用户，Particle-1 计费为 0，不计入每日额度；DeepSeek V4.1 Flash 与 GLM 5.3 Flash 同样免费，但会计入每日额度。",
-    token: "Free Unlimited",
-  },
-  {
-    icon: "ph:arrows-left-right",
-    title: "带着会话上下文迁移",
-    body: "用 /import 接着 Claude Code、Codex 或 OpenCode 的会话继续做。发送前会先展示将上传的内容，自动遮蔽密钥，并生成一份交接说明。",
-    token: "/import",
-  },
-  {
-    icon: "ph:toolbox",
-    title: "一整套开箱即用的工具",
-    body: "网页搜索、文档查询、图片生成与识别、本地 HTML 报告、发布网站、Agent Drive 云存储。符合条件的账号还可以生成短视频、调用子智能体。",
-    token: "web_search · docs_lookup · Agent Drive",
-  },
-  {
-    icon: "ph:puzzle-piece",
-    title: "可扩展：MCP 与技能",
-    body: "用 free-pi-cli mcp add 接入自己的 MCP 服务器；内置安全审计、浏览器、长任务、PDF/PPT、UX 等技能；.pi/prompts 里的 Markdown 就是自定义命令。",
-    token: "MCP · Skills",
-  },
-  {
-    icon: "ph:shield-check",
-    title: "体面且透明的广告",
-    body: "广告以带标注的卡片出现在终端里，从不强制点击。广告如何运作、会话数据如何收集与使用，都在同意页和文档里写清楚。",
-    token: "赞助卡片 · 可选点击",
-  },
+const features = [
+	{
+		id: "free",
+		num: "01",
+		title: "免费起步，不填银行卡",
+		blurb: "GitHub 登录即得每日免费额度；限时期间，Particle-1 不计额度。",
+	},
+	{
+		id: "agent",
+		num: "02",
+		title: "真正会动手的编程智能体",
+		blurb: "读取项目、检索代码、编辑文件、运行测试，一条指令修好问题。",
+	},
+	{
+		id: "models",
+		num: "03",
+		title: "多模型随时切换",
+		blurb: "DeepSeek、Claude、GPT、GLM、Kimi、Qwen，列表由服务器实时下发。",
+	},
+	{
+		id: "import",
+		num: "04",
+		title: "带着会话上下文迁移",
+		blurb: "用 /import 接着 Claude Code、Codex 或 OpenCode 的会话继续做。",
+	},
+	{
+		id: "tools",
+		num: "05",
+		title: "一整套工具，MCP 与技能",
+		blurb: "网页搜索、文档查询、云存储，接入 MCP 服务器与自定义命令。",
+	},
+	{
+		id: "ads",
+		num: "06",
+		title: "体面且透明的广告",
+		blurb: "广告以带标注的卡片出现，从不强制点击；数据去向写进文档。",
+	},
 ];
 ---
 
-<section id="features" class="lp-defer scroll-mt-20 border-b border-white/[0.08] py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="max-w-2xl">
-      <h2 class="text-3xl font-semibold tracking-[-0.02em] text-[#F3F5F8] sm:text-4xl">
-        免费的模型，配得上一个真正的编程智能体
-      </h2>
-      <p class="mt-4 text-base leading-7 text-[#9AA4B2]">
-        不是“免费试用”，而是一个用广告养活自己、每天都能打开的终端智能体。下面这些能力全部包含在一条 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-[#F3F5F8]">npx -y free-pi-cli@latest</code> 里。
-      </p>
-    </div>
+<section id="features" class="fp-section" data-section="features">
+	<div class="fp-shell">
+		<SectionHeader
+			index="01"
+			eyebrow="Capabilities / 能力图鉴"
+			title="免费的模型，配得上一个真正的编程智能体"
+			lead="不是“免费试用”，而是一个用广告养活自己、每天都能打开的终端智能体。全部能力收在一条 npx -y free-pi-cli@latest 里。"
+		/>
 
-    <!-- 1px 细线规格矩阵 -->
-    <div class="mt-12 overflow-hidden rounded-2xl border border-white/[0.1] bg-white/[0.08]">
-      <!-- 第一行：两个核心特性 + 内联视觉示意 -->
-      <div class="grid gap-px lg:grid-cols-2">
-        <article class="flex flex-col justify-between bg-[#0C0F14] p-6 transition-colors duration-150 hover:bg-[#10141C] sm:p-7">
-          <div>
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <Icon name="ph:gift" class="h-5 w-5 text-[#60A5FA]" />
-                <h3 class="text-[17px] font-semibold leading-6 tracking-[-0.01em] text-[#F3F5F8]">免费起步，不填银行卡</h3>
-              </div>
-              <span class="font-mono text-xs text-[#737E90]">/usage</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-[#9AA4B2]">
-              用 GitHub 登录就送每日免费额度；已登录用户还可限时无限免费使用 Particle-1。输入 <code class="rounded bg-white/[0.06] px-1 py-0.5 font-mono text-xs text-[#E2E8F0]">/usage</code> 随时查看剩余用量，额度用完可以等次日刷新，也可以按需购买积分包。
-            </p>
-          </div>
+		<div class="fp-folio fp-reveal">
+			<div class="fp-feature-index" role="tablist" aria-label="能力图鉴" aria-orientation="vertical">
+				{features.map((feature, i) => (
+					<button
+						type="button"
+						role="tab"
+						id={`feature-tab-${feature.id}`}
+						aria-controls={`feature-panel-${feature.id}`}
+						aria-selected={i === 0 ? "true" : "false"}
+						tabindex={i === 0 ? 0 : -1}
+						data-feature-tab={feature.id}
+						class="fp-feature-row"
+					>
+						<span class="fp-feature-num" aria-hidden="true">{feature.num}</span>
+						<span class="min-w-0">
+							<span class="fp-feature-title">{feature.title}</span>
+							<span class="fp-feature-blurb">{feature.blurb}</span>
+						</span>
+						<Icon name="ph:plus" class="fp-feature-mark" />
+					</button>
+				))}
+			</div>
 
-          <div class="mt-6 rounded-xl border border-white/[0.08] bg-[#101318] p-3.5">
-            <div class="flex items-center justify-between font-mono text-xs">
-              <span class="text-[#9AA4B2]">今日免费额度</span>
-              <span class="text-[#93C5FD]">次日自动刷新</span>
-            </div>
-            <div class="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
-              <div class="h-full w-3/4 rounded-full bg-[#2563EB]"></div>
-            </div>
-          </div>
-        </article>
+			<div class="fp-feature-stage">
+				<!-- 01 免费额度 -->
+				<div
+					id="feature-panel-free"
+					role="tabpanel"
+					aria-labelledby="feature-tab-free"
+					class="fp-specimen"
+					data-feature-panel="free"
+					data-specimen-num="01"
+				>
+					<div class="fp-specimen-head">
+						<span>Specimen <b>01</b> / Quota</span>
+						<span>/usage</span>
+					</div>
+					<div class="fp-specimen-body">
+						<div class="fp-specimen-kicker">Daily allowance · 每日免费额度</div>
+						<div class="fp-quota-top">
+							<strong>74%</strong>
+							<span>登录 GitHub 额度更大<br />次日自动刷新</span>
+						</div>
+						<div class="fp-quota-bar" role="img" aria-label="今日免费额度剩余约 74%">
+							<span></span>
+						</div>
+						<div class="fp-quota-scale">
+							<span>0</span>
+							<span>TODAY</span>
+							<span>FULL</span>
+						</div>
 
-        <article class="flex flex-col justify-between bg-[#0C0F14] p-6 transition-colors duration-150 hover:bg-[#10141C] sm:p-7">
-          <div>
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5">
-                <Icon name="ph:robot" class="h-5 w-5 text-[#60A5FA]" />
-                <h3 class="text-[17px] font-semibold leading-6 tracking-[-0.01em] text-[#F3F5F8]">真正会动手的编程智能体</h3>
-              </div>
-              <span class="font-mono text-xs text-[#737E90]">pi 内核</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-[#9AA4B2]">
-              读取和搜索项目、编辑文件、运行 shell 命令，一条自然语言指令就能定位问题并修好它。多步骤任务会用待办清单实时跟踪进度。
-            </p>
-          </div>
+						<div class="fp-specimen-rows">
+							<div class="fp-specimen-row">
+								<span>Particle-1 · 限时</span>
+								<span>0× · 不计每日额度</span>
+							</div>
+							<div class="fp-specimen-row">
+								<span>DeepSeek V4.1 Flash</span>
+								<span>免费 · 计入额度</span>
+							</div>
+							<div class="fp-specimen-row">
+								<span>GLM 5.3 Flash</span>
+								<span>免费 · 计入额度</span>
+							</div>
+							<div class="fp-specimen-row fp-specimen-row--good">
+								<span>额度用完后</span>
+								<span>可等次日或购买积分包</span>
+							</div>
+						</div>
+					</div>
+					<p class="fp-specimen-note">无需信用卡，不需要 API Key。登录 GitHub，进入项目目录就能开始。</p>
+				</div>
 
-          <div class="mt-6 grid grid-cols-4 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.07] font-mono text-xs">
-            <div class="bg-[#101318] px-2.5 py-2 text-center text-[#9AA4B2]">01 读取</div>
-            <div class="bg-[#101318] px-2.5 py-2 text-center text-[#9AA4B2]">02 检索</div>
-            <div class="bg-[#101318] px-2.5 py-2 text-center text-[#9AA4B2]">03 修改</div>
-            <div class="bg-[#101318] px-2.5 py-2 text-center text-emerald-400">04 验证</div>
-          </div>
-        </article>
-      </div>
+				<!-- 02 编程智能体 -->
+				<div
+					id="feature-panel-agent"
+					role="tabpanel"
+					aria-labelledby="feature-tab-agent"
+					class="fp-specimen"
+					data-feature-panel="agent"
+					data-specimen-num="02"
+					hidden
+				>
+					<div class="fp-specimen-head">
+						<span>Specimen <b>02</b> / Agent</span>
+						<span>pi kernel</span>
+					</div>
+					<div class="fp-specimen-body">
+						<div class="fp-agent-big">
+							<strong>04</strong>
+							<span>steps from question<br />to passing tests</span>
+						</div>
+						<div class="fp-specimen-copy" style="margin-top:0;margin-bottom:1rem;">
+							多步骤任务会列出待办清单，实时跟踪进度；每一步都能看到它读了什么、改了什么。
+						</div>
+						<div class="fp-agent-flow">
+							<div class="fp-agent-flow-row">
+								<span>01 READ</span>
+								<span>src/auth/login.test.ts</span>
+								<span>读取</span>
+							</div>
+							<div class="fp-agent-flow-row">
+								<span>02 SEARCH</span>
+								<span>grep "token" src/ — 3 处匹配</span>
+								<span>检索</span>
+							</div>
+							<div class="fp-agent-flow-row">
+								<span>03 EDIT</span>
+								<span>src/auth/token.ts · 修正时钟单位</span>
+								<span>修改</span>
+							</div>
+							<div class="fp-agent-flow-row">
+								<span>04 RUN</span>
+								<span>npm test</span>
+								<span>12 passed</span>
+							</div>
+						</div>
+					</div>
+					<p class="fp-specimen-note">读取与搜索项目、编辑文件、运行 shell 命令。一条自然语言指令，就能定位问题并修好它。</p>
+				</div>
 
-      <!-- 第二行：6 项能力矩阵 -->
-      <div class="grid gap-px border-t border-white/[0.08] sm:grid-cols-2 lg:grid-cols-3">
-        {secondaryFeatures.map((f) => (
-          <article class="flex flex-col bg-[#0C0F14] p-6 transition-colors duration-150 hover:bg-[#10141C]">
-            <div class="flex items-center gap-2.5">
-              <Icon name={f.icon} class="h-5 w-5 shrink-0 text-[#60A5FA]" />
-              <h3 class="text-base font-semibold leading-6 tracking-[-0.01em] text-[#F3F5F8]">{f.title}</h3>
-            </div>
-            <p class="mt-3 flex-1 text-sm leading-6 text-[#9AA4B2]">{f.body}</p>
-            <p class="mt-4 font-mono text-xs text-[#737E90]">{f.token}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </div>
+				<!-- 03 多模型 -->
+				<div
+					id="feature-panel-models"
+					role="tabpanel"
+					aria-labelledby="feature-tab-models"
+					class="fp-specimen"
+					data-feature-panel="models"
+					data-specimen-num="03"
+					hidden
+				>
+					<div class="fp-specimen-head">
+						<span>Specimen <b>03</b> / Models</span>
+						<span>/model</span>
+					</div>
+					<div class="fp-specimen-body">
+						<div class="fp-specimen-kicker">Live catalogue · 实时模型目录</div>
+						<div class="fp-specimen-title">随用随换，<br />由服务器实时下发。</div>
+						<div class="fp-specimen-list" style="margin-top:1.25rem;">
+							<div class="fp-specimen-list-row fp-specimen-list-row--active">
+								<span>Particle-1 <span class="fp-specimen-pill">默认</span></span>
+								<span>0× · 限时无限</span>
+							</div>
+							<div class="fp-specimen-list-row fp-specimen-list-row--good">
+								<span>DeepSeek V4.1 Flash</span>
+								<span>免费 · 每日额度</span>
+							</div>
+							<div class="fp-specimen-list-row fp-specimen-list-row--good">
+								<span>GLM 5.3 Flash</span>
+								<span>免费 · 每日额度</span>
+							</div>
+							<div class="fp-specimen-list-row">
+								<span>Claude Haiku 5.5</span>
+								<span>~1× 每日额度</span>
+							</div>
+							<div class="fp-specimen-list-row">
+								<span>DeepSeek V4 Pro</span>
+								<span>~1.5× 每日额度</span>
+							</div>
+							<div class="fp-specimen-list-row">
+								<span>GPT-6 Luna</span>
+								<span>~2× 每日额度</span>
+							</div>
+						</div>
+					</div>
+					<p class="fp-specimen-note">模型目录由服务器在启动时下发，随时可能更新，不用升级 CLI。输入 /model 查看实时列表。</p>
+				</div>
+
+				<!-- 04 会话迁移 -->
+				<div
+					id="feature-panel-import"
+					role="tabpanel"
+					aria-labelledby="feature-tab-import"
+					class="fp-specimen"
+					data-feature-panel="import"
+					data-specimen-num="04"
+					hidden
+				>
+					<div class="fp-specimen-head">
+						<span>Specimen <b>04</b> / Import</span>
+						<span>/import</span>
+					</div>
+					<div class="fp-specimen-body">
+						<div class="fp-specimen-kicker">Carry the thread · 带着上下文继续</div>
+						<div class="fp-import-file">
+							<div class="fp-import-head">
+								<span>auth-refactor-session.jsonl</span>
+								<span>38 条消息</span>
+							</div>
+							<div class="fp-import-body">
+								<div class="is-good">
+									<Icon name="ph:shield-check" />
+									<span>自动遮蔽 2 处疑似密钥（API_KEY / Bearer Token）</span>
+								</div>
+								<div>
+									<Icon name="ph:file-text" />
+									<span>发送前预览上传内容，并生成一份交接说明</span>
+								</div>
+							</div>
+						</div>
+						<div class="fp-import-quote">
+							交接摘要已就绪：上次进度停留在 src/middleware/session.ts 的刷新逻辑，可直接继续完成边界测试。
+						</div>
+					</div>
+					<p class="fp-specimen-note">支持从 Claude Code、Codex 或 OpenCode 接续会话；发送前先展示将上传的内容。</p>
+				</div>
+
+				<!-- 05 工具与 MCP -->
+				<div
+					id="feature-panel-tools"
+					role="tabpanel"
+					aria-labelledby="feature-tab-tools"
+					class="fp-specimen"
+					data-feature-panel="tools"
+					data-specimen-num="05"
+					hidden
+				>
+					<div class="fp-specimen-head">
+						<span>Specimen <b>05</b> / Toolkit</span>
+						<span>MCP · Skills</span>
+					</div>
+					<div class="fp-specimen-body">
+						<div class="fp-specimen-kicker">Out of the box · 开箱即用</div>
+						<div class="fp-specimen-title">一套工具，<br />加你自己的扩展。</div>
+						<div class="fp-tool-grid" style="margin-top:1.25rem;">
+							<span>web_search</span>
+							<span>docs_lookup</span>
+							<span>Agent Drive</span>
+							<span>HTML 报告</span>
+							<span>图片生成</span>
+							<span>PDF / PPT</span>
+							<span>浏览器</span>
+							<span>安全检查</span>
+						</div>
+						<div class="fp-tool-cmd"><b>$ free-pi-cli mcp add</b> my-server</div>
+					</div>
+					<p class="fp-specimen-note">接入自己的 MCP 服务器；.pi/prompts 里的 Markdown 就是自定义命令。</p>
+				</div>
+
+				<!-- 06 广告 -->
+				<div
+					id="feature-panel-ads"
+					role="tabpanel"
+					aria-labelledby="feature-tab-ads"
+					class="fp-specimen"
+					data-feature-panel="ads"
+					data-specimen-num="06"
+					hidden
+				>
+					<div class="fp-specimen-head">
+						<span>Specimen <b>06</b> / Ads</span>
+						<span>Transparent</span>
+					</div>
+					<div class="fp-specimen-body">
+						<div class="fp-specimen-kicker">A quiet bargain · 安静的交换</div>
+						<div class="fp-ad-sheet">
+							<div class="fp-ad-sheet-top">
+								<span>赞助</span>
+								<span>Sponsored card</span>
+							</div>
+							<div class="fp-ad-sheet-title">广告出现在终端里，<br />以一张体面的卡片。</div>
+							<p class="fp-ad-sheet-copy">
+								从不强制点击，不打断会话。广告如何运作、会话数据如何收集与使用，都在同意页和文档里写清楚。
+							</p>
+							<div class="fp-ad-ledger">
+								<span>广告收入</span>
+								<b>支持免费模型推理</b>
+							</div>
+						</div>
+					</div>
+					<p class="fp-specimen-note">免费层的会话数据可能用于改进模型；购买积分的请求不用于训练和转售。</p>
+				</div>
+			</div>
+		</div>
+	</div>
 </section>
+
+<script>
+	const bindFeatureFolio = () => {
+		document.querySelectorAll<HTMLElement>(".fp-folio").forEach((folio) => {
+			if (folio.dataset.folioBound === "true") return;
+			folio.dataset.folioBound = "true";
+
+			const tabs = Array.from(folio.querySelectorAll<HTMLButtonElement>("[data-feature-tab]"));
+			const panels = Array.from(folio.querySelectorAll<HTMLElement>("[data-feature-panel]"));
+			const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+			const activate = (id: string, focusTab = false) => {
+				tabs.forEach((t) => {
+					const active = t.dataset.featureTab === id;
+					t.setAttribute("aria-selected", String(active));
+					t.tabIndex = active ? 0 : -1;
+					if (active && focusTab) t.focus();
+				});
+				panels.forEach((p) => {
+					p.hidden = p.dataset.featurePanel !== id;
+				});
+			};
+
+			tabs.forEach((tab, idx) => {
+				const id = tab.dataset.featureTab;
+				if (!id) return;
+				tab.addEventListener("click", () => activate(id));
+				if (canHover) tab.addEventListener("mouseenter", () => activate(id));
+				tab.addEventListener("keydown", (e) => {
+					if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+					e.preventDefault();
+					let nextIndex = idx;
+					if (e.key === "ArrowDown") nextIndex = (idx + 1) % tabs.length;
+					else if (e.key === "ArrowUp") nextIndex = (idx - 1 + tabs.length) % tabs.length;
+					else if (e.key === "Home") nextIndex = 0;
+					else if (e.key === "End") nextIndex = tabs.length - 1;
+					const next = tabs[nextIndex];
+					if (next?.dataset.featureTab) activate(next.dataset.featureTab, true);
+				});
+			});
+		});
+	};
+	bindFeatureFolio();
+	document.addEventListener("astro:page-load", bindFeatureFolio);
+</script>

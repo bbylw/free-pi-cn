@@ -1,96 +1,90 @@
 ---
 import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import CommandBox from "./CommandBox.astro";
+import SectionHeader from "./SectionHeader.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const steps = [
-  {
-    num: "01",
-    title: "安装并运行",
-    body: "只要 Node.js 22.15 或更新版本。",
-    code1: "npx -y free-pi-cli@latest",
-    mid: "会自动下载并运行最新版，也可以全局安装后直接用",
-    code2: "free-pi-cli",
-    tail: "。",
-  },
-  {
-    num: "02",
-    title: "同意并登录",
-    body: "首次运行会展示同意说明，然后在浏览器里用 GitHub 登录（也支持 Google 或邮箱）。SSH 或容器环境会自动改用 GitHub 设备码登录。凭证保存在",
-    code1: "~/.free-pi/agent",
-    mid: "。",
-  },
-  {
-    num: "03",
-    title: "用自然语言交代任务",
-    body: "“找出登录测试失败的原因并修好它”——智能体会读取项目、提出修改并执行。下次用",
-    code1: "--continue",
-    mid: "接着上次会话，用",
-    code2: "/model",
-    tail: "随时换模型。",
-  },
+	{
+		num: "01",
+		title: "安装并运行",
+		body: "只要 Node.js 22.15 或更新版本。",
+		code1: "npx -y free-pi-cli@latest",
+		mid: "会自动下载并运行最新版，也可以全局安装后直接用",
+		code2: "free-pi-cli",
+		tail: "。",
+	},
+	{
+		num: "02",
+		title: "同意并登录",
+		body: "首次运行会展示同意说明，然后在浏览器里用 GitHub 登录（也支持 Google 或邮箱）。SSH 或容器环境会自动改用 GitHub 设备码登录。凭证保存在",
+		code1: "~/.free-pi/agent",
+		mid: "。",
+	},
+	{
+		num: "03",
+		title: "用自然语言交代任务",
+		body: "“找出登录测试失败的原因并修好它”——智能体会读取项目、提出修改并执行。下次用",
+		code1: "--continue",
+		mid: "接着上次会话，用",
+		code2: "/model",
+		tail: "随时换模型。",
+	},
 ];
 ---
 
-<section id="quickstart" class="lp-defer scroll-mt-20 border-b border-white/[0.08] py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-16">
-      <div>
-        <h2 class="text-3xl font-semibold tracking-[-0.02em] text-[#F3F5F8] sm:text-4xl">
-          三十秒上手，第一条命令就能干活
-        </h2>
-        <p class="mt-4 text-base leading-7 text-[#9AA4B2]">
-          不需要注册密码，不需要 API Key，也不需要选套餐。进入你的项目目录，运行命令，用 GitHub 登录后直接描述需求。
-        </p>
+<section id="quickstart" class="fp-section" data-section="quickstart">
+	<div class="fp-shell">
+		<SectionHeader
+			index="02"
+			eyebrow="Quickstart / 三十秒上手"
+			title="第一条命令，就能开始干活"
+			lead="不需要注册密码，不需要 API Key，也不需要选套餐。进入项目目录，运行命令，用 GitHub 登录后直接描述需求。"
+		/>
 
-        <div class="mt-8 space-y-3">
-          <CommandBox command="cd your-project" />
-          <CommandBox command="npx -y free-pi-cli@latest" />
-        </div>
+		<div class="fp-quick-grid">
+			<div class="fp-quick-left fp-reveal">
+				<div class="fp-quick-badge" aria-hidden="true">30s <span>Node.js ≥ 22.15</span></div>
+				<p>两条命令、一次登录。剩下的交给终端里的智能体——它会先读项目，再动手修改。</p>
 
-        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <a href={u("/docs/getting-started")} class="inline-flex items-center py-1 text-[#93C5FD] no-underline transition-colors duration-150 hover:text-white">
-            查看完整快速开始
-          </a>
-          <span aria-hidden="true" class="text-white/25">·</span>
-          <a href={u("/docs/moving-from-claude-code")} class="inline-flex items-center py-1 text-[#9AA4B2] no-underline transition-colors duration-150 hover:text-white">
-            从 Claude Code 迁移
-          </a>
-        </div>
-      </div>
+				<div class="fp-quick-commands">
+					<CommandBox command="cd your-project" />
+					<CommandBox command="npx -y free-pi-cli@latest" size="lg" />
+				</div>
 
-      <!-- 开放画布垂直步骤导轨 -->
-      <ol class="relative border-l border-white/[0.1] pl-7 sm:pl-9">
-        {steps.map((step, i) => (
-          <li class:list={["relative", i < steps.length - 1 ? "pb-9" : ""]}>
-            <span
-              aria-hidden="true"
-              class="absolute -left-[calc(1.75rem+5px)] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#090B0E] bg-[#3B82F6] sm:-left-[calc(2.25rem+5px)]"
-            ></span>
-            <div class="flex items-baseline gap-3">
-              <span class="font-mono text-xs font-semibold tabular-nums text-[#60A5FA]">{step.num}</span>
-              <h3 class="text-base font-semibold leading-6 text-[#F3F5F8]">{step.title}</h3>
-            </div>
-            <p class="mt-2 text-sm leading-6 text-[#9AA4B2]">
-              {step.body}
-              {step.code1 && (
-                <>
-                  {" "}
-                  <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-[#E2E8F0]">{step.code1}</code>
-                </>
-              )}
-              {step.mid && <> {step.mid}</>}
-              {step.code2 && (
-                <>
-                  {" "}
-                  <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-[#E2E8F0]">{step.code2}</code>
-                </>
-              )}
-              {step.tail}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </div>
+				<div class="fp-quick-links">
+					<a href={u("/docs/getting-started")} class="fp-text-link">查看完整快速开始</a>
+					<a href={u("/docs/moving-from-claude-code")} class="fp-text-link">从 Claude Code 迁移</a>
+				</div>
+			</div>
+
+			<ol class="fp-steps fp-reveal" style="--reveal-delay:100ms">
+				{steps.map((step) => (
+					<li class="fp-step">
+						<span class="fp-step-num" aria-hidden="true">{step.num}</span>
+						<div>
+							<h3 class="fp-step-title">{step.title}</h3>
+							<p class="fp-step-body">
+								{step.body}
+								{step.code1 && (
+									<>
+										{" "}
+										<code class="fp-inline-code">{step.code1}</code>
+									</>
+								)}
+								{step.mid && <> {step.mid}</>}
+								{step.code2 && (
+									<>
+										{" "}
+										<code class="fp-inline-code">{step.code2}</code>
+									</>
+								)}
+								{step.tail}
+							</p>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</div>
 </section>

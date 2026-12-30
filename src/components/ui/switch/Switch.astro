@@ -25,7 +25,7 @@ const track = variants({
   base: cn(
     "relative inline-flex shrink-0 ring transition-colors duration-150 ease-out motion-reduce:transition-none",
     "bg-neutral-200 ring-neutral-300 dark:bg-neutral-700 dark:ring-neutral-600",
-    "group-aria-checked:bg-blue-500 group-aria-checked:ring-blue-600 dark:group-aria-checked:bg-blue-600 dark:group-aria-checked:ring-blue-500",
+    "group-aria-checked:bg-[#b43a1e] group-aria-checked:ring-[#8f2c14] dark:group-aria-checked:bg-[#e47758] dark:group-aria-checked:ring-[#b43a1e]",
     shape,
   ),
   variants: {
@@ -40,7 +40,7 @@ const track = variants({
 
 const thumb = variants({
   base: cn(
-    "absolute inset-y-0 start-0 bg-white dark:bg-[oklch(24%_0_0)] dark:group-aria-checked:bg-blue-300",
+    "absolute inset-y-0 start-0 bg-white dark:bg-[oklch(24%_0_0)] dark:group-aria-checked:bg-[#fbf6ec]",
     "shadow-[0_0_1px_0.5px_oklch(0%_0_0/0.12),0_1px_2px_oklch(0%_0_0/0.08)] dark:shadow-[0_0_1px_0.5px_oklch(100%_0_0/0.1),0_1px_2px_oklch(0%_0_0/0.3)]",
     "transition-[inset-inline-start] duration-150 ease-out motion-reduce:transition-none",
     shape,
@@ -63,7 +63,7 @@ const thumb = variants({
   data-slot="switch"
   data-nb-switch
   class={cn(
-    "group inline-flex cursor-pointer items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[oklch(57.72%_0.2324_260)] disabled:cursor-not-allowed disabled:opacity-50",
+    "group inline-flex cursor-pointer items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b43a1e] disabled:cursor-not-allowed disabled:opacity-50",
     className,
   )}
   {...attrs}

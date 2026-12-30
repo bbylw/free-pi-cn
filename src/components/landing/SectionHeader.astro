@@ -1,0 +1,35 @@
+---
+interface Props {
+	index: string;
+	eyebrow: string;
+	title: string;
+	lead?: string;
+	linkHref?: string;
+	linkLabel?: string;
+	class?: string;
+}
+const {
+	index,
+	eyebrow,
+	title,
+	lead,
+	linkHref,
+	linkLabel,
+	class: className = "",
+} = Astro.props;
+---
+
+<header class:list={["fp-section-head fp-reveal", className]}>
+	<div class="fp-section-eyebrow">
+		<span class="fp-section-num" aria-hidden="true">{index}</span>
+		<span class="fp-kicker fp-kicker--accent">{eyebrow}</span>
+		<span class="fp-section-hairline" aria-hidden="true"></span>
+	</div>
+	<div class="fp-section-intro">
+		<h2 class="fp-section-title">{title}</h2>
+		<div class="fp-section-side">
+			{lead && <p class="fp-section-lead">{lead}</p>}
+			{linkHref && <a href={linkHref} class="fp-text-link">{linkLabel}</a>}
+		</div>
+	</div>
+</header>

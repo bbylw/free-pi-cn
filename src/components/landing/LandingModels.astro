@@ -1,106 +1,89 @@
 ---
 import { withBase } from "@cloudflare/nimbus-docs/runtime";
-import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
-const unlimited = [
-  { name: "Particle-1", note: "默认模型 · 限时不计额度" },
-];
-
 const counted = [
-  { name: "DeepSeek V4.1 Flash", free: true },
-  { name: "GLM 5.3 Flash", free: true },
-  { name: "DeepSeek V4 Pro" },
-  { name: "Claude Haiku 5.5" },
-  { name: "GPT-6 Luna" },
-  { name: "GPT-6.1 Terra" },
-  { name: "GPT-OSS 120B" },
-  { name: "Kimi K3.1 Pro" },
-  { name: "MiMo V2.6 Flash" },
-  { name: "Qwen3.5 35B" },
-  { name: "Solar Pro 4" },
-  { name: "Muse Spark Open" },
+	{ name: "DeepSeek V4.1 Flash", free: true },
+	{ name: "GLM 5.3 Flash", free: true },
+	{ name: "DeepSeek V4 Pro" },
+	{ name: "Claude Haiku 5.5" },
+	{ name: "GPT-6 Luna" },
+	{ name: "GPT-6.1 Terra" },
+	{ name: "GPT-OSS 120B" },
+	{ name: "Kimi K3.1 Pro" },
+	{ name: "MiMo V2.6 Flash" },
+	{ name: "Qwen3.5 35B" },
+	{ name: "Solar Pro 4" },
+	{ name: "Muse Spark Open" },
 ];
 ---
 
-<section id="models" class="lp-defer scroll-mt-20 border-b border-white/[0.08] py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div class="max-w-2xl">
-        <h2 class="text-3xl font-semibold tracking-[-0.02em] text-[#F3F5F8] sm:text-4xl">今天就能用的免费模型</h2>
-        <p class="mt-4 text-base leading-7 text-[#9AA4B2]">
-          模型目录由 Freepi 服务器在启动时下发，随时可能更新，不用升级 CLI。默认模型是 Particle-1：限时期间，已登录的 CLI 与桌面端用户可不计额度使用它。DeepSeek V4.1 Flash 与 GLM 5.3 Flash 同样免费，但计入每日额度。在会话里输入 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-[#E2E8F0]">/model</code> 查看实时列表与每个模型的额度消耗速度。
-        </p>
-      </div>
-      <a
-        href={u("/docs/models-and-limits")}
-        class="inline-flex shrink-0 items-center py-1 text-sm text-[#93C5FD] no-underline transition-colors duration-150 hover:text-white"
-      >
-        了解额度和限制
-      </a>
-    </div>
+<section id="models" class="fp-section" data-section="models">
+	<div class="fp-shell">
+		<SectionHeader
+			index="03"
+			eyebrow="Model Ledger / 模型账本"
+			title="今天就能用的免费模型"
+			lead="模型目录由 Freepi 服务器在启动时下发，随时可能更新，不用升级 CLI。输入 /model 查看实时列表与每个模型的额度消耗速度。"
+			linkHref={u("/docs/models-and-limits")}
+			linkLabel="了解额度和限制"
+		/>
 
-    <div class="mt-10 space-y-5">
-      <!-- Tier 1: Free Unlimited -->
-      <div class="overflow-hidden rounded-2xl border border-[#3B82F6]/35 bg-[#0E1420]">
-        <div class="flex flex-col justify-between gap-3 border-b border-[#3B82F6]/20 px-6 py-4 sm:flex-row sm:items-center">
-          <div class="flex items-center gap-2.5">
-            <Icon name="ph:infinity" class="h-5 w-5 text-[#60A5FA]" />
-            <h3 class="text-base font-semibold text-[#F3F5F8]">不计入每日额度</h3>
-            <span class="rounded-full border border-[#3B82F6]/35 bg-[#2563EB]/20 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#93C5FD]">
-              限时 · Free Unlimited
-            </span>
-          </div>
-          <p class="text-xs text-[#9AA4B2]">
-            仅限已登录的 CLI 与桌面端用户（访客、Web、Bots 和推理 API 除外）
-          </p>
-        </div>
+		<div class="fp-model-feature fp-reveal">
+			<div class="fp-model-hero">
+				<span class="fp-model-hero-kicker">Default · 限时无限免费</span>
+				<span class="fp-model-hero-name">Particle-1</span>
+				<div class="fp-model-zero" aria-label="0 倍额度消耗">
+					0× <small>Free unlimited</small>
+				</div>
+			</div>
 
-        <div class="grid gap-px bg-white/[0.08]">
-          {unlimited.map((model) => (
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0E1420] px-6 py-4">
-              <div>
-                <p class="font-mono text-sm font-medium text-[#F3F5F8]">{model.name}</p>
-                <p class="mt-0.5 text-xs text-[#737E90]">{model.note}</p>
-              </div>
-              <span class="shrink-0 font-mono text-xs font-medium text-emerald-400">0x</span>
-            </div>
-          ))}
-        </div>
-      </div>
+			<div class="fp-model-meta">
+				<div>
+					<span class="fp-kicker">Included with login</span>
+					<h3 class="fp-model-meta-title">已登录的 CLI 与桌面端用户，<br />限时不计每日额度。</h3>
+					<p class="fp-model-meta-copy">
+						Particle-1 是默认模型。限时期间，已登录的 CLI 与桌面端用户可不计额度使用它；访客、Web、Bots 和推理 API 不在此范围内。DeepSeek V4.1 Flash 与 GLM 5.3 Flash 同样免费，但计入每日额度。
+					</p>
+				</div>
 
-      <!-- Tier 2: 计入每日免费额度 -->
-      <div class="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0C0F14]">
-        <div class="flex flex-col justify-between gap-2 border-b border-white/[0.08] px-6 py-4 sm:flex-row sm:items-center">
-          <div class="flex items-center gap-2.5">
-            <Icon name="ph:stack" class="h-5 w-5 text-[#9AA4B2]" />
-            <h3 class="text-base font-semibold text-[#F3F5F8]">计入每日免费额度</h3>
-            <span class="rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-[#9AA4B2]">
-              每日刷新
-            </span>
-          </div>
-          <p class="text-xs text-[#737E90]">
-            实时目录以 <code class="font-mono text-[#9AA4B2]">/model</code> 为准 · 越大模型消耗越快，超出后积分包可保持全速
-          </p>
-        </div>
+				<div class="fp-model-meta-rows">
+					<div class="fp-model-meta-row">
+						<span>计费</span>
+						<span>0× · 不计额度</span>
+					</div>
+					<div class="fp-model-meta-row">
+						<span>适用</span>
+						<span>CLI · 桌面端</span>
+					</div>
+					<div class="fp-model-meta-row">
+						<span>切换</span>
+						<span>会话内 /model</span>
+					</div>
+				</div>
+			</div>
+		</div>
 
-        <ul class="grid grid-cols-2 gap-px bg-white/[0.07] sm:grid-cols-3 lg:grid-cols-5">
-          {counted.map((model) => (
-            <li class="flex items-center justify-between gap-2 bg-[#0C0F14] px-5 py-3.5 font-mono text-[13px] leading-5 text-[#CBD5E1]">
-              <span>{model.name}</span>
-              {"free" in model && model.free && (
-                <span class="shrink-0 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-medium leading-4 text-emerald-300">
-                  免费
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+		<div class="fp-ledger fp-reveal" style="--reveal-delay:80ms">
+			<div class="fp-ledger-head">
+				<h3>计入每日免费额度 <span>Daily quota · 12 models</span></h3>
+				<p>每日刷新 · 越大模型消耗越快 · 超出后积分包可保持全速</p>
+			</div>
+			<ul class="fp-ledger-grid">
+				{counted.map((model, index) => (
+					<li class="fp-ledger-cell">
+						<span class="fp-ledger-cell-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+						<span class="fp-ledger-cell-name">{model.name}</span>
+						{"free" in model && model.free && <span class="fp-ledger-free">免费</span>}
+					</li>
+				))}
+			</ul>
+		</div>
 
-    <p class="mt-6 text-[13px] leading-6 text-[#737E90]">
-      所有请求都经 Freepi 服务器转发，你不需要管理模型 API Key。选择器默认只显示 Freepi 模型，环境里自己的 Key 不会让会话绕过 Freepi。Particle-1 的无限免费为限时活动，实时目录与计费方式以 <code class="font-mono text-[#9AA4B2]">/model</code> 和 <a href="https://freepi.ai/pricing" target="_blank" rel="noopener" class="text-[#93C5FD] no-underline hover:text-white">freepi.ai/pricing</a> 为准。
-    </p>
-  </div>
+		<p class="fp-model-footnote fp-reveal">
+			所有请求都经 Freepi 服务器转发，你不需要管理模型 API Key。选择器默认只显示 Freepi 模型，环境里自己的 Key 不会让会话绕过 Freepi。Particle-1 的无限免费为限时活动，实时目录与计费方式以
+			<code class="fp-inline-code">/model</code> 和 <a href="https://freepi.ai/pricing" target="_blank" rel="noopener">freepi.ai/pricing</a> 为准。
+		</p>
+	</div>
 </section>

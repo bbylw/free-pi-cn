@@ -1,62 +1,56 @@
 ---
 import { withBase } from "@cloudflare/nimbus-docs/runtime";
 import Logo from "@/components/Logo.astro";
-import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const links = [
-  { label: "特性", href: "#features" },
-  { label: "上手", href: "#quickstart" },
-  { label: "模型", href: "#models" },
-  { label: "定价", href: "#pricing" },
-  { label: "文档", href: u("/docs") },
-  { label: "FAQ", href: "#faq" },
+	{ label: "特性", href: "#features", section: "features" },
+	{ label: "上手", href: "#quickstart", section: "quickstart" },
+	{ label: "模型", href: "#models", section: "models" },
+	{ label: "账本", href: "#pricing", section: "pricing" },
+	{ label: "文档", href: u("/docs"), section: "docs" },
+	{ label: "问答", href: "#faq", section: "faq" },
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#090B0E]/85 backdrop-blur-md">
-  <div class="mx-auto flex h-15 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-    <a href={u("/")} class="flex shrink-0 items-center gap-2.5 text-[#F3F5F8] no-underline transition-opacity hover:opacity-90">
-      <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#2563EB] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-white/15">
-        <Logo class="h-3.5 w-6 text-white" />
-      </span>
-      <span class="text-[15px] font-semibold tracking-tight">Freepi</span>
-    </a>
+<header class="fp-header">
+	<div class="fp-shell fp-header-inner">
+		<a href={u("/")} class="fp-brand" aria-label="Freepi 首页">
+			<span class="fp-brand-mark">
+				<Logo class="h-3.5 w-6" />
+			</span>
+			<span class="fp-brand-word">Freepi</span>
+			<span class="fp-brand-meta">Free coding agent<br />Terminal edition</span>
+		</a>
 
-    <nav aria-label="页面导航" class="hidden items-center gap-1 md:flex">
-      {links.map((link) => (
-        <a
-          href={link.href}
-          class="rounded-lg px-3 py-1.5 text-sm text-[#9AA4B2] no-underline transition-colors duration-150 ease-out hover:bg-white/[0.05] hover:text-[#F3F5F8]"
-        >
-          {link.label}
-        </a>
-      ))}
-    </nav>
+		<nav aria-label="页面导航" class="fp-nav">
+			{links.map((link) => (
+				<a href={link.href} class="fp-nav-link" data-nav-link={link.section}>
+					{link.label}
+				</a>
+			))}
+		</nav>
 
-    <div class="flex items-center gap-2">
-      <a
-        href={u("/docs")}
-        class="inline-flex items-center rounded-lg px-2.5 py-1.5 text-sm text-[#9AA4B2] no-underline transition-colors duration-150 hover:text-[#F3F5F8] md:hidden"
-      >
-        文档
-      </a>
-      <a
-        href="https://github.com/dennisonbertram/free-pi-cli"
-        target="_blank"
-        rel="noopener"
-        class="hidden items-center gap-2 rounded-lg border border-white/[0.12] bg-[#101318] py-1.5 pe-3 ps-2.5 text-sm text-[#9AA4B2] no-underline transition-colors duration-150 ease-out hover:border-white/25 hover:text-[#F3F5F8] sm:inline-flex"
-        aria-label="在 GitHub 查看源码"
-      >
-        <Icon name="ph:github-logo" class="h-4 w-4" />
-        <span>GitHub</span>
-      </a>
-      <a
-        href={u("/docs/getting-started")}
-        class="inline-flex items-center gap-1.5 rounded-lg border border-transparent bg-[#F3F5F8] px-3.5 py-1.5 text-sm font-medium text-[#090B0E] no-underline transition-colors duration-150 ease-out hover:bg-white active:translate-y-px motion-reduce:active:translate-y-0"
-      >
-        快速开始
-      </a>
-    </div>
-  </div>
+		<div class="fp-header-actions">
+			<a
+				href="https://github.com/dennisonbertram/free-pi-cli"
+				target="_blank"
+				rel="noopener"
+				class="fp-text-link hidden sm:inline-flex"
+				aria-label="在 GitHub 查看源码"
+			>
+				GitHub
+			</a>
+			<a href={u("/docs/getting-started")} class="fp-btn fp-btn--ink fp-btn--sm">
+				快速开始
+			</a>
+		</div>
+	</div>
+
+	<nav aria-label="移动端页面导航" class="fp-mobile-nav">
+		{links.map((link) => (
+			<a href={link.href} data-nav-link={link.section}>{link.label}</a>
+		))}
+		<a href="https://github.com/dennisonbertram/free-pi-cli" target="_blank" rel="noopener">GitHub</a>
+	</nav>
 </header>

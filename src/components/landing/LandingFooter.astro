@@ -5,86 +5,76 @@ import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const columns = [
-  {
-    title: "资源",
-    links: [
-      { label: "GitHub", href: "https://github.com/dennisonbertram/free-pi-cli", external: true },
-      { label: "npm 包", href: "https://www.npmjs.com/package/free-pi-cli", external: true },
-      { label: "freepi.ai 官网", href: "https://freepi.ai", external: true },
-      { label: "更新日志", href: "https://github.com/dennisonbertram/free-pi-cli/blob/main/CHANGELOG.md", external: true },
-    ],
-  },
-  {
-    title: "条款",
-    links: [
-      { label: "广告与隐私", href: u("/docs/ads-and-privacy") },
-      { label: "服务条款", href: "https://freepi.ai/terms", external: true },
-      { label: "隐私政策", href: "https://freepi.ai/privacy", external: true },
-      { label: "邀请好友", href: u("/docs/referrals") },
-    ],
-  },
+	{
+		title: "资源",
+		links: [
+			{ label: "GitHub", href: "https://github.com/dennisonbertram/free-pi-cli", external: true },
+			{ label: "npm 包", href: "https://www.npmjs.com/package/free-pi-cli", external: true },
+			{ label: "freepi.ai 官网", href: "https://freepi.ai", external: true },
+			{ label: "更新日志", href: "https://github.com/dennisonbertram/free-pi-cli/blob/main/CHANGELOG.md", external: true },
+		],
+	},
+	{
+		title: "条款",
+		links: [
+			{ label: "广告与隐私", href: u("/docs/ads-and-privacy") },
+			{ label: "服务条款", href: "https://freepi.ai/terms", external: true },
+			{ label: "隐私政策", href: "https://freepi.ai/privacy", external: true },
+			{ label: "邀请好友", href: u("/docs/referrals") },
+		],
+	},
 ];
 ---
 
-<footer class="border-t border-white/[0.08] bg-[#07090C]">
-  <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-    <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr]">
-      <div class="max-w-xs">
-        <a href={u("/")} class="flex items-center gap-2.5 text-[#F3F5F8] no-underline">
-          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#2563EB] shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] ring-1 ring-white/15">
-            <Logo class="h-3.5 w-6 text-white" />
-          </span>
-          <span class="text-[15px] font-semibold tracking-tight">Freepi</span>
-        </a>
-        <p class="mt-4 text-sm leading-6 text-[#9AA4B2]">
-          终端里的免费 AI 编程智能体。终端广告和免费层会话数据为模型推理付费，无需 API Key 或信用卡。
-        </p>
-        <div class="mt-5 flex items-center gap-2">
-          <a
-            href="https://github.com/dennisonbertram/free-pi-cli"
-            target="_blank"
-            rel="noopener"
-            aria-label="GitHub"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#0D1016] text-[#9AA4B2] transition-colors duration-150 ease-out hover:border-white/25 hover:text-[#F3F5F8]"
-          >
-            <Icon name="ph:github-logo" class="h-4 w-4" />
-          </a>
-          <a
-            href="https://freepi.ai"
-            target="_blank"
-            rel="noopener"
-            aria-label="freepi.ai 官网"
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.12] bg-[#0D1016] text-[#9AA4B2] transition-colors duration-150 ease-out hover:border-white/25 hover:text-[#F3F5F8]"
-          >
-            <Icon name="ph:globe" class="h-4 w-4" />
-          </a>
-        </div>
-      </div>
+<footer class="fp-footer">
+	<div class="fp-shell">
+		<div class="fp-footer-top">
+			<div class="fp-footer-brand">
+				<a href={u("/")} class="fp-brand" aria-label="Freepi 首页">
+					<span class="fp-brand-mark" aria-hidden="true"><Logo /></span>
+					<span class="fp-brand-word">Freepi</span>
+				</a>
+				<p class="fp-footer-desc">
+					终端里的免费 AI 编程智能体。终端广告和免费层会话数据为模型推理付费，无需 API Key 或信用卡。
+				</p>
+				<div class="fp-footer-socials">
+					<a href="https://github.com/dennisonbertram/free-pi-cli" target="_blank" rel="noopener" aria-label="GitHub">
+						<Icon name="ph:github-logo" />
+					</a>
+					<a href="https://www.npmjs.com/package/free-pi-cli" target="_blank" rel="noopener" aria-label="npm">
+						<Icon name="ph:package" />
+					</a>
+					<a href="https://freepi.ai" target="_blank" rel="noopener" aria-label="freepi.ai 官网">
+						<Icon name="ph:globe" />
+					</a>
+				</div>
+			</div>
 
-      {columns.map((col) => (
-        <div>
-          <h3 class="text-xs font-semibold tracking-[0.12em] text-[#737E90]">{col.title}</h3>
-          <ul class="mt-4 space-y-2">
-            {col.links.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  target={"external" in link && link.external ? "_blank" : undefined}
-                  rel={"external" in link && link.external ? "noopener" : undefined}
-                  class="inline-block py-1 text-sm text-[#9AA4B2] no-underline transition-colors duration-150 ease-out hover:text-[#F3F5F8]"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+			{columns.map((col) => (
+				<div class="fp-footer-col">
+					<h3 class="fp-footer-col-title">{col.title}</h3>
+					<ul>
+						{col.links.map((link) => (
+							<li>
+								<a
+									href={link.href}
+									target={"external" in link && link.external ? "_blank" : undefined}
+									rel={"external" in link && link.external ? "noopener" : undefined}
+								>
+									{link.label}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</div>
 
-    <div class="mt-12 flex flex-col gap-3 border-t border-white/[0.08] pt-6 text-xs leading-5 text-[#737E90] sm:flex-row sm:items-center sm:justify-between">
-      <p>Freepi CLI 以 MIT 许可开源。内容依据 free-pi-cli README 与 freepi.ai/docs 整理，具体条款与数据以官方页面为准。</p>
-      <p class="shrink-0 font-mono text-[#9AA4B2]">npx -y free-pi-cli@latest</p>
-    </div>
-  </div>
+		<div class="fp-footer-bottom">
+			<p>Freepi CLI 以 MIT 许可开源。内容依据 free-pi-cli README 与 freepi.ai/docs 整理，具体条款与数据以官方页面为准。</p>
+			<p>© 2026 Freepi · Independent open-source documentation</p>
+		</div>
+
+		<div class="fp-footer-word" aria-hidden="true">FREEPI</div>
+	</div>
 </footer>

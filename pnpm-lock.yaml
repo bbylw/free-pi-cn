@@ -197,6 +197,12 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: ^6.0.1
         version: 6.0.1
+      '@fontsource-variable/noto-serif-sc':
+        specifier: 6.0.1
+        version: 6.0.1
+      '@fontsource/instrument-serif':
+        specifier: 6.0.0
+        version: 6.0.0
       '@iconify-json/ph':
         specifier: ^1.2.2
         version: 1.2.2
@@ -775,6 +781,12 @@ packages:
 
   '@fontsource-variable/jetbrains-mono@6.0.1':
     resolution: {integrity: sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg==}
+
+  '@fontsource-variable/noto-serif-sc@6.0.1':
+    resolution: {integrity: sha512-HkI14HPqsiU2QRLXsJH1jrRnKvaZT6XzWHJquGw6Rz0lIQ7b8L2P1txCBXal+1CWOb2jO3nQroYxSbXiH2OZQA==}
+
+  '@fontsource/instrument-serif@6.0.0':
+    resolution: {integrity: sha512-pUP1DxGYTtO3t8fmo7wSJwQa5wXtvyG+As1nTWqtwGuIdvfowd2TKgqTMiL7Vo3lKHsPr8bHi2vGLiCGhDBhXw==}
 
   '@fontsource/stix-two-math@5.3.1':
     resolution: {integrity: sha512-PFbVOp3bLbdHizxc82Wv5nI/BiDvF4mNXxxyVDEP1t+3PFKAVhrs+6QvuBmVu9OA8kTkPI13GyrXDjBiwu5mkg==}
@@ -3477,6 +3489,10 @@ snapshots:
   '@fontsource-variable/inter@6.0.1': {}
 
   '@fontsource-variable/jetbrains-mono@6.0.1': {}
+
+  '@fontsource-variable/noto-serif-sc@6.0.1': {}
+
+  '@fontsource/instrument-serif@6.0.0': {}
 
   '@fontsource/stix-two-math@5.3.1': {}
 

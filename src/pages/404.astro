@@ -10,41 +10,166 @@ const docsHref = withBase("/docs/", import.meta.env.BASE_URL);
 ---
 
 <BaseLayout title="页面不存在" description="你访问的页面不存在或已被移动。" noindex>
-  <div class="flex flex-col min-h-screen">
-    <Header />
-    <main id="main-content" tabindex="-1" class="flex-1 mx-auto flex w-full max-w-xl flex-col justify-center px-6 py-20">
-      <div class="rounded-2xl border border-border bg-card p-6 sm:p-8">
-        <p class="font-mono text-xs font-medium tracking-[0.12em] text-brand">404 · NOT FOUND</p>
-        <h1
-          class="mt-3 text-foreground leading-tight"
-          style="font-size: var(--nb-h1-size); font-weight: var(--nb-h1-weight); letter-spacing: var(--nb-h1-tracking);"
-        >
-          页面不存在
-        </h1>
-        <p class="mt-2.5 text-base text-muted-foreground leading-relaxed">
-          你访问的页面不存在，或者已经被移动到了新的文档路径。
-        </p>
+	<div class="flex min-h-screen flex-col">
+		<Header />
+		<main id="main-content" tabindex="-1" class="fp-404 flex-1">
+			<div class="fp-404-grid">
+				<div class="fp-404-copy">
+					<p class="fp-404-kicker">Error 404 <span>/</span> Page not found</p>
+					<h1 class="fp-404-title">这一页，<br />被终端吞掉了。</h1>
+					<p class="fp-404-lead">
+						你访问的页面不存在，或者已经被移动到了新的手册路径。可以回到首页，或者从文档目录重新开始。
+					</p>
+					<div class="fp-404-actions">
+						<a href={homeHref} class="fp-btn fp-btn--primary">返回首页</a>
+						<a href={docsHref} class="fp-btn fp-btn--outline">浏览文档</a>
+					</div>
+				</div>
 
-        <div class="mt-6 rounded-lg border border-border bg-muted/60 px-4 py-3 font-mono text-xs leading-6 text-muted-foreground">
-          <div><span class="text-brand">$</span> free-pi-cli open <span class="text-foreground">requested-page</span></div>
-          <div class="text-danger">error: route not found in docs index</div>
-        </div>
-
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href={homeHref}
-            class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground no-underline transition-colors hover:bg-primary-hover"
-          >
-            返回首页
-          </a>
-          <a
-            href={docsHref}
-            class="inline-flex items-center justify-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground no-underline transition-colors hover:border-border-strong hover:bg-accent"
-          >
-            浏览文档
-          </a>
-        </div>
-      </div>
-    </main>
-  </div>
+				<div class="fp-404-panel">
+					<span class="fp-404-mark" aria-hidden="true">404</span>
+					<div class="fp-404-terminal" aria-hidden="true">
+						<div><span class="fp-404-prompt">$</span> free-pi-cli open <span class="fp-404-arg">requested-page</span></div>
+						<div class="fp-404-error">error: route not found in docs index</div>
+						<div><span class="fp-404-prompt">$</span> free-pi-cli <span class="fp-404-arg">--help</span></div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
 </BaseLayout>
+
+<style is:global>
+	.fp-404 {
+		display: flex;
+		align-items: center;
+		background:
+			linear-gradient(to right, transparent 0, transparent calc(100% - 1px), color-mix(in oklch, var(--nb-border) 50%, transparent) 100%),
+			var(--nb-background);
+	}
+	.fp-404-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		align-items: center;
+		gap: clamp(2rem, 6vw, 6rem);
+		width: 100%;
+		max-width: 70rem;
+		margin-inline: auto;
+		padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3rem);
+	}
+	.fp-404-kicker {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: 1.5rem;
+		font-family: var(--nb-font-mono);
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--nb-muted-foreground);
+	}
+	.fp-404-kicker span {
+		color: var(--nb-brand);
+	}
+	.fp-404-title {
+		font-family: var(--fp-serif);
+		font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+		font-weight: 600;
+		line-height: 1.12;
+		letter-spacing: -0.045em;
+		color: var(--nb-foreground);
+	}
+	.fp-404-lead {
+		max-width: 31rem;
+		margin-top: 1.6rem;
+		font-size: 0.9875rem;
+		line-height: 1.95;
+		color: var(--nb-muted-foreground);
+	}
+	.fp-404-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 2.1rem;
+	}
+	.fp-404-panel {
+		position: relative;
+		padding: 2.5rem 2rem 2rem;
+		border: 1px solid var(--nb-foreground);
+		border-radius: 2px;
+		background: var(--nb-card);
+		box-shadow: 8px 8px 0 color-mix(in oklch, var(--nb-foreground) 9%, transparent);
+		overflow: hidden;
+	}
+	.fp-404-mark {
+		display: block;
+		font-family: var(--fp-latin-serif);
+		font-style: italic;
+		font-size: clamp(6.5rem, 14vw, 11rem);
+		line-height: 0.78;
+		letter-spacing: -0.05em;
+		color: var(--nb-brand);
+		text-align: center;
+	}
+	.fp-404-terminal {
+		margin-top: 2rem;
+		padding: 1rem 1.15rem;
+		border: 1px solid var(--nb-border-strong);
+		border-radius: 2px;
+		background: var(--nb-background);
+		font-family: var(--nb-font-mono);
+		font-size: 0.75rem;
+		line-height: 1.9;
+		color: var(--nb-muted-foreground);
+	}
+	.fp-404-prompt {
+		color: var(--nb-brand);
+		font-weight: 700;
+	}
+	.fp-404-arg {
+		color: var(--nb-foreground);
+	}
+	.fp-404-error {
+		color: var(--nb-danger);
+	}
+	.fp-404-actions .fp-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.75rem;
+		padding: 0.7rem 1.25rem;
+		border: 1px solid var(--nb-foreground);
+		border-radius: 2px;
+		font-size: 0.85rem;
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+		transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, color 150ms ease;
+	}
+	.fp-404-actions .fp-btn--primary {
+		background: var(--nb-brand);
+		color: #fff8ef;
+		box-shadow: 3px 3px 0 var(--nb-foreground);
+	}
+	.fp-404-actions .fp-btn--primary:hover {
+		transform: translate(-1px, -1px);
+		box-shadow: 4px 4px 0 var(--nb-foreground);
+	}
+	.fp-404-actions .fp-btn--outline {
+		background: transparent;
+		color: var(--nb-foreground);
+	}
+	.fp-404-actions .fp-btn--outline:hover {
+		background: var(--nb-foreground);
+		color: var(--nb-background);
+	}
+	@media (max-width: 860px) {
+		.fp-404-grid {
+			grid-template-columns: 1fr;
+		}
+		.fp-404-panel {
+			max-width: 28rem;
+		}
+	}
+</style>

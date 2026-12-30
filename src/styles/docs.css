@@ -1,0 +1,392 @@
+/* ============================================================
+ * Freepi editorial system — docs chrome + shared print language
+ * Warm paper, ink black, a single cinnabar accent.
+ * ============================================================ */
+
+:root {
+	--fp-serif:
+		"Noto Serif SC Variable", "Noto Serif SC", "Songti SC", "STSong",
+		"Source Han Serif SC", "SimSun", Georgia, serif;
+	--fp-latin-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+html {
+	font-family: var(--nb-font-sans);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+body {
+	position: relative;
+}
+
+::selection {
+	background: color-mix(in oklch, var(--nb-brand) 20%, transparent);
+	color: var(--nb-foreground);
+}
+
+/* ---- Docs header ---- */
+
+.docs-header {
+	border-bottom: 1px solid var(--nb-border-strong);
+	background: color-mix(in srgb, var(--nb-background) 94%, transparent);
+	backdrop-filter: blur(10px);
+}
+
+.docs-brand-mark {
+	display: inline-flex;
+	height: 2rem;
+	width: 2rem;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--nb-foreground);
+	border-radius: 2px;
+	background: var(--nb-primary);
+	color: var(--nb-primary-foreground);
+	box-shadow: 2px 2px 0 var(--nb-foreground);
+}
+
+.docs-brand-word {
+	font-family: var(--fp-serif);
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1;
+}
+
+.docs-brand-tag {
+	border-left: 1px solid var(--nb-border-strong);
+	padding-left: 0.6rem;
+	font-family: var(--nb-font-mono);
+	font-size: 0.625rem;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--nb-muted-foreground);
+}
+
+.docs-header-link {
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--nb-muted-foreground);
+	text-decoration: none;
+	transition: color 140ms ease;
+}
+
+.docs-header-link:hover {
+	color: var(--nb-foreground);
+}
+
+@media (max-width: 639px) {
+	.docs-brand-tag {
+		display: none;
+	}
+}
+
+/* The page header already draws its own editorial rule. */
+.docs-main div[role="none"].h-px {
+	display: none;
+}
+
+/* Search trigger: keep Nimbus behaviour, soften the chrome. */
+.docs-header [data-nb-search-trigger],
+.docs-header button[aria-label*="搜索"],
+.docs-header button:has(kbd) {
+	border-radius: 2px;
+	border-color: var(--nb-border);
+	background: var(--nb-card);
+}
+
+/* ---- Docs shell ---- */
+
+.docs-rail {
+	border-inline-end: 1px solid var(--nb-border);
+	background:
+		linear-gradient(to bottom, color-mix(in oklch, var(--nb-muted) 70%, transparent), transparent 80%),
+		var(--nb-background);
+}
+
+.docs-rail-label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--nb-border);
+	font-family: var(--nb-font-mono);
+	font-size: 0.625rem;
+	line-height: 1.4;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--nb-muted-foreground);
+}
+
+.docs-rail-label span:first-child {
+	color: var(--nb-brand);
+	font-weight: 600;
+}
+
+/* Sidebar tree: tighter, sharper rows. */
+[data-nb-sidebar] a,
+[data-nb-sidebar] summary {
+	border-radius: 2px;
+}
+
+[data-nb-sidebar] li > a[aria-current="page"] {
+	box-shadow: inset 2px 0 0 var(--nb-brand);
+	background: var(--nb-brand-wash);
+	color: var(--nb-brand);
+	font-weight: 600;
+}
+
+.docs-main {
+	padding-top: 1.75rem;
+	padding-bottom: 4rem;
+}
+
+.docs-crumb {
+	font-family: var(--nb-font-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.04em;
+}
+
+/* ---- Page header: editorial masthead ---- */
+
+[data-slot="page-header"] {
+	position: relative;
+	margin-top: 1.25rem;
+	padding-bottom: 1.5rem;
+	border-bottom: 1px solid var(--nb-border-strong);
+}
+
+[data-slot="page-header"] h1 {
+	font-family: var(--fp-serif);
+	font-weight: 600;
+}
+
+[data-slot="page-header"] > p {
+	max-width: 42rem;
+	font-size: 1.0625rem;
+	line-height: 1.8;
+	color: var(--nb-muted-foreground);
+}
+
+.docs-page-actions {
+	margin-top: 1.125rem;
+}
+
+/* TOC: a field index, not a box. */
+[data-slot="toc"] > h2 {
+	font-family: var(--nb-font-mono);
+	font-size: 0.625rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--nb-muted-foreground);
+}
+
+[data-nb-toc-link] {
+	border-radius: 0;
+	border-inline-start-color: var(--nb-border);
+}
+
+[data-nb-toc-link][aria-current="true"] {
+	border-inline-start-color: var(--nb-brand);
+}
+
+/* ---- Prose refinements ---- */
+
+.docs-content {
+	font-size: 1rem;
+	line-height: 1.85;
+	color: color-mix(in oklch, var(--nb-foreground) 94%, var(--nb-background));
+}
+
+.docs-content :where(h1:not([class]), h2:not([class]), h3:not([class]), h4:not([class])) {
+	font-family: var(--fp-serif);
+}
+
+.docs-content :where(h2:not([class])) {
+	margin-top: 3.25rem;
+	padding-top: 1.35rem;
+	border-top: 1px solid var(--nb-border);
+	font-size: 1.65rem;
+	line-height: 1.3;
+	letter-spacing: -0.025em;
+}
+
+.docs-content > h2:first-child {
+	margin-top: 2rem;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.docs-content :where(h3:not([class])) {
+	font-size: 1.2rem;
+	line-height: 1.55;
+	letter-spacing: -0.012em;
+}
+
+.docs-content :where(h2:not([class]) + *, h3:not([class]) + *) {
+	margin-top: 0.65rem;
+}
+
+.docs-content :where(a:not([class])) {
+	color: var(--nb-brand);
+	text-decoration-color: color-mix(in oklch, var(--nb-brand) 40%, transparent);
+	text-underline-offset: 4px;
+}
+
+.docs-content :where(a:not([class]):hover) {
+	text-decoration-color: var(--nb-brand);
+}
+
+.docs-content :where(strong:not([class])) {
+	font-weight: 650;
+}
+
+.docs-content :where(blockquote:not([class])) {
+	border-inline-start: 2px solid var(--nb-brand);
+	border-radius: 0;
+	background: color-mix(in oklch, var(--nb-muted) 70%, transparent);
+	padding: 1rem 1.25rem;
+	color: var(--nb-muted-foreground);
+}
+
+.docs-content :where(blockquote:not([class]) p:first-child) {
+	margin-top: 0;
+}
+
+.docs-content :where(blockquote:not([class]) p:last-child) {
+	margin-bottom: 0;
+}
+
+.docs-content :where(code:not([class])):not(:where(pre *)) {
+	border-radius: 2px;
+	background: var(--nb-code-tint);
+	color: var(--nb-foreground);
+	box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--nb-foreground) 9%, transparent);
+	font-weight: 500;
+}
+
+.docs-content :where(table:not([class])) {
+	border-radius: 2px;
+	border-color: var(--nb-border-strong);
+	font-size: 0.875rem;
+}
+
+.docs-content :where(th:not([class])) {
+	font-family: var(--nb-font-mono);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--nb-muted-foreground);
+	background: color-mix(in oklch, var(--nb-muted) 75%, transparent);
+}
+
+.docs-content :where(tbody:not([class]) tr:not([class]):hover) {
+	background: color-mix(in oklch, var(--nb-muted) 48%, transparent);
+}
+
+/* Code blocks: sharp paper plates with a cinnabar rule. */
+.nb-code-figure {
+	border-radius: 2px;
+	border-color: var(--nb-border-strong);
+	background: var(--nb-card);
+	box-shadow: 4px 4px 0 color-mix(in oklch, var(--nb-foreground) 7%, transparent);
+}
+
+.nb-code-title {
+	font-family: var(--nb-font-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.02em;
+	background: color-mix(in oklch, var(--nb-muted) 55%, transparent);
+}
+
+pre.astro-code {
+	border-radius: 2px;
+	background-color: var(--nb-card) !important;
+}
+
+[data-mode="dark"] .astro-code-themes,
+[data-mode="dark"] .astro-code-themes span {
+	color: var(--shiki-dark, inherit) !important;
+}
+
+.nb-code-figure > pre.astro-code {
+	border-radius: 0;
+}
+
+.nb-code-figure[data-nb-lang]:not(.nb-code-figure-titled)::before,
+.nb-code-copy {
+	border-radius: 2px;
+	font-family: var(--nb-font-mono);
+}
+
+.nb-code-copy {
+	border-color: var(--nb-border-strong);
+	background: var(--nb-card);
+}
+
+.nb-code-copy:hover {
+	color: var(--nb-brand);
+	background: var(--nb-muted);
+}
+
+.docs-content .aside-card[data-type] {
+	--_c: var(--nb-brand);
+	--_f: var(--nb-brand);
+	--_t: color-mix(in srgb, var(--nb-card) 55%, var(--nb-muted));
+	border: 1px solid var(--nb-border-strong);
+	border-inline-start: 2px solid var(--nb-brand);
+	border-radius: 2px;
+	background: var(--_t);
+}
+
+/* Editorial cards & asides inside docs. */
+.docs-content :where([data-nb-cards], .nb-card-grid) {
+	gap: 1px;
+	background: var(--nb-border);
+}
+
+/* ---- Docs footer ---- */
+
+.docs-footer {
+	margin-top: 4rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--nb-border-strong);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 1.5rem;
+	font-family: var(--nb-font-mono);
+	font-size: 0.6875rem;
+	line-height: 1.6;
+	letter-spacing: 0.02em;
+	color: var(--nb-muted-foreground);
+}
+
+.docs-footer a {
+	color: var(--nb-muted-foreground);
+	text-decoration: none;
+	transition: color 140ms ease;
+}
+
+.docs-footer a:hover {
+	color: var(--nb-brand);
+}
+
+/* ---- 404 + misc editorial helpers ---- */
+
+.fp-404-mark {
+	font-family: var(--fp-latin-serif);
+	font-style: italic;
+	font-size: clamp(7rem, 22vw, 13rem);
+	line-height: 0.8;
+	color: var(--nb-brand);
+	letter-spacing: -0.04em;
+}

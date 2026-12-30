@@ -1,93 +1,58 @@
 ---
 import { withBase } from "@cloudflare/nimbus-docs/runtime";
-import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
+import SectionHeader from "./SectionHeader.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const docs = [
-  { icon: "ph:rocket-launch", title: "快速开始", body: "安装、登录，完成第一次编程会话。", href: u("/docs/getting-started") },
-  { icon: "ph:robot", title: "使用智能体", body: "内置工具、快捷键、会话恢复与模型切换。", href: u("/docs/using-the-agent") },
-  { icon: "ph:terminal-window", title: "命令与参数", body: "命令行参数、环境变量与全部斜杠命令。", href: u("/docs/commands-and-flags") },
-  { icon: "ph:gauge", title: "模型与额度", body: "每日额度、并发限制，以及额度用完怎么办。", href: u("/docs/models-and-limits") },
-  { icon: "ph:plugs-connected", title: "Freepi 推理 API", body: "独立 API 即将下线；继续免费无限使用 Particle-1 请切换到 CLI 或桌面端。", href: u("/docs/api") },
-  { icon: "ph:cloud-arrow-up", title: "Agent Drive", body: "5 GB 端到端加密云存储，跨会话保存文件。", href: u("/docs/agent-drive") },
-  { icon: "ph:arrows-left-right", title: "从 Claude Code 迁移", body: "带走指令、技能、MCP 服务器和历史会话。", href: u("/docs/moving-from-claude-code") },
-  { icon: "ph:wrench", title: "更新与故障排查", body: "自动更新机制与常见问题的修复方法。", href: u("/docs/updating-and-troubleshooting") },
+	{ title: "快速开始", body: "安装、登录，完成第一次编程会话。", href: u("/docs/getting-started") },
+	{ title: "使用智能体", body: "内置工具、快捷键、会话恢复与模型切换。", href: u("/docs/using-the-agent") },
+	{ title: "命令与参数", body: "命令行参数、环境变量与全部斜杠命令。", href: u("/docs/commands-and-flags") },
+	{ title: "模型与额度", body: "每日额度、并发限制，以及额度用完怎么办。", href: u("/docs/models-and-limits") },
+	{ title: "Freepi 推理 API", body: "独立 API 即将下线；继续免费使用 Particle-1 请切换到 CLI 或桌面端。", href: u("/docs/api") },
+	{ title: "Agent Drive", body: "5 GB 端到端加密云存储，跨会话保存文件。", href: u("/docs/agent-drive") },
+	{ title: "从 Claude Code 迁移", body: "带走指令、技能、MCP 服务器和已有会话。", href: u("/docs/moving-from-claude-code") },
+	{ title: "更新与故障排查", body: "自动更新机制与常见问题的修复方法。", href: u("/docs/updating-and-troubleshooting") },
 ];
 ---
 
-<section id="docs" class="lp-defer scroll-mt-20 border-b border-white/[0.08] py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div class="max-w-2xl">
-        <h2 class="text-3xl font-semibold tracking-[-0.02em] text-[#F3F5F8] sm:text-4xl">写给开发者，也写给智能体</h2>
-        <p class="mt-4 text-base leading-7 text-[#9AA4B2]">
-          完整的 Freepi CLI 文档：从安装登录、模型额度到隐私说明和故障排查，内容同步自 free-pi-cli README 与 freepi.ai/docs。
-        </p>
-      </div>
-      <a
-        href={u("/docs")}
-        class="inline-flex shrink-0 items-center rounded-xl border border-white/[0.12] bg-[#101318] px-4 py-2.5 text-sm font-medium text-[#F3F5F8] no-underline transition-colors duration-150 ease-out hover:border-white/25 hover:bg-[#151922] active:translate-y-px motion-reduce:active:translate-y-0"
-      >
-        进入文档首页
-      </a>
-    </div>
+<section id="docs" class="fp-section" data-section="docs">
+	<div class="fp-shell">
+		<SectionHeader
+			index="04"
+			eyebrow="Field Manual / 手册"
+			title="写给开发者，也写给智能体"
+			lead="完整的 Freepi CLI 文档：从安装登录、模型额度到隐私说明和故障排查。一份写给人的手册，也提供机器可读版本。"
+			linkHref={u("/docs")}
+			linkLabel="进入文档首页"
+		/>
 
-    <!-- 两栏编辑式文档索引 -->
-    <div class="mt-10 grid gap-x-10 border-t border-white/[0.08] sm:grid-cols-2">
-      {docs.map((doc) => (
-        <a
-          href={doc.href}
-          class="group flex items-start justify-between gap-4 border-b border-white/[0.08] py-5 no-underline transition-colors duration-150 hover:border-white/[0.2]"
-        >
-          <div class="flex items-start gap-3.5 min-w-0">
-            <Icon name={doc.icon} class="mt-0.5 h-5 w-5 shrink-0 text-[#737E90] transition-colors duration-150 group-hover:text-[#60A5FA]" />
-            <div class="min-w-0">
-              <h3 class="text-[15px] font-semibold leading-6 text-[#F3F5F8] transition-colors duration-150 group-hover:text-[#93C5FD]">
-                {doc.title}
-              </h3>
-              <p class="mt-1 text-sm leading-6 text-[#9AA4B2]">{doc.body}</p>
-            </div>
-          </div>
-          <span class="mt-0.5 shrink-0 font-mono text-xs text-[#737E90] transition-colors duration-150 group-hover:text-[#93C5FD]">
-            阅读
-          </span>
-        </a>
-      ))}
-    </div>
+		<div class="fp-docs-grid fp-reveal">
+			{docs.map((doc, index) => (
+				<a href={doc.href} class="fp-doc-link">
+					<span class="fp-doc-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+					<span class="min-w-0">
+						<span class="fp-doc-title">{doc.title}</span>
+						<span class="fp-doc-desc">{doc.body}</span>
+					</span>
+					<span class="fp-doc-tag" aria-hidden="true">阅读</span>
+				</a>
+			))}
+		</div>
 
-    <!-- AI Agent 机器可读索引栏 -->
-    <div class="mt-8 flex flex-col gap-4 rounded-xl border border-white/[0.1] bg-[#101318] p-5 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex items-start gap-3">
-        <Icon name="ph:sparkle" class="mt-1 h-4 w-4 shrink-0 text-[#60A5FA]" />
-        <div>
-          <p class="text-sm font-medium leading-6 text-[#F3F5F8]">为 AI 智能体准备的文档</p>
-          <p class="mt-0.5 text-[13px] leading-6 text-[#9AA4B2]">
-            每个页面都有 Markdown 版本（页面地址后加 <code class="font-mono text-[#E2E8F0]">index.md</code>），还提供 <code class="font-mono text-[#E2E8F0]">/llms.txt</code> 与 <code class="font-mono text-[#E2E8F0]">/llms-full.txt</code>，编码智能体可以直接读取。
-          </p>
-        </div>
-      </div>
-      <div class="flex shrink-0 flex-wrap gap-2">
-        <a
-          href={u("/llms.txt")}
-          class="rounded-lg border border-white/[0.12] bg-[#151922] px-3 py-1.5 font-mono text-xs leading-5 text-[#CBD5E1] no-underline transition-colors duration-150 hover:border-white/25 hover:text-white"
-        >
-          /llms.txt
-        </a>
-        <a
-          href={u("/llms-full.txt")}
-          class="rounded-lg border border-white/[0.12] bg-[#151922] px-3 py-1.5 font-mono text-xs leading-5 text-[#CBD5E1] no-underline transition-colors duration-150 hover:border-white/25 hover:text-white"
-        >
-          /llms-full.txt
-        </a>
-        <a
-          href={u("/docs/getting-started/index.md")}
-          target="_blank"
-          rel="noopener"
-          class="rounded-lg border border-white/[0.12] bg-[#151922] px-3 py-1.5 font-mono text-xs leading-5 text-[#CBD5E1] no-underline transition-colors duration-150 hover:border-white/25 hover:text-white"
-        >
-          index.md
-        </a>
-      </div>
-    </div>
-  </div>
+		<div class="fp-agent-strip fp-reveal">
+			<div class="fp-agent-strip-label">
+				<span>For agents</span>
+				<b>机器可读文档</b>
+			</div>
+			<p>
+				每个页面都提供 Markdown 版本（页面地址后加 <code class="fp-inline-code">index.md</code>），另有
+				<code class="fp-inline-code">/llms.txt</code> 与 <code class="fp-inline-code">/llms-full.txt</code> 索引，编码智能体可以直接读取。
+			</p>
+			<div class="fp-agent-links">
+				<a href={u("/llms.txt")}>/llms.txt</a>
+				<a href={u("/llms-full.txt")}>/llms-full.txt</a>
+				<a href={u("/docs/getting-started/index.md")} target="_blank" rel="noopener">index.md</a>
+			</div>
+		</div>
+	</div>
 </section>
