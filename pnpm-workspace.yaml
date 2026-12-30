@@ -15,5 +15,8 @@ ignoredBuiltDependencies: # pnpm 10
   - workerd
 
 overrides:
-  # Nimbus 0.20.2 声明 satori ^0.63.2；实测 0.66 正常，放宽这个 peer 范围。
+  # Nimbus 0.21.1 声明 satori ^0.26.0 || ^0.63.2；satori 0.66 实际可用，放宽这个 peer 范围。
   "@cloudflare/nimbus-docs>satori:peer": "^0.26.0 || ^0.63.2 || ^0.66.0"
+minimumReleaseAgeExclude:
+  - "@astrojs/runtime@0.1.7"
+  - astro@7.5.5

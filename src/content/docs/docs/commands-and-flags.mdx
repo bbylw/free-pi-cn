@@ -16,7 +16,7 @@ free-pi-cli [command]
 - `free-pi-cli --continue`（或 `--resume`）：恢复当前文件夹最近一次会话。
 - `free-pi-cli --new`：直接开启新会话，不询问是否恢复最近的会话。
 - `free-pi-cli --session <id>`：按 ID 恢复指定会话。
-- `free-pi-cli --import [claude|codex|opencode]`：导入并继续 Claude Code 或 Codex 的最近会话（支持 opencode 渠道）。
+- `free-pi-cli --import [claude|codex]`：导入并继续最近的 Claude Code 或 Codex 会话。
 - `free-pi-cli --device-login`：使用 GitHub 设备码登录，而不是打开浏览器。
 - `free-pi-cli --redeem <code>`：启动前兑换积分码。
 - `free-pi-cli --ref <code>` / `--src <channel>`：记录首次运行的推荐码或渠道归因。
@@ -51,6 +51,7 @@ free-pi-cli [command]
 | --- | --- |
 | `/drive` | 设置并管理 Agent Drive 免费加密存储 |
 | `/usage` | 查看今日剩余额度、每日额度刷新时间，以及购买或赠送的积分余额 |
+| `/status` | 查看 Freepi 服务是否正常、最近可用率以及上一次故障，信息与 [freepi.ai/status](https://freepi.ai/status) 相同 |
 | `/buy-credits` | 打开购买额外积分的页面 |
 | `/redeem <code>` | 兑换积分码 |
 | `/invite` | 打印邀请码和邀请链接，双方都能获得每日奖励 |
@@ -68,6 +69,8 @@ free-pi-cli [command]
 | `/close-other-session` | 达到并发上限时，清理卡住的会话租约 |
 | `/update` | 把 free-pi-cli 更新到最新版本 |
 | `/whats-new` | 查看最近三个版本的更新亮点 |
+| `/share` | 把当前会话发布成网页并打印链接，任何拿到链接的人都可以打开 |
+| `/unshare` | 让本机分享过的会话下线 |
 | `/help` | 查看命令与快捷键帮助 |
 | `/exit` | 退出 CLI |
 | `/tos` | 在浏览器中打开服务条款 |

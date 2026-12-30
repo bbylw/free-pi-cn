@@ -4,22 +4,22 @@ import Icon from "@cloudflare/nimbus-docs/components/Icon.astro";
 const u = (p: string) => withBase(p, import.meta.env.BASE_URL);
 
 const unlimited = [
-  { name: "DeepSeek V4.1 Flash", note: "限时无限通道" },
-  { name: "Particle-1", note: "默认模型" },
-  { name: "GLM 5.3 Flash", note: "限时无限通道" },
+  { name: "Particle-1", note: "默认模型 · 限时不计额度" },
 ];
 
 const counted = [
-  "DeepSeek V4 Pro",
-  "Claude Haiku 5.5",
-  "GPT-6 Luna",
-  "GPT-6.1 Terra",
-  "GPT-OSS 120B",
-  "Kimi K3.1 Pro",
-  "MiMo V2.6 Flash",
-  "Qwen3.5 35B",
-  "Solar Pro 4",
-  "Muse Spark Open",
+  { name: "DeepSeek V4.1 Flash", free: true },
+  { name: "GLM 5.3 Flash", free: true },
+  { name: "DeepSeek V4 Pro" },
+  { name: "Claude Haiku 5.5" },
+  { name: "GPT-6 Luna" },
+  { name: "GPT-6.1 Terra" },
+  { name: "GPT-OSS 120B" },
+  { name: "Kimi K3.1 Pro" },
+  { name: "MiMo V2.6 Flash" },
+  { name: "Qwen3.5 35B" },
+  { name: "Solar Pro 4" },
+  { name: "Muse Spark Open" },
 ];
 ---
 
@@ -29,7 +29,7 @@ const counted = [
       <div class="max-w-2xl">
         <h2 class="text-3xl font-semibold tracking-[-0.02em] text-[#F3F5F8] sm:text-4xl">今天就能用的免费模型</h2>
         <p class="mt-4 text-base leading-7 text-[#9AA4B2]">
-          模型目录由 Freepi 服务器在启动时下发，随时可能更新，不用升级 CLI。默认模型是 Particle-1，在会话里输入 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-[#E2E8F0]">/model</code> 查看实时列表，并显示每个模型相对默认模型的额度消耗速度。
+          模型目录由 Freepi 服务器在启动时下发，随时可能更新，不用升级 CLI。默认模型是 Particle-1：限时期间，已登录的 CLI 与桌面端用户可不计额度使用它。DeepSeek V4.1 Flash 与 GLM 5.3 Flash 同样免费，但计入每日额度。在会话里输入 <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-[#E2E8F0]">/model</code> 查看实时列表与每个模型的额度消耗速度。
         </p>
       </div>
       <a
@@ -56,9 +56,9 @@ const counted = [
           </p>
         </div>
 
-        <div class="grid gap-px bg-white/[0.08] sm:grid-cols-3">
+        <div class="grid gap-px bg-white/[0.08]">
           {unlimited.map((model) => (
-            <div class="flex items-center justify-between gap-3 bg-[#0E1420] px-6 py-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0E1420] px-6 py-4">
               <div>
                 <p class="font-mono text-sm font-medium text-[#F3F5F8]">{model.name}</p>
                 <p class="mt-0.5 text-xs text-[#737E90]">{model.note}</p>
@@ -86,8 +86,13 @@ const counted = [
 
         <ul class="grid grid-cols-2 gap-px bg-white/[0.07] sm:grid-cols-3 lg:grid-cols-5">
           {counted.map((model) => (
-            <li class="bg-[#0C0F14] px-5 py-3.5 font-mono text-[13px] leading-5 text-[#CBD5E1]">
-              {model}
+            <li class="flex items-center justify-between gap-2 bg-[#0C0F14] px-5 py-3.5 font-mono text-[13px] leading-5 text-[#CBD5E1]">
+              <span>{model.name}</span>
+              {"free" in model && model.free && (
+                <span class="shrink-0 rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-medium leading-4 text-emerald-300">
+                  免费
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -95,7 +100,7 @@ const counted = [
     </div>
 
     <p class="mt-6 text-[13px] leading-6 text-[#737E90]">
-      所有请求都经 Freepi 服务器转发，你不需要管理模型 API Key。选择器默认只显示 Freepi 模型，环境里自己的 Key 不会让会话绕过 Freepi。
+      所有请求都经 Freepi 服务器转发，你不需要管理模型 API Key。选择器默认只显示 Freepi 模型，环境里自己的 Key 不会让会话绕过 Freepi。Particle-1 的无限免费为限时活动，实时目录与计费方式以 <code class="font-mono text-[#9AA4B2]">/model</code> 和 <a href="https://freepi.ai/pricing" target="_blank" rel="noopener" class="text-[#93C5FD] no-underline hover:text-white">freepi.ai/pricing</a> 为准。
     </p>
   </div>
 </section>

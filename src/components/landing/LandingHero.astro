@@ -9,6 +9,7 @@ const facts = [
   { label: "开源 MIT", tone: "bg-[#60A5FA]" },
   { label: "macOS · Linux · Windows", tone: "bg-[#60A5FA]" },
   { label: "每日免费额度", tone: "bg-[#F59E0B]" },
+  { label: "限时无限 Particle-1", tone: "bg-emerald-400" },
 ];
 
 const scenarios = [
@@ -34,7 +35,7 @@ const scenarios = [
         </h1>
 
         <p class="mt-5 max-w-[48ch] text-pretty text-base leading-7 text-[#9AA4B2] sm:text-[1.0625rem] sm:leading-8">
-          Freepi 运行开源的 pi 编程智能体，用 GitHub 登录即可开始。它读你的代码、改文件、跑命令、修测试——模型费用由终端里体面的广告和每日免费额度承担，你不用填银行卡，也不用管 API Key。
+          Freepi 运行开源的 pi 编程智能体，用 GitHub 登录即可开始。它读你的代码、改文件、跑命令、修测试——模型费用由终端里体面的广告和每日免费额度承担。限时期间，已登录用户还可无限免费使用 Particle-1。你不用填银行卡，也不用管 API Key。
         </p>
 
         <div class="mt-8 max-w-xl">
@@ -59,11 +60,11 @@ const scenarios = [
             快速开始
           </a>
           <a
-            href={u("/docs/api")}
+            href={u("/docs")}
             class="inline-flex items-center gap-2 rounded-xl border border-white/[0.12] bg-[#101318] py-3 pe-4 ps-3.5 text-sm font-medium text-[#F3F5F8] no-underline transition-colors duration-150 ease-out hover:border-white/25 hover:bg-[#151922] active:translate-y-px motion-reduce:active:translate-y-0"
           >
-            <Icon name="ph:plugs-connected" class="h-4 w-4 text-[#60A5FA]" />
-            接入推理 API
+            <Icon name="ph:book-open" class="h-4 w-4 text-[#60A5FA]" />
+            阅读完整文档
           </a>
         </div>
 
@@ -202,11 +203,11 @@ const scenarios = [
                 <div class="divide-y divide-white/[0.06]">
                   <div class="flex items-center justify-between px-3 py-2">
                     <span class="text-[#E2E8F0]">DeepSeek V4.1 Flash</span>
-                    <span class="text-emerald-400">0x · Free Unlimited</span>
+                    <span class="text-[#9AA4B2]">免费 · 每日额度</span>
                   </div>
                   <div class="flex items-center justify-between px-3 py-2">
                     <span class="text-[#E2E8F0]">GLM 5.3 Flash</span>
-                    <span class="text-emerald-400">0x · Free Unlimited</span>
+                    <span class="text-[#9AA4B2]">免费 · 每日额度</span>
                   </div>
                   <div class="flex items-center justify-between px-3 py-2">
                     <span class="text-[#9AA4B2]">Claude Haiku 5.5</span>
@@ -224,7 +225,7 @@ const scenarios = [
               </div>
 
               <p class="text-xs leading-6 text-[#9AA4B2]">
-                已登录的 CLI 与桌面端用户可不计额度使用 <span class="text-[#F3F5F8]">Free Unlimited</span> 通道，列表由服务器启动时自动下发。
+                限时期间，已登录的 CLI 与桌面端用户可无限免费使用 <span class="text-[#F3F5F8]">Particle-1</span>；DeepSeek V4.1 Flash 与 GLM 5.3 Flash 同样免费，但计入每日额度。列表由服务器启动时自动下发。
               </p>
 
               <div class="flex items-center gap-2 border-t border-white/[0.07] pt-3">
