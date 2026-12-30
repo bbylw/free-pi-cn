@@ -48,7 +48,7 @@ const features = [
 			index="01"
 			eyebrow="Capabilities / 能力图鉴"
 			title="免费的模型，配得上一个真正的编程智能体"
-			lead="不是“免费试用”，而是一个用广告养活自己、每天都能打开的终端智能体。全部能力收在一条 npx -y free-pi-cli@latest 里。"
+			lead="不是“免费试用”，而是一个用广告养活自己、每天都能打开的终端智能体。全部能力收在一条命令里，装上就能开工。"
 		/>
 
 		<div class="fp-folio fp-reveal">
@@ -69,7 +69,7 @@ const features = [
 							<span class="fp-feature-title">{feature.title}</span>
 							<span class="fp-feature-blurb">{feature.blurb}</span>
 						</span>
-						<Icon name="ph:plus" class="fp-feature-mark" />
+						<span class="fp-feature-mark" aria-hidden="true"></span>
 					</button>
 				))}
 			</div>
@@ -354,7 +354,19 @@ const features = [
 			tabs.forEach((tab, idx) => {
 				const id = tab.dataset.featureTab;
 				if (!id) return;
-				tab.addEventListener("click", () => activate(id));
+				tab.addEventListener("click", () => {
+					activate(id);
+					const stage = folio.querySelector<HTMLElement>(".fp-feature-stage");
+					if (!stage || !window.matchMedia("(max-width: 1023px)").matches) return;
+					const header = document.querySelector<HTMLElement>(".fp-header");
+					const offset = (header?.getBoundingClientRect().height ?? 0) + 12;
+					let top = 0;
+					for (let el: HTMLElement | null = stage; el; el = el.offsetParent as HTMLElement | null) {
+						top += el.offsetTop;
+					}
+					const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+					window.scrollTo({ top: top - offset, behavior: smooth ? "smooth" : "auto" });
+				});
 				if (canHover) tab.addEventListener("mouseenter", () => activate(id));
 				tab.addEventListener("keydown", (e) => {
 					if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;

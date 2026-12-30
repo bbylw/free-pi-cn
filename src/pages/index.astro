@@ -35,8 +35,8 @@ const rail = [
 
 		<aside class="fp-rail" aria-label="章节导航">
 			{rail.map((item) => (
-				<a href={`#${item.id}`} data-target={item.id}>
-					<span class="fp-rail-label">{item.label}</span>
+				<a href={`#${item.id}`} data-target={item.id} aria-label={item.label}>
+					<span class="fp-rail-label" aria-hidden="true">{item.label}</span>
 					<span aria-hidden="true">{item.label}</span>
 				</a>
 			))}
@@ -87,6 +87,7 @@ const rail = [
 		const progress = root.querySelector<HTMLElement>(".fp-progress");
 		const sections = Array.from(root.querySelectorAll<HTMLElement>("main [data-section]"));
 		const railLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>(".fp-rail a"));
+		const navLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>(".fp-header [data-nav-link]"));
 		let ticking = false;
 
 		function update() {
@@ -102,6 +103,10 @@ const rail = [
 			}
 			for (const link of railLinks) {
 				if (link.dataset.target === current) link.setAttribute("aria-current", "true");
+				else link.removeAttribute("aria-current");
+			}
+			for (const link of navLinks) {
+				if (link.dataset.navLink === current) link.setAttribute("aria-current", "true");
 				else link.removeAttribute("aria-current");
 			}
 		}

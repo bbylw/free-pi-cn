@@ -29,8 +29,8 @@ body {
 
 .docs-header {
 	border-bottom: 1px solid var(--nb-border-strong);
-	background: color-mix(in srgb, var(--nb-background) 94%, transparent);
-	backdrop-filter: blur(10px);
+	background: var(--nb-background);
+	backdrop-filter: none;
 }
 
 .docs-brand-mark {
@@ -92,11 +92,78 @@ body {
 
 /* Search trigger: keep Nimbus behaviour, soften the chrome. */
 .docs-header [data-nb-search-trigger],
+.docs-header [data-search-trigger],
 .docs-header button[aria-label*="搜索"],
 .docs-header button:has(kbd) {
 	border-radius: 2px;
 	border-color: var(--nb-border);
 	background: var(--nb-card);
+}
+
+.docs-header [data-search-trigger],
+.docs-header [data-menu-btn] {
+	min-height: 2.5rem;
+	min-width: 2.5rem;
+	justify-content: center;
+}
+
+.docs-header [data-slot="theme-toggle"],
+.docs-header a[aria-label="GitHub"],
+.docs-header [data-menu-btn] {
+	border-radius: 2px;
+}
+
+@media (max-width: 639px) {
+	.docs-header [data-search-trigger] {
+		min-height: 2.25rem;
+		min-width: 2.25rem;
+		padding: 0;
+		border-color: transparent;
+		background: transparent;
+	}
+
+	.docs-header [data-slot="theme-toggle"],
+	.docs-header a[aria-label="GitHub"],
+	.docs-header [data-menu-btn] {
+		width: 2.25rem;
+		height: 2.25rem;
+		min-width: 2.25rem;
+		min-height: 2.25rem;
+	}
+}
+
+[data-slot="sidebar-filter"] input,
+.docs-main div.sticky:has([data-slot="mobile-toc"]) {
+	border-color: var(--nb-border);
+	background: var(--nb-background);
+	backdrop-filter: none;
+}
+
+[data-slot="mobile-toc"] select {
+	border-radius: 2px;
+	background: var(--nb-card);
+}
+
+[data-slot="sidebar-filter"] kbd {
+	border-radius: 2px;
+}
+
+[data-search-dialog] > div > div {
+	border-radius: 2px;
+	background: var(--nb-card);
+	box-shadow: 6px 6px 0 color-mix(in srgb, var(--nb-foreground) 12%, transparent);
+}
+
+[data-search-dialog] mark {
+	border-radius: 1px;
+	padding-inline: 0.08em;
+	background: color-mix(in srgb, var(--nb-primary) 24%, transparent);
+	color: inherit;
+}
+
+[data-slot="switch"] > span,
+[data-slot="switch"] > span > span {
+	border-radius: 2px;
 }
 
 /* ---- Docs shell ---- */
@@ -175,6 +242,10 @@ body {
 
 .docs-page-actions {
 	margin-top: 1.125rem;
+}
+
+[data-slot="page-actions"] :where(button, a) {
+	border-radius: 2px;
 }
 
 /* TOC: a field index, not a box. */
@@ -350,6 +421,54 @@ pre.astro-code {
 .docs-content :where([data-nb-cards], .nb-card-grid) {
 	gap: 1px;
 	background: var(--nb-border);
+}
+
+/* Pagination: sharp editorial folio turns. */
+[data-slot="pagination-bar"] {
+	min-height: 4.25rem;
+	gap: 0;
+	padding: 0;
+	border: 1px solid var(--nb-border-strong);
+	border-radius: 2px;
+	background: var(--nb-card);
+	box-shadow: 4px 4px 0 color-mix(in srgb, var(--nb-foreground) 8%, transparent);
+}
+
+[data-slot="pagination-highlight"] {
+	top: 0 !important;
+	bottom: 0 !important;
+	border-radius: 0 !important;
+	background: var(--nb-brand-wash);
+}
+
+[data-slot="pagination-link"] {
+	border-radius: 0;
+	padding: 0.9rem 1.15rem;
+}
+
+[data-slot="pagination-link"] + [data-slot="pagination-link"] {
+	border-inline-start: 1px solid var(--nb-border);
+}
+
+[data-slot="pagination-label"] {
+	font-family: var(--nb-font-mono);
+	font-size: 0.625rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+[data-slot="pagination-title"] {
+	font-family: var(--fp-serif);
+	font-size: 0.9875rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+[data-slot="pagination-key"] {
+	border-radius: 2px;
+	border: 1px solid var(--nb-border-strong);
+	background: var(--nb-background);
+	font-family: var(--nb-font-mono);
 }
 
 /* ---- Docs footer ---- */

@@ -22,7 +22,7 @@ const baseBtn =
 const extra = Astro.slots.has("default") ? (await Astro.slots.render("default")).trim() : "";
 
 const formattedDate = lastUpdated
-  ? new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" }).format(lastUpdated)
+  ? new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "short", day: "numeric" }).format(lastUpdated)
   : null;
 ---
 
@@ -38,7 +38,7 @@ const formattedDate = lastUpdated
     class={cn("not-prose -ms-2 flex flex-wrap items-center gap-y-1 text-[0.8125rem] leading-5", className)}
     {...attrs}
   >
-    {/* Phones get the short forms ("Oct 12, 2026", "Markdown"), so the row stays on one line. */}
+    {/* Phones get the short forms ("2026年10月12日", "Markdown"), so the row stays on one line. */}
     {lastUpdated && (
       <span class="inline-flex items-center gap-1.5 px-2 py-1 text-muted-foreground">
         <Icon name="ph:clock" class="w-3.5 h-3.5" />

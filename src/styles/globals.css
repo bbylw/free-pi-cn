@@ -84,7 +84,7 @@
 	--nb-sidebar-width: 17rem;
 	--nb-toc-width: 16rem;
 	--nb-content-max: 46rem;
-	--nb-header-height: calc(4rem + 1px);
+	--nb-header-height: calc(3.5rem + 1px);
 	--nb-code-rail-width: 32rem;
 
 	--nb-font-sans:
